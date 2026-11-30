@@ -57,10 +57,10 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
   const rows: PointData[] =
     useAppSelector((state) => SelectAnalysisResultPointData(state, resultId)) ??
     [];
-  const [hidden, setHidden] = useState<string[]>([]);
+  const [hiddenOverride, setHiddenOverride] = useState<string[] | null>(null);
   const selectId = useId();
   useEffect(() => {
-    setHidden([]);
+    setHiddenOverride(null);
   }, [resultId]);
   const sources = rows.flatMap((row) => [
     ...(row.displayReferences ?? []),
@@ -93,6 +93,8 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
       : []),
     ...roots.map(([id, name]) => ({ value: `source-${id}`, label: name })),
   ];
+  const hidden = hiddenOverride ??
+    (hasCommon ? options.filter(({ value }) => value !== "common").map(({ value }) => value) : []);
   const selected = options.filter((option) => !hidden.includes(option.value));
   const visible = (item: {
     sourceId: number | null;
@@ -259,7 +261,7 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
           value={selected}
           onChange={(values) => {
             const selectedValues = new Set(values.map((item) => item.value));
-            setHidden(
+            setHiddenOverride(
               options
                 .filter((item) => !selectedValues.has(item.value))
                 .map((item) => item.value),

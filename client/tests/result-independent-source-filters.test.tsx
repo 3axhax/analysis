@@ -73,9 +73,20 @@ const sample = {
     },
   ],
 };
+const externalOnly = {
+  ...sample,
+  resultId: "external-only",
+  result: {
+    ...sample.result,
+    analysisResultPointData: sample.result.analysisResultPointData.map((point) => ({
+      ...point,
+      displayReferences: point.displayReferences.filter((reference) => reference.sourceId !== null),
+    })),
+  },
+};
 vi.mock("@shared/store/hooks.ts", () => ({
   useAppSelector: (selector: (state: unknown) => unknown) =>
-    selector({ analysisResult: { results: { synthetic: sample } } }),
+    selector({ analysisResult: { results: { synthetic: sample, "external-only": externalOnly } } }),
 }));
 vi.mock("@entities/analysisResult/analysisResults.hooks.ts", () => ({
   useAnalysisResultsLoad: () => {},
@@ -87,33 +98,44 @@ vi.mock("react-select", () => ({
   default: ({
     inputId,
     options,
+    value,
     onChange,
   }: {
     inputId: string;
     options: SelectUIOption<string>[];
+    value: SelectUIOption<string>[];
     onChange: (value: SelectUIOption<string>[]) => void;
   }) => (
     <div>
+      <output aria-label={inputId}>{value.map((item) => item.label).join(", ")}</output>
       <button
         onClick={() => onChange(options.filter((o) => o.value === "common"))}
       >
         {inputId}-общие
       </button>
+      <button onClick={() => onChange(options)}>{inputId}-все</button>
       <button onClick={() => onChange([])}>{inputId}-пусто</button>
     </div>
   ),
 }));
 afterEach(cleanup);
 
-it("keeps the table and interpretation source selections independent", () => {
+function renderResult(id: string) {
   render(
-    <MemoryRouter initialEntries={["/result/synthetic"]}>
+    <MemoryRouter initialEntries={[`/result/${id}`]}>
       <Routes>
         <Route path="/result/:resultId" element={<AnalysisResultPage />} />
       </Routes>
     </MemoryRouter>,
   );
+}
+it("defaults to the common reference source and keeps interpretation sources independent", () => {
+  renderResult("synthetic");
+  expect(screen.getByLabelText("reference-sources").textContent).toBe("Без указанного источника");
   expect(screen.getByText("Внешний вывод")).toBeTruthy();
+  expect(screen.getByText(/1 - 10/)).toBeTruthy();
+  expect(screen.queryByText(/2 - 9/)).toBeNull();
+  fireEvent.click(screen.getByText("reference-sources-все"));
   expect(screen.getByText(/2 - 9/)).toBeTruthy();
   fireEvent.click(screen.getByText("reference-sources-общие"));
   expect(screen.queryByText(/2 - 9/)).toBeNull();
@@ -121,4 +143,12 @@ it("keeps the table and interpretation source selections independent", () => {
   fireEvent.click(screen.getByText("result-sources-пусто"));
   expect(screen.queryByText("Внешний вывод")).toBeNull();
   expect(screen.getByText(/1 - 10/)).toBeTruthy();
+});
+
+
+it("defaults to all available sources when common references are absent", () => {
+  renderResult("external-only");
+  expect(screen.getByLabelText("reference-sources").textContent).toBe("Библиотека");
+  expect(screen.getByText(/2 - 9/)).toBeTruthy();
+  expect(screen.queryByText(/1 - 10/)).toBeNull();
 });

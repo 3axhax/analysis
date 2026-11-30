@@ -113,6 +113,7 @@ vi.mock("react-select", () => ({
       >
         Только библиотека
       </button>
+      <button onClick={() => onChange(options)}>Все источники</button>
       <button onClick={() => onChange([])}>Снять все</button>
     </div>
   ),
@@ -123,6 +124,7 @@ it("renders all references, prioritizes optimum per document, and keeps conflict
   render(<AnalysisPointDataList resultId="synthetic" />);
   const table = screen.getByRole("table");
   expect(table.contains(screen.getByText("Только общие"))).toBe(true);
+  fireEvent.click(screen.getByText("Все источники"));
   expect(within(table).getByText(/3 - 7.*Оптимум/)).toBeTruthy();
   expect(
     within(table)

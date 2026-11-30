@@ -10,18 +10,10 @@ vi.mock("@shared/store/hooks.ts", () => ({ useAppSelector: () => [{
 }] }));
 afterEach(cleanup);
 
-it("uses the same interactive tooltip for the calculated unit and point hint", () => {
+it("shows the point hint and keeps the unit conversion icon hidden", () => {
   render(<AnalysisPointDataList resultId="synthetic" />);
-  const valueButton = screen.getByRole("button", { name: "Значение в расчётных единицах" });
+  expect(screen.queryByRole("button", { name: "Значение в расчётных единицах" })).toBeNull();
   const hintButton = screen.getByRole("button", { name: "Информация о показателе" });
-  expect(valueButton.querySelector("svg")?.outerHTML).toBe(hintButton.querySelector("svg")?.outerHTML);
-  fireEvent.mouseEnter(valueButton.parentElement!);
-  expect(screen.getByRole("tooltip").textContent).toContain("Для расчёта:");
-  fireEvent.click(valueButton);
-  fireEvent.mouseLeave(valueButton.parentElement!);
-  expect(screen.getByRole("dialog").textContent).toContain("Для расчёта:");
-  fireEvent.pointerDown(document.body);
-  expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(hintButton);
   expect(screen.getByRole("dialog").textContent).toBe("Описание показателя");
   fireEvent.keyDown(document, { key: "Escape" });
@@ -33,8 +25,9 @@ it("does not automatically pin a non-source tooltip", () => {
   vi.useFakeTimers();
   try {
     render(<AnalysisPointDataList resultId="synthetic" />);
-    const button = screen.getByRole("button", { name: "Значение в расчётных единицах" });
-    fireEvent.mouseEnter(button);
+    const button = screen.getByRole("button", { name: "Информация о показателе" });
+    fireEvent.mouseEnter(button.parentElement!);
+    expect(screen.getByRole("tooltip").textContent).toBe("Описание показателя");
     act(() => { vi.advanceTimersByTime(3000); });
     expect(screen.queryByRole("dialog")).toBeNull();
   } finally { vi.useRealTimers(); }
