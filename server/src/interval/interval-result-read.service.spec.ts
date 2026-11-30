@@ -43,7 +43,12 @@ describe('interval result read path', () => {
     const conversions = { sourceCatalog: jest.fn().mockResolvedValue([]) };
     const args = [
       results,
-      {},
+      {
+        getAnalysisPointByName: jest.fn().mockResolvedValue({
+          id: 30,
+          name: 'indirect_bilirubin',
+        }),
+      },
       units,
       conversions,
       evaluator,
@@ -53,8 +58,37 @@ describe('interval result read path', () => {
       service: new IntervalResultReadService(...args),
       evaluator,
       conversions,
+      plain,
     };
   }
+  it('evaluates the unrounded bilirubin value and displays it to two places', async () => {
+    const { service, evaluator, plain } = setup();
+    plain.analysisResultPointData = [
+      { name: 'bilirubin', value: '12.345' },
+      { name: 'direct-bilirubin', value: '6.57' },
+    ].map(({ name, value }, index) => ({
+      ...plain.analysisResultPointData[0],
+      id: index + 1,
+      pointId: index + 10,
+      point: { id: index + 10, name },
+      sourceValue: value,
+      value: Number(value),
+    }));
+    const response = await service.read('synthetic');
+
+    expect(response.result?.analysisResultPointData[2]).toMatchObject({
+      pointId: 30,
+      displayValue: '5.78',
+      isCalculated: true,
+    });
+    expect(evaluator.evaluate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        measurements: expect.arrayContaining([
+          expect.objectContaining({ pointId: 30, value: '5.775', unitId: 4 }),
+        ]),
+      }),
+    );
+  });
   it('includes an unmatched external reference with document and root metadata', async () => {
     const { service, evaluator, conversions } = setup();
     conversions.sourceCatalog.mockResolvedValue([

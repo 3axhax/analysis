@@ -12,6 +12,7 @@ import { Gender } from '../gender/gender.model';
 import { UnitConversionService } from '../unitConversion/unit-conversion.service';
 import { sourceAppliesToAges } from '../analysisResult/source-age-scope';
 import { calculateDeRitis, calculateResultRatio } from '../analysisResult/de-ritis';
+import { calculateMissingBilirubin } from '../analysisResult/bilirubin';
 import { calculateHoma } from '../analysisResult/homa';
 import { IntervalMeasurement } from './interval-matcher';
 import { IntervalResultService } from './interval-result.service';
@@ -191,28 +192,58 @@ export class IntervalResultReadService {
       countUnit && neutrophils && lymphocytes
         ? calculateResultRatio(rows, neutrophils.pointId, lymphocytes.pointId, countUnit.id)
         : null;
+    const bilirubin = calculateMissingBilirubin(
+      rows.map((row) => ({
+        name: (row.point as AnalysisPoint | null)?.name,
+        unitId: row.unitId,
+        value: row.sourceValue ?? row.value,
+      })),
+    );
+    const bilirubinUnit = units.find((item) => item.id === bilirubin?.unitId);
     for (const derived of [
-      { name: 'de_ritis_ratio', value: ratio },
-      { name: 'homa_ir', value: homa },
-      { name: 'nlr', value: nlr },
+      ...[
+        { name: 'de_ritis_ratio', ratio },
+        { name: 'homa_ir', ratio: homa },
+        { name: 'nlr', ratio: nlr },
+      ].flatMap(({ name, ratio }) =>
+        ratio && ratioUnit
+          ? [{
+              name,
+              value: ratio.ratio,
+              sourceValue: ratio.sourceValue,
+              unit: ratioUnit,
+              fraction: {
+                numerator: ratio.numerator.toFixed(),
+                denominator: ratio.denominator.toFixed(),
+              },
+            }]
+          : [],
+      ),
+      ...(bilirubin && bilirubinUnit
+        ? [{
+            name: bilirubin.name,
+            value: bilirubin.value,
+            sourceValue: bilirubin.value.toFixed(),
+            unit: bilirubinUnit,
+            fraction: undefined,
+          }]
+        : []),
     ]) {
-      if (!derived.value || !ratioUnit) continue;
       const point = await this.points.getAnalysisPointByName(derived.name);
       if (!point) continue;
       const pointPlain =
         typeof point.get === 'function' ? point.get({ plain: true }) : point;
-      const display = derived.value.ratio.toSignificantDigits(50).toFixed();
       rows.push({
         id: -point.id,
         pointId: point.id,
         point: pointPlain,
-        value: Number(derived.value.ratio.toSignificantDigits(12).toString()),
-        displayValue: display,
-        sourceValue: derived.value.sourceValue,
-        unitId: ratioUnit.id,
-        sourceUnitId: ratioUnit.id,
-        sourceUnitText: ratioUnit.name,
-        pointUnit: { id: ratioUnit.id, name: ratioUnit.name },
+        value: Number(derived.value.toSignificantDigits(12).toString()),
+        displayValue: derived.value.toFixed(2, Decimal.ROUND_HALF_UP),
+        sourceValue: derived.sourceValue,
+        unitId: derived.unit.id,
+        sourceUnitId: derived.unit.id,
+        sourceUnitText: derived.unit.name,
+        pointUnit: { id: derived.unit.id, name: derived.unit.name },
         minValue: null,
         maxValue: null,
         pointDataStatus: null,
@@ -224,12 +255,9 @@ export class IntervalResultReadService {
         pointId: point.id,
         ageIds,
         genderId: plain.genderId,
-        unitId: ratioUnit.id,
-        value: derived.value.sourceValue,
-        fraction: {
-          numerator: derived.value.numerator.toFixed(),
-          denominator: derived.value.denominator.toFixed(),
-        },
+        unitId: derived.unit.id,
+        value: derived.sourceValue,
+        fraction: derived.fraction,
       });
     }
     const evaluation = await this.evaluator.evaluate({

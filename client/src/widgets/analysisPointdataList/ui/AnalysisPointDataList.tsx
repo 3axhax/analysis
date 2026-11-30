@@ -234,14 +234,7 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
                     {item.source && <SourceInfo source={item.source} />}
                   </span>
                 ))
-              )}{" "}
-              {row.calculation &&
-                row.calculation.unitId !== row.pointUnit.id && (
-                  <InfoPopover
-                    label="Значение в расчётных единицах"
-                    summary={`Для расчёта: ${row.calculation.value} ${unitLabel(row.calculation.unit)}`}
-                  />
-                )}
+              )}
             </span>
           ),
         },

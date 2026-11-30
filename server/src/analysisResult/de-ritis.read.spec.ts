@@ -17,7 +17,7 @@ describe('derived de Ritis interval result', () => {
     const s = setup(); const before = structuredClone(s.original);
     const result = await s.service.read('synthetic');
     expect(result.result?.analysisResultPointData).toHaveLength(3);
-    expect(result.result?.analysisResultPointData[2]).toMatchObject({ pointId: 99, displayValue: '1.5', isCalculated: true });
+    expect(result.result?.analysisResultPointData[2]).toMatchObject({ pointId: 99, displayValue: '1.50', isCalculated: true });
     expect(s.evaluator.evaluate).toHaveBeenCalledWith(expect.objectContaining({ measurements: expect.arrayContaining([expect.objectContaining({ pointId: 99, fraction: { numerator: '30', denominator: '20' } })]) }));
     expect(s.original).toEqual(before);
   });
