@@ -43,6 +43,7 @@ export const InfoPopover = ({
 
   return (
     <span
+      data-pdf-note={summary}
       ref={wrapper}
       className="relative inline-flex ml-1 align-middle"
       onMouseEnter={() => setHovered(true)}
@@ -63,6 +64,7 @@ export const InfoPopover = ({
           aria-hidden="true"
         />}
       </button>
+      {children && <span hidden data-pdf-details>{children}</span>}
       {(hovered || pinned) && (
         <span
           id={tooltipId}

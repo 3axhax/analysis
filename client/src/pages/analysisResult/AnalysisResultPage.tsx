@@ -8,15 +8,33 @@ import { useTranslation } from "react-i18next";
 import {
   CheckIcon,
   LinkIcon,
+  ArrowDownTrayIcon,
   ExclamationCircleIcon,
 } from "@heroicons/react/24/outline";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Select from "react-select";
 import type { SelectUIOption } from "@shared/ui/SelectUI.tsx";
 import { convertDaysToAge } from "@entities/ages";
 
 export const AnalysisResultPage = () => {
   const { resultId } = useParams();
+  const report = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState(false);
+  const download = async () => {
+    if (!report.current || !resultId || exporting) return;
+    const snapshot = report.current.cloneNode(true) as HTMLElement;
+    setExporting(true);
+    setExportError(false);
+    try {
+      const { createResultPdf } = await import("./result-pdf");
+      (await createResultPdf(snapshot)).save(`Proanalize_расшифровка_${resultId}.pdf`);
+    } catch {
+      setExportError(true);
+    } finally {
+      setExporting(false);
+    }
+  };
   const sourceSelectId = useId();
   const [copied, setCopied] = useState(false);
   const [hiddenRoots, setHiddenRoots] = useState<number[]>([]);
@@ -63,7 +81,7 @@ export const AnalysisResultPage = () => {
         <button
           type={"button"}
           onClick={handleCopy}
-          title="Скопировать ссылку на результатврасшифровки ${resultId}"
+          title="Скопировать ссылку на результат"
           className={"size-6 cursor-pointer ml-2"}
         >
           {copied ? (
@@ -76,10 +94,18 @@ export const AnalysisResultPage = () => {
             />
           )}
         </button>
+        {analysisResult && (
+          <button type="button" title="Скачать PDF" aria-label="Скачать PDF"
+            disabled={exporting} aria-busy={exporting} onClick={download}
+            className="ml-3 cursor-pointer text-gray-500 hover:text-gray-700 dark:text-gray-100 disabled:opacity-50">
+            <ArrowDownTrayIcon className="size-6 inline-flex" />
+          </button>
+        )}
       </h1>
+      {exportError && <p role="alert">Не удалось скачать PDF. Попробуйте ещё раз.</p>}
       {analysisResult ? (
-        <div className="mx-auto mb-8 w-full lg:w-10/12 bg-white dark:bg-cyan-950 rounded-xl lg:p-8 shadow-xl text-left">
-          <div
+        <div ref={report} className="mx-auto mb-8 w-full lg:w-10/12 bg-white dark:bg-cyan-950 rounded-xl lg:p-8 shadow-xl text-left">
+          <div data-pdf-demographics
             className={
               "flex gap-3 py-2 border-1 border-b-0 border-cyan-800 dark:border-white justify-center"
             }
@@ -102,7 +128,7 @@ export const AnalysisResultPage = () => {
             <>
               <h2 className={"text-xl my-6 text-center"}>Интерпретация</h2>
 
-              <div className="w-full overflow-hidden bg-orange-600 py-3">
+              <div data-pdf-warning className="w-full overflow-hidden bg-orange-600 py-3">
                 <div className="animate-[scroll_25s_linear_infinite] transition-all whitespace-nowrap text-white">
                   <span className="mx-4 font-bold">
                     <ExclamationCircleIcon

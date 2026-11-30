@@ -163,11 +163,11 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
                 <span className="text-sm text-gray-500"> (расчётный)</span>
               )}
               {row.point.pointHintRu && (
-                <InfoPopover
+                <span data-pdf-omit><InfoPopover
                   label="Информация о показателе"
                   summary={row.point.pointHintRu}
                   align="left"
-                />
+                /></span>
               )}
             </div>
           ),
