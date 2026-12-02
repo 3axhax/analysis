@@ -24,3 +24,11 @@ for (const [label, value] of [['Принять', '1'], ['Отказаться', 
     expect(screen.queryByRole('button', { name: label })).toBeNull();
   });
 }
+
+it('renders consent text in server HTML without touching browser storage', async () => {
+  const { renderToString } = await import('react-dom/server');
+  const html = renderToString(<MemoryRouter><PoliticsAgreementBlock /></MemoryRouter>);
+  expect(html).toContain('Мы используем файлы cookie');
+  expect(html).toContain('Принять');
+  expect(localStorage.getItem('accept_ym')).toBeNull();
+});

@@ -1,6 +1,6 @@
 import { useAppDispatch } from "@shared/store/hooks.ts";
 import { useEffect } from "react";
-import { getAnalysisResult } from "@entities/analysisResult/model";
+import { getAnalysisResult } from "./model/extraReducers";
 
 export const useAnalysisResultsLoad = (resultId: string) => {
   const dispatch = useAppDispatch();

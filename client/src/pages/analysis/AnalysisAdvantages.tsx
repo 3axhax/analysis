@@ -2,7 +2,7 @@ import { KidAdvantagesIcon } from "@shared/ui/Icons/KidAdvantagesIcon";
 import { MoneyAdvantagesIcon } from "@shared/ui/Icons/MoneyAdvantagesIcon";
 import { CountAdvantagesIcon } from "@shared/ui/Icons/CountAdvantagesIcon";
 import { OpportunityList } from "@widgets/opportunityList";
-import advantagesIcon from "@shared/assets/icons/service-advantages-transparent.png";
+import advantagesIcon from "@shared/assets/optimized/icons/service-advantages.webp";
 
 export const AnalysisAdvantages = () => (
   <section
@@ -17,6 +17,8 @@ export const AnalysisAdvantages = () => (
         <img
           src={advantagesIcon}
           alt=""
+          width={64}
+          height={57}
           className="inline size-7 mr-1 mb-1 object-contain dark:invert"
         />
         Преимущества нашего сервиса

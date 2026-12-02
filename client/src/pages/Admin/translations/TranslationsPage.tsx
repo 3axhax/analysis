@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  selectTranslationsError,
-  useTranslationsLoad,
-} from "@entities/translations";
+import { selectTranslationsError } from "@entities/translations/model/slice";
+import { useTranslationsLoad } from "@entities/translations";
 import { TranslationsList } from "@features/Admin/translations/translationsList";
 import { TranslationsListPagination } from "@features/Admin/translations/translationsListPagination";
 import { EditTranslation } from "@features/Admin/translations/editTranslation";

@@ -2,12 +2,7 @@ import { Modal } from "@shared/ui";
 import { useTranslation } from "react-i18next";
 import { EditTranslationForm } from "@features/Admin/translations/editTranslation/ui/EditTranslationForm.tsx";
 import { useEffect, useState } from "react";
-import {
-  addNewTranslation,
-  getTranslationsList,
-  TranslationsListItem,
-  editTranslation,
-} from "@entities/translations";
+import { addNewTranslation, getTranslationsList, TranslationsListItem, editTranslation } from "@entities/translations";
 import { useAppDispatch } from "@shared/store/hooks.ts";
 
 interface EditTranslationModalProps {

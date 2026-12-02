@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { EditAgeModal } from "@features/Admin/ages/editAges/ui/EditAgeModal.tsx";
 import { useEffect, useState } from "react";
 import { useAppSelector } from "@shared/store/hooks.ts";
-import { selectAgeById } from "@entities/ages";
+import { selectAgeById } from "@entities/ages/model/slice";
 import { PlusCircleIcon } from "@heroicons/react/16/solid";
 
 interface EditAgeProps {

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { ArticlesIcon } from "@shared/ui/Icons/ArticlesIcon";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
-import { groupImages } from "@shared/catalog/article-group-images";
+import { groupImages, groupImageSrcSets } from "@shared/catalog/article-group-images";
 import { groupPath, pointPath } from "@shared/catalog/article-routes.mjs";
 
 const columnQueries = [
@@ -79,6 +79,8 @@ export const AnalysisArticleList = () => {
                         {groupImages[group.alias] && (
                           <img
                             src={groupImages[group.alias]}
+                  srcSet={groupImageSrcSets[group.alias]}
+                  sizes="(min-width: 1280px) 11vw, (min-width: 1024px) 22vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, calc(100vw - 48px)"
                             alt=""
                             width={960}
                             height={640}

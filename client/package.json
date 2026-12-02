@@ -10,7 +10,12 @@
     "postbuild": "vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/generate-page-html.mjs",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview --host 0.0.0.0 --port 5173",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,scss,md,json}\""
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,scss,md,json}\"",
+    "prebuild": "node scripts/prepare-web-images.mjs",
+    "predev": "node scripts/prepare-web-images.mjs",
+    "pretest": "node scripts/prepare-web-images.mjs",
+    "build:preview": "node scripts/build-local-preview.mjs",
+    "preview:production": "npm run build:preview && docker compose -p analysis-preview -f ../docker-compose.preview.yaml up -d --no-build --pull never"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
@@ -34,6 +39,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
@@ -45,6 +51,7 @@
     "jsdom": "^26.1.0",
     "sass": "^1.91.0",
     "sass-embedded": "^1.91.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.13",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.39.1",

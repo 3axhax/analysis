@@ -1,11 +1,7 @@
 import { Pagination } from "@shared/ui";
 import { useAppDispatch, useAppSelector } from "@shared/store/hooks.ts";
-import {
-  getTranslationsList,
-  selectTranslationsCurrentPage,
-  selectTranslationsTotalPage,
-  setCurrentPage,
-} from "@entities/translations";
+import { getTranslationsList } from "@entities/translations";
+import { selectTranslationsCurrentPage, selectTranslationsTotalPage, setCurrentPage } from "@entities/translations/model/slice";
 
 export const TranslationsListPagination = () => {
   const dispatch = useAppDispatch();

@@ -1,12 +1,8 @@
 import { Modal } from "@shared/ui";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import {
-  addNewAge,
-  AgesListItem,
-  editAge,
-  getAgesListWithTranslate,
-} from "@entities/ages";
+import { addNewAge, editAge, getAgesListWithTranslate } from "@entities/ages/model/extraReducers";
+import { AgesListItem } from "@entities/ages";
 import { useAppDispatch } from "@shared/store/hooks.ts";
 import { EditAgeForm } from "@features/Admin/ages/editAges/ui/EditAgeForm.tsx";
 

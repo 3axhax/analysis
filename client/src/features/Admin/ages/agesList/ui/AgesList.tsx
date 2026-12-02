@@ -1,12 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { useAppDispatch, useAppSelector } from "@shared/store/hooks.ts";
 import { Table, TableData, TableDataRow } from "@shared/ui";
-import {
-  deleteAge,
-  AgesListItem,
-  selectAgesList,
-  getAgesListWithTranslate,
-} from "@entities/ages";
+import { deleteAge, getAgesListWithTranslate } from "@entities/ages/model/extraReducers";
+import { AgesListItem } from "@entities/ages";
+import { selectAgesList } from "@entities/ages/model/slice";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { useInfoModalData } from "@app/providers/infoModalProvider";
 

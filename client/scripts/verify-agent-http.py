@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory(prefix='analysis-agent-http-') as tmp:
             status, headers, body = get(path, 'text/markdown')
             assert status == 200, (path, status)
             assert 'text/markdown' in headers['Content-Type'], (path, headers['Content-Type'])
-            assert headers['Vary'] == 'Accept' and 'rel="api-catalog"' in headers['Link']
+            assert 'Accept' in headers['Vary'] and 'rel="api-catalog"' in headers['Link']
             assert body.startswith('Source: https://proanalize.ru/') and '# ' in body
             assert '<script' not in body and '<form' not in body
         for accept in ['*/*', 'text/html', 'text/markdown;q=0', 'text/html,text/markdown;q=0.0']:

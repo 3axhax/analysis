@@ -1,5 +1,5 @@
 import { CatalogAgentTools } from "@shared/lib/agents/CatalogAgentTools";
-import { useEffect, useState } from "react";
+import { lazy, startTransition, Suspense, useEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@shared/store/hooks.ts";
 import { PoliticsAgreementBlock } from "@features/politicsAgreementBlock";
@@ -7,22 +7,13 @@ import { Metrica } from "@features/metrica/Metrica";
 import { InfoModal } from "@features/infoModal";
 import { Navigation } from "@widgets/navigation";
 import { NotFoundPage } from "@pages/404";
-import { TestPage } from "@pages/test";
 import { AboutPage } from "@pages/about";
 import { ContactsPage } from "@pages/contacts";
 import { AnalysisGroupPage } from "@pages/analysis/AnalysisGroupPage";
 import { AnalysisPage } from "@pages/analysis";
 import { ArticlesPage } from "@pages/articles/ArticlesPage";
 import { AnalysisPointArticlePage } from "@pages/articles/AnalysisPointArticlePage";
-import { AnalysisResultPage } from "@pages/analysisResult";
-import { LogoutPage } from "@pages/logout";
 import { checkLSUser, selectIsUserAdmin } from "@entities/user";
-import { TranslationsPage } from "@pages/Admin/translations";
-import { UnitsPage } from "@pages/Admin/units";
-import { AgesPage } from "@pages/Admin/ages";
-import { AnalysisPointsPage } from "@pages/Admin/analysisPoints";
-import { DescriptionsPage } from "@pages/Admin/descriptions";
-import { AnalysisTypePage } from "@pages/Admin/analysisType";
 import { ConsentPersonalData } from "@pages/consentPersonalData";
 import { PolicyPersonalData } from "@pages/policyPersonalData";
 import { Basement } from "@pages/basement";
@@ -32,6 +23,16 @@ import { ClientOnly } from "@shared/ui/ClientOnly.tsx";
 import { PublicNavigation } from "@widgets/navigation/ui/PublicNavigation.tsx";
 import { ArticleCatalogContext, type ArticleCatalog } from "@shared/catalog/article-catalog";
 import { getArticleRoute, isArticleCatalogPath } from "@shared/catalog/article-routes.mjs";
+
+const AnalysisResultPage = lazy(() => import("@pages/analysisResult").then(module => ({ default: module.AnalysisResultPage })));
+const TestPage = lazy(() => import("@pages/test").then(module => ({ default: module.TestPage })));
+const LogoutPage = lazy(() => import("@pages/logout").then(module => ({ default: module.LogoutPage })));
+const TranslationsPage = lazy(() => import("@pages/Admin/translations").then(module => ({ default: module.TranslationsPage })));
+const UnitsPage = lazy(() => import("@pages/Admin/units").then(module => ({ default: module.UnitsPage })));
+const AgesPage = lazy(() => import("@pages/Admin/ages").then(module => ({ default: module.AgesPage })));
+const AnalysisPointsPage = lazy(() => import("@pages/Admin/analysisPoints").then(module => ({ default: module.AnalysisPointsPage })));
+const DescriptionsPage = lazy(() => import("@pages/Admin/descriptions").then(module => ({ default: module.DescriptionsPage })));
+const AnalysisTypePage = lazy(() => import("@pages/Admin/analysisType").then(module => ({ default: module.AnalysisTypePage })));
 
 function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
   const dispatch = useAppDispatch();
@@ -63,8 +64,13 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
         })
         .then((data: ArticleCatalog) => {
           if (controller.signal.aborted) return;
-          setCatalog(data);
-          setFailed(false);
+          startTransition(() => {
+            // Focus/navigation still refresh the catalog. Keep its identity when
+            // the public projection is unchanged to avoid re-rendering every
+            // article, accordion and form after initial hydration.
+            setCatalog(current => JSON.stringify(current) === JSON.stringify(data) ? current : data);
+            setFailed(false);
+          });
         })
         .catch(() => {
           if (!controller.signal.aborted) setFailed(true);
@@ -90,6 +96,7 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
       </ClientOnly>
       <ArticleCatalogContext.Provider value={{ catalog, failed }}>
         <CatalogAgentTools />
+        <Suspense fallback={<p role="status">Загрузка страницы…</p>}>
         <Routes>
           <Route path="/" element={<AnalysisPage />} />
           <Route path="/analizy/:slug" element={<AnalysisGroupPage />} />
@@ -124,13 +131,14 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
           )}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
       </ArticleCatalogContext.Provider>
       <Basement />
       <ClientOnly>
         <Metrica />
         <InfoModal />
-        <PoliticsAgreementBlock />
       </ClientOnly>
+      <PoliticsAgreementBlock />
     </div>
   );
 }

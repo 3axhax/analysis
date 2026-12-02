@@ -2,12 +2,7 @@ import { Modal } from "@shared/ui";
 import { useTranslation } from "react-i18next";
 import { EditUnitForm } from "@features/Admin/units/editUnit/ui/EditUnitForm.tsx";
 import { useEffect, useState } from "react";
-import {
-  addNewUnit,
-  getUnitsListWithTranslate,
-  UnitsListItem,
-  editUnit,
-} from "@entities/units";
+import { addNewUnit, getUnitsListWithTranslate, UnitsListItem, editUnit } from "@entities/units";
 import { useAppDispatch } from "@shared/store/hooks.ts";
 
 interface EditUnitModalProps {

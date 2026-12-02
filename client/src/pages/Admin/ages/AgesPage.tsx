@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { selectAgesError, useAgesWithTranslateLoad } from "@entities/ages";
+import { selectAgesError } from "@entities/ages/model/slice";
+import { useAgesWithTranslateLoad } from "@entities/ages";
 import { AgesList } from "@features/Admin/ages/agesList";
 import { AgesListPagination } from "@features/Admin/ages/agesListPagination";
 import { EditAge } from "@features/Admin/ages/editAges";

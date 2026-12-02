@@ -38,6 +38,17 @@ const { renderPublicPage } = await import('../.prerender/entry-server.js');
 
 const dist = new URL('../dist/', import.meta.url);
 const shell = readFileSync(new URL('index.html', dist), 'utf8');
+// Public first paint must not wait for a separate stylesheet round trip. Vite's
+// CSS is shared with the SPA, including forms that become interactive after hydration.
+const inlinePublicStyles = html => html.replace(
+  /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi,
+  (_tag, href) => {
+    if (!href.startsWith('/assets/') || !href.endsWith('.css')) throw new Error('Unexpected public stylesheet');
+    const css = readFileSync(new URL(href.slice(1), dist), 'utf8');
+    return `<style data-public-styles>${css.replace(/<\/style/gi, '<\\/style')}</style>`;
+  },
+);
+
 if (!shell.includes('<div id="root"></div>')) {
   throw new Error('Expected fresh client HTML template; run npm run build first');
 }
@@ -56,6 +67,7 @@ for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-
   mkdirSync(new URL('./', destination), { recursive: true });
   let html = renderPageHead(shell, path, article?.title, article?.description);
   if (publicPages.has(path)) {
+    html = inlinePublicStyles(html);
     const pageCatalog = path === '/' || isArticleCatalogPath(path) ? catalog : undefined;
     const body = renderPublicPage(path, pageCatalog);
     if (!body.includes('<h1')) throw new Error('Public prerender missing primary heading');

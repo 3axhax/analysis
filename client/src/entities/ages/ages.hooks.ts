@@ -1,6 +1,6 @@
 import { useAppDispatch } from "@shared/store/hooks.ts";
 import { useEffect } from "react";
-import { getAgesList, getAgesListWithTranslate } from "@entities/ages";
+import { getAgesList, getAgesListWithTranslate } from "./model/extraReducers";
 
 export const useAgesLoad = () => {
   const dispatch = useAppDispatch();

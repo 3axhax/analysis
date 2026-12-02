@@ -1,26 +1,37 @@
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { METRICA_CONSENT_EVENT } from "@shared/config/metrica";
 import { Link } from "react-router-dom";
 
+const subscribeToConsent = (onChange: () => void) => {
+  window.addEventListener(METRICA_CONSENT_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(METRICA_CONSENT_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+};
+const readConsent = () => localStorage.getItem("accept_ym");
+const serverConsent = () => null;
+
 export const PoliticsAgreementBlock = () => {
-  const [showBlock, setShowBlock] = useState<boolean>(
-    !localStorage.getItem("accept_ym"),
-  );
+  // Render the same consent notice in public HTML and the hydration pass. Its
+  // first paint must not wait for the application's JavaScript to download.
+  const consent = useSyncExternalStore(subscribeToConsent, readConsent, serverConsent);
+  const showBlock = !consent;
 
   const acceptHandler = () => {
     localStorage.setItem("accept_ym", "1");
     window.dispatchEvent(new Event(METRICA_CONSENT_EVENT));
-    setShowBlock(false);
   };
 
   const refusalHandler = () => {
     localStorage.setItem("accept_ym", "0");
     window.dispatchEvent(new Event(METRICA_CONSENT_EVENT));
-    setShowBlock(false);
   };
 
   return showBlock ? (
     <div
+      data-nosnippet=""
       className={
         "w-full lg:w-9/12 mx-auto fixed left-0 right-0 z-100 bottom-0 max-h-[80dvh] overflow-y-auto bg-cyan-600 text-white leading-tight bg-gradient-to-r from-cyan-800 via-cyan-500 to-cyan-800 bg-[length:300%_100%] dark:shadow-white/20 rounded-t-xl lg:rounded-t-3xl shadow-xl py-3 px-3 lg:py-4 lg:px-8"
       }

@@ -3,7 +3,7 @@ import { useArticleCatalog } from "@shared/catalog/article-catalog";
 import { groupPath } from "@shared/catalog/article-routes.mjs";
 import { ArticleCatalogState } from "./ArticleCatalogState";
 
-import { groupImages } from "@shared/catalog/article-group-images";
+import { groupImages, groupImageSrcSets } from "@shared/catalog/article-group-images";
 
 export function ArticlesPage() {
   const { catalog, failed } = useArticleCatalog();
@@ -31,6 +31,8 @@ export function ArticlesPage() {
               {groupImages[group.alias] && (
                 <img
                   src={groupImages[group.alias]}
+                  srcSet={groupImageSrcSets[group.alias]}
+                  sizes="(min-width: 1024px) 320px, (min-width: 768px) 45vw, calc(100vw - 48px)"
                   alt=""
                   width={960}
                   height={640}

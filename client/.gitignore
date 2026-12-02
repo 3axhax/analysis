@@ -4,3 +4,5 @@
 /dist
 /.prerender
 /.article-catalog.json
+
+/src/shared/assets/optimized

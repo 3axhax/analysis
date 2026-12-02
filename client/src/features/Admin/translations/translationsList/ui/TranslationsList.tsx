@@ -2,11 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useAppDispatch, useAppSelector } from "@shared/store/hooks.ts";
 import { selectTranslationsList } from "@entities/translations/model/slice.ts";
 import { Table, TableData, TableDataRow } from "@shared/ui";
-import {
-  deleteTranslation,
-  getTranslationsList,
-  TranslationsListItem,
-} from "@entities/translations";
+import { deleteTranslation, getTranslationsList, TranslationsListItem } from "@entities/translations";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/16/solid";
 import { useInfoModalData } from "@app/providers/infoModalProvider";
 

@@ -1,9 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { InputWithLabel, RadioGroup } from "@shared/ui";
-import {
-  TranslationLangType,
-  TranslationsListItem,
-} from "@entities/translations";
+import { TranslationLangType, TranslationsListItem } from "@entities/translations";
 import React from "react";
 
 interface EditTranslationFormProps {

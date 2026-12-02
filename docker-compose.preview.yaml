@@ -1,0 +1,14 @@
+# Local production-style client only. Uses the existing dev API on localhost:5050.
+# Build via: npm --prefix client run build:preview
+services:
+  client_preview:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:4173:80"
+    volumes:
+      - ./client/dist:/usr/share/nginx/html:ro
+      - ./client/nginx/client.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run

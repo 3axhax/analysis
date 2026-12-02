@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom';
 // or call the network. The same source text feeds both HTML and Markdown.
 export function publicMarkdown(html, canonical) {
   const { document } = new JSDOM(html).window;
-  document.querySelectorAll('script,style,nav,header,footer,form,button,input,select,textarea,[role="dialog"],[role="tooltip"],svg').forEach(el => el.remove());
+  document.querySelectorAll('script,style,nav,header,footer,form,button,input,select,textarea,[role="dialog"],[role="tooltip"],[data-nosnippet],svg').forEach(el => el.remove());
   const main = document.querySelector('main') ?? document.querySelector('#root') ?? document.body;
   const inline = node => {
     if (node.nodeType === 3) return node.textContent.replace(/\s+/g, ' ');

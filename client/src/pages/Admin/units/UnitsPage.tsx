@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { selectUnitsError, useUnitsWithTranslateLoad } from "@entities/units";
+import { selectUnitsError } from "@entities/units/model/slice";
+import { useUnitsWithTranslateLoad } from "@entities/units";
 import { UnitsList } from "@features/Admin/units/unitsList";
 import { UnitsListPagination } from "@features/Admin/units/unitsListPagination";
 import { EditUnit } from "@features/Admin/units/editUnit";
