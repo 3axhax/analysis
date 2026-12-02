@@ -9,3 +9,5 @@
 - На проверке: финальный мобильный Lighthouse localhost:4173 — Accessibility 100/100, ни одного audit со score 0, runtimeError отсутствует. Отчёт /private/tmp/analysis-accessibility-final.json вне Git. Lint/build и diff --check успешны, тесты 55/55. Рабочий сайт не обновлялся; изменения в ветке 0056-accessibility ожидают приёмки.
 
 - Принят пользователем 02.12.2026: дано указание опубликовать на рабочем сервере. Поставка в работе; исходные проверки успешны.
+
+- Принят, публикация завершена 02.12.2026: код f220e7f, checkout /var/analysis/analysis, образ analysis-client_analysis:f220e7f. Публичный мобильный Lighthouse Accessibility 100/100, неуспешных аудитов нет. HTTP/Markdown/assets/API checks прошли. Обновлён только клиент; backend/БД/PDF без перезапуска.
