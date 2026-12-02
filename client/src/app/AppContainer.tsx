@@ -1,3 +1,4 @@
+import { CatalogAgentTools } from "@shared/lib/agents/CatalogAgentTools";
 import { useEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@shared/store/hooks.ts";
@@ -88,6 +89,7 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
         <Navigation />
       </ClientOnly>
       <ArticleCatalogContext.Provider value={{ catalog, failed }}>
+        <CatalogAgentTools />
         <Routes>
           <Route path="/" element={<AnalysisPage />} />
           <Route path="/analizy/:slug" element={<AnalysisGroupPage />} />

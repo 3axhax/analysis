@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "browse-lab-catalog",
+      "type": "skill-md",
+      "description": "Find public laboratory biomarker articles and their sources on Proanalize without accessing personal test results.",
+      "url": "/.well-known/agent-skills/browse-lab-catalog/SKILL.md",
+      "digest": "sha256:5a7e6d52bc681d7f0744ea78b097a8adc2f866f2b6a6d6f97fd879a1d8128e45"
+    }
+  ]
+}

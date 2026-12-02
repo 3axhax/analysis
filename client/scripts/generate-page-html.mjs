@@ -2,6 +2,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { getPageMetadata, renderPageHead, publicPaths, servicePaths } from '../src/shared/lib/seo/page-metadata.mjs';
 import { getArticleRoute, groupPath, pointPath, isArticleCatalogPath } from '../src/shared/catalog/article-routes.mjs';
+import { publicMarkdown } from './public-markdown.mjs';
 import http from 'node:http';
 import https from 'node:https';
 
@@ -62,6 +63,12 @@ for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-
     html = html.replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${body}</div>${data}`);
   }
   writeFileSync(destination, html);
+  if (publicPages.has(path)) {
+    const markdownPath = path === '/' ? '_markdown/index.md' : `_markdown${path}.md`;
+    const markdownDestination = new URL(markdownPath, dist);
+    mkdirSync(new URL('./', markdownDestination), { recursive: true });
+    writeFileSync(markdownDestination, publicMarkdown(html, getPageMetadata(path, article?.title).canonical));
+  }
 }
 
 const sitemap = ['/', '/articles', ...routes].map((path) => {

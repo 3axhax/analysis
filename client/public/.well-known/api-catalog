@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://proanalize.ru/api/analysisType?view=articles",
+      "service-desc": [
+        {
+          "href": "https://proanalize.ru/docs/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://proanalize.ru/docs/agents.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://proanalize.ru/api/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

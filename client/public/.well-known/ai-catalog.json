@@ -1,0 +1,40 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Проанализируй",
+    "identifier": "proanalize.ru",
+    "documentationUrl": "https://proanalize.ru/docs/agents.md"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:proanalize.ru:mcp:public-catalog",
+      "displayName": "Public laboratory catalog MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://proanalize.ru/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "Find a laboratory biomarker article",
+        "Read public information about ferritin"
+      ]
+    },
+    {
+      "identifier": "urn:air:proanalize.ru:api:public-catalog",
+      "displayName": "Public laboratory catalog API",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://proanalize.ru/docs/openapi.json",
+      "representativeQueries": [
+        "List laboratory biomarkers",
+        "Find biomarker groups and article URLs"
+      ]
+    },
+    {
+      "identifier": "urn:air:proanalize.ru:skills:browse-lab-catalog",
+      "displayName": "Browse laboratory articles",
+      "type": "text/markdown",
+      "url": "https://proanalize.ru/.well-known/agent-skills/browse-lab-catalog/SKILL.md",
+      "representativeQueries": [
+        "Find source links for a biomarker",
+        "Browse public laboratory test articles"
+      ]
+    }
+  ]
+}

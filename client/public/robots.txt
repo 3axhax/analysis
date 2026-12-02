@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # Results and service pages remain crawlable to expose their HTTP noindex.
 Sitemap: https://proanalize.ru/sitemap.xml

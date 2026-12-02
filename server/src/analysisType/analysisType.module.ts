@@ -1,3 +1,4 @@
+import { CatalogMcpController } from '../agents/catalog-mcp.controller';
 import { Module } from '@nestjs/common';
 import { AnalysisTypeController } from './analysisType.controller';
 import { SequelizeModule } from '@nestjs/sequelize';
@@ -8,7 +9,7 @@ import { AnalysisPoint } from '../analysisPoint/analysisPoint.model';
 
 @Module({
   providers: [AnalysisTypeService],
-  controllers: [AnalysisTypeController],
+  controllers: [AnalysisTypeController, CatalogMcpController],
   imports: [
     SequelizeModule.forFeature([
       AnalysisType,

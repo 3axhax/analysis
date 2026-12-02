@@ -1,0 +1,113 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Proanalize public educational catalog",
+    "version": "1.0.0",
+    "description": "Read-only public biomarker catalog. No patient results or diagnostic actions."
+  },
+  "servers": [
+    {
+      "url": "https://proanalize.ru/api"
+    }
+  ],
+  "paths": {
+    "/analysisType": {
+      "get": {
+        "operationId": "getPublicArticleCatalog",
+        "summary": "Read the public article catalog",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "articles"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public groups and biomarker articles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "groups",
+                    "points"
+                  ],
+                  "properties": {
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "alias",
+                          "title",
+                          "pointIds"
+                        ],
+                        "properties": {
+                          "alias": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "pointIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "alias",
+                          "name",
+                          "hint",
+                          "description"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "alias": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "hint": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

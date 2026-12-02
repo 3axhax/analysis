@@ -1,0 +1,4 @@
+{
+  "groups": [{"alias": "synthetic-group", "title": "Синтетический раздел", "pointIds": [1]}],
+  "points": [{"id": 1, "alias": "synthetic-marker", "name": "Синтетический показатель", "hint": "Обезличенный пример", "description": "## Описание\n\nТекст для проверки Markdown.\n\n- Первый пункт\n- Второй пункт\n\n[Источник](https://example.org/source)"}]
+}

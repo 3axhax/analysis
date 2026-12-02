@@ -1,0 +1,15 @@
+# Проанализируй
+
+> Справочная расшифровка лабораторных анализов и публичный каталог показателей. Не является диагнозом.
+
+## Public resources
+- [Каталог статей](https://proanalize.ru/articles)
+- [Документация для агентов](https://proanalize.ru/docs/agents.md)
+- [OpenAPI](https://proanalize.ru/docs/openapi.json)
+- [API catalog](https://proanalize.ru/.well-known/api-catalog)
+- [AI catalog](https://proanalize.ru/.well-known/ai-catalog.json)
+- [Agent Skills](https://proanalize.ru/.well-known/agent-skills/index.json)
+
+Public pages support Accept: text/markdown. MCP: https://proanalize.ru/api/mcp.
+Do not crawl or request patient results, administration, authentication, PDFs or session tokens.
+Public content signals: search=yes, ai-input=yes, ai-train=no.

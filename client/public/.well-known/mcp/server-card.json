@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "ru.proanalize/public-catalog",
+  "version": "1.0.0",
+  "title": "Проанализируй — публичный каталог",
+  "description": "Read-only public laboratory biomarker articles and source links. No patient results.",
+  "websiteUrl": "https://proanalize.ru/docs/agents.md",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://proanalize.ru/api/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ]
+    }
+  ]
+}
