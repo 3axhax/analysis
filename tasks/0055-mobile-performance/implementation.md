@@ -62,3 +62,14 @@ npm --prefix client run preview:production
 | 2 | 100 | 20.5 ms | около 1.0 s | 0 |
 
 Во втором прогоне также проверена категория best-practices: ошибок console нет. Это результаты production-preview с локальным API и каталогом; они не являются гарантией для Vite dev на 5173 или ещё не обновлённого production.
+
+
+## Публикация 02.12.2026
+
+По прямому указанию пользователя код f420f95 закоммичен, слит в main и отправлен в origin вместе с веткой 0055-mobile-performance. Серверный checkout `/var/analysis/analysis` обновлён через `git pull --ff-only origin main`. Существующие локальные production-конфиги сохранены. Публичный каталог получен из работающего backend для сборки.
+
+Собран и проверен образ `analysis-client_analysis:f420f95`; действующая цепочка Compose сохранена и дополнена `runtime/compose.client-f420f95.yaml`. Пересоздан только client_analysis, внешний Nginx проверен и перечитан. Время запуска backend, PostgreSQL, PDF и proxy не изменилось.
+
+Публичные HTTP-проверки успешны: HTML gzip 70 634 байта, входной JS gzip 228 123 байта, inline CSS, SSR cookie notice, 13 WebP по 11–17 КБ, Markdown/Link discovery и API health. Внешний proxy задаёт изображениям годовой max-age; immutable из внутреннего клиентского конфига заменяется этим заголовком. В production JS нет localhost API.
+
+Мобильный Lighthouse 13.6.0 на https://proanalize.ru/ после публикации: Performance **99/100**, Best Practices **100/100**, TBT **100 ms**, FCP/LCP/SI **1.2 s**, CLS **0.038**, ошибок console нет. Это CLI-замер публичного сайта, не отчёт сервиса Google PageSpeed Insights; публичные 100 не заявляются. Локальный preview ранее дал 100/100. JSON замера сохранён локально вне Git в `/private/tmp/analysis-production-lighthouse.json`.
