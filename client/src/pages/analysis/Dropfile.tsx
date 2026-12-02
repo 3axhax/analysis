@@ -30,13 +30,13 @@ export const DropFile = () => {
   return (
     <div className={"mx-auto text-left relative w-full"}>
       <div
-        {...getRootProps()}
+        {...getRootProps({ role: "button" })}
         className={`rounded-[calc(var(--border-radius)*1px)] border-3 border-orange-600 border-dashed p-4 lg:p-8 cursor-grab mb-5 ${isDragActive ? "bg-orange-600/40" : "bg-orange-400/10"}`}
       >
         {error !== "" ? (
           <div className={"bg-red-300 mb-2 p-2 rounded-lg"}>{error}</div>
         ) : null}
-        <input {...getInputProps()} />
+        <input {...getInputProps({ "aria-label": "Выбрать PDF с анализами" })} />
         {loading ? (
           <div className={"text-center my-5"}>
             <div>Обработка PDF...</div>
