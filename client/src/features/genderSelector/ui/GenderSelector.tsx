@@ -27,7 +27,7 @@ export const GenderSelector = ({
         <RadioGroup<GenderType>
           label="Пол"
           labelClassName="gender-switch__legend"
-          className="gender-switch min-w-0 lg:w-[12.5rem] lg:shrink-0"
+          className="gender-switch min-w-0 lg:!w-64 lg:shrink-0"
           name="gender"
           options={genderOptions.map((item) => ({
             ...item,

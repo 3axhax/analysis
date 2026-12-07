@@ -65,7 +65,7 @@ export const RadioGroup = <T = string,>({
               className="radio-input cursor-pointer"
               aria-checked={value === option.value}
             />
-            {option.mobileIcon && <span className="lg:hidden" aria-hidden="true">{option.mobileIcon}</span>}
+            {option.mobileIcon && <span aria-hidden="true">{option.mobileIcon}</span>}
             {option.mobileLabel ? (
               <>
                 <span className="lg:hidden">{option.mobileLabel}</span>

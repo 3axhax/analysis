@@ -21,6 +21,7 @@ import { AgeInDaysSelector } from "@features/ageInDaysSelector";
 
 export const AnalysisForm = () => {
   const formContainer = useRef<HTMLDivElement>(null);
+  const [manualOpen, setManualOpen] = useState(false);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -79,7 +80,7 @@ export const AnalysisForm = () => {
         >
           <div
             className={
-              "flex flex-col gap-3 lg:flex-row lg:justify-between lg:gap-8"
+              "flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4"
             }
           >
             <GenderSelector gender={gender} setGender={handlerGenderSelect} />
@@ -93,7 +94,7 @@ export const AnalysisForm = () => {
               {error}
             </div>
           ) : null}
-          <AnalysisPointList onUpload={() => formContainer.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()} />
+          <AnalysisPointList manualOpen={manualOpen} onManualChange={setManualOpen} onUpload={() => formContainer.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()} />
 
           <div className="pt-6 max-lg:sticky max-lg:bottom-0 max-lg:z-20 max-lg:bg-[var(--canvas)] max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
             <button type={"submit"} className={"btn w-full"} disabled={pending}>

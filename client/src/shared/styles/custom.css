@@ -27,7 +27,6 @@
 }
 .gender-switch,
 .age-field {
-  @media (width < 64rem) {
     position: relative;
     width: 100%;
     margin-top: 0.5rem;
@@ -35,12 +34,11 @@
     border: 1px solid var(--color-gray-300);
     border-radius: 0.75rem;
     background: var(--color-white);
-  }
+
 }
 
 .gender-switch__legend,
 .age-field__legend {
-  @media (width < 64rem) {
     position: absolute;
     top: 0;
     left: 0.75rem;
@@ -50,11 +48,10 @@
     color: var(--color-cyan-800);
     font-size: 0.875rem;
     line-height: 1.25rem;
-  }
+
 }
 
 .gender-switch {
-  @media (width < 64rem) {
     .radio-options {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -90,7 +87,7 @@
       overflow: hidden;
       clip-path: inset(50%);
     }
-  }
+
 }
 .age-unit-select {
   option {

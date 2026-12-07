@@ -9,8 +9,13 @@ import {
   setSelectedPoint,
 } from "@entities/analysisResult";
 
-export const AnalysisPointGroupSelect = ({ onUpload }: { onUpload?: () => void }) => {
-  const [manualVisible, setManualVisible] = useState(!onUpload);
+export const AnalysisPointGroupSelect = ({ onUpload, manualOpen, onManualChange }: { onUpload?: () => void; manualOpen?: boolean; onManualChange?: (open: boolean) => void }) => {
+  const [localManualVisible, setLocalManualVisible] = useState(!onUpload);
+  const manualVisible = manualOpen ?? localManualVisible;
+  const setManualVisible = (open: boolean) => {
+    setLocalManualVisible(open);
+    onManualChange?.(open);
+  };
   const instanceId = useId();
   const dispatch = useAppDispatch();
 
@@ -81,15 +86,15 @@ export const AnalysisPointGroupSelect = ({ onUpload }: { onUpload?: () => void }
   return (
     <div className={`w-full m-auto ${onUpload ? "mb-0" : "mb-4"}`}>
       {onUpload && (
-        <div className="grid grid-cols-2 gap-3 pt-3">
+        <div className="grid grid-cols-2 gap-3 pt-3 lg:hidden">
           <button type="button" className="min-h-11 rounded-md border border-gray-300 bg-gray-50 px-2 py-3 text-sm font-medium whitespace-nowrap text-cyan-800 hover:bg-gray-100 cursor-pointer dark:border-gray-600 dark:bg-gray-800 dark:text-cyan-100" onClick={onUpload}>Загрузи PDF</button>
           <button type="button" className="min-h-11 rounded-md border border-gray-300 bg-gray-50 px-2 py-3 text-sm font-medium whitespace-nowrap text-cyan-800 hover:bg-gray-100 cursor-pointer dark:border-gray-600 dark:bg-gray-800 dark:text-cyan-100" aria-expanded={manualVisible} onClick={() => {
-            setManualVisible((visible) => !visible);
+            setManualVisible(!manualVisible);
             setIsMenuOpen(!manualVisible);
           }}>Ввести вручную</button>
         </div>
       )}
-      {manualVisible && <>
+      <div className={manualVisible ? "block" : "hidden lg:block"}>
       <label
         className={"text-sm font-medium text-gray-700 mb-1 dark:text-gray-100"}
         htmlFor={"analysisPoints"}
@@ -167,7 +172,7 @@ export const AnalysisPointGroupSelect = ({ onUpload }: { onUpload?: () => void }
           )}
         </div>
       </div>
-      </>}
+      </div>
     </div>
   );
 };
