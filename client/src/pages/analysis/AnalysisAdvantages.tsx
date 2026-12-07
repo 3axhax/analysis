@@ -25,7 +25,7 @@ export const AnalysisAdvantages = () => (
       </h2>
       <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left text-gray-800 dark:text-white">
         <li className="flex items-center gap-3 rounded-xl bg-gradient-to-br from-orange-800 via-orange-600 to-orange-800 bg-[length:300%_100%] px-4 py-3 text-white">
-          <KidAdvantagesIcon className="inline size-7 shrink-0 text-white" />
+          <KidAdvantagesIcon className="inline size-7 shrink-0 text-white max-lg:self-start" />
           <div>
             <span className="text-xl lg:text-2xl">
               Есть референсы для малышей до 1 года
@@ -33,14 +33,14 @@ export const AnalysisAdvantages = () => (
           </div>
         </li>
         <li className="flex items-center gap-3 rounded-xl bg-gradient-to-br from-orange-800 via-orange-600 to-orange-800 bg-[length:300%_100%] px-4 py-3 text-white">
-          <MoneyAdvantagesIcon className="inline size-7 shrink-0 text-white" />
+          <MoneyAdvantagesIcon className="inline size-7 shrink-0 text-white max-lg:self-start" />
           <div>
             <span className="text-xl lg:text-2xl">Бесплатно*</span> (до 1 января
             2027 года)
           </div>
         </li>
         <li className="flex items-center gap-3 rounded-xl bg-gradient-to-br from-orange-800 via-orange-600 to-orange-800 bg-[length:300%_100%] px-4 py-3 text-white">
-          <CountAdvantagesIcon className="inline size-7 shrink-0 text-white" />
+          <CountAdvantagesIcon className="inline size-7 shrink-0 text-white max-lg:self-start" />
           <div>
             Используем собственные алгоритмы, за которые несём ответственность,
             а не калейдоскоп ИИ-генераций

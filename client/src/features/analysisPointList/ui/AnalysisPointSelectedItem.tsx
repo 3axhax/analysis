@@ -117,10 +117,10 @@ export const AnalysisPointSelectedItem = ({
         <>
           <div
             className={
-              "flex flex-col lg:flex-row lg:items-center justify-stretch py-2 relative"
+              "grid grid-cols-2 items-center gap-x-3 gap-y-1 lg:flex lg:flex-row lg:gap-0 lg:items-center justify-stretch py-2 relative"
             }
           >
-            <div className="flex min-w-0 items-center pr-10 lg:flex-1 lg:pr-0">
+            <div className="col-span-2 flex min-w-0 items-center pr-10 lg:flex-1 lg:pr-0">
               <label
                 htmlFor={analysisPoint.translationRu.trim().replace(/\s/g, "")}
                 className="block break-words"
@@ -132,7 +132,7 @@ export const AnalysisPointSelectedItem = ({
             <input
               id={analysisPoint.translationRu.trim().replace(/\s/g, "")}
               className={
-                "min-w-0 px-4 py-2 lg:ml-4 lg:w-36 lg:shrink-0 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-green-800 focus:border-green-800 hover:border-green-800 hover:shadow-green-800"
+                "min-w-0 max-lg:bg-white max-lg:dark:text-gray-900 px-4 py-2 lg:ml-4 lg:w-36 lg:shrink-0 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-green-800 focus:border-green-800 hover:border-green-800 hover:shadow-green-800"
               }
               value={pointValue}
               onInput={handlerOnInput}
@@ -143,7 +143,7 @@ export const AnalysisPointSelectedItem = ({
                 name={"unitSelect"}
                 onChange={handlerOnUnitsSelect}
                 placeholder={"ед. изм."}
-                className="mt-4 min-w-0 lg:mt-0 lg:ml-3 lg:w-40 lg:shrink-0"
+                className="min-w-0 lg:ml-3 lg:w-40 lg:shrink-0"
                 options={analysisPoint.units.map((unit) => ({
                   label: unitLabel(
                     unit,
@@ -156,7 +156,7 @@ export const AnalysisPointSelectedItem = ({
                 value={units}
               />
             ) : analysisPoint.units.length === 1 ? (
-              <div className="mt-2 min-w-0 break-words lg:mt-0 lg:ml-3 lg:w-40 lg:shrink-0">
+              <div className="min-w-0 break-words lg:ml-3 lg:w-40 lg:shrink-0">
                 <span>
                   {unitLabel(
                     units || analysisPoint.units[0],

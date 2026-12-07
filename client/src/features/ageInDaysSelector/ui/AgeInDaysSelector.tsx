@@ -1,85 +1,149 @@
-import { SelectUI, SelectUIOption } from "@shared/ui";
-import { useState } from "react";
-import { Baby } from "@shared/ui/Icons/Baby.tsx";
-import { Quest } from "@shared/ui/Icons/Quest.tsx";
+import { useEffect, useId, useRef, useState } from "react";
 
 interface AgeSelectorProps {
   ageInDays: number;
   setAgeInDays: (value: number) => void;
 }
 
+type AgeUnit = "years" | "months" | "days";
+const units = {
+  years: { label: "Лет", multiplier: 360, max: 100 },
+  months: { label: "Месяцев", multiplier: 30, max: 11 },
+  days: { label: "Дней", multiplier: 1, max: 29 },
+};
+
+function fromDays(days: number): { value: string; unit: AgeUnit } {
+  if (!days) return { value: "", unit: "years" };
+  if (days % 360 === 0) return { value: String(days / 360), unit: "years" };
+  if (days % 30 === 0) return { value: String(days / 30), unit: "months" };
+  return { value: String(days), unit: "days" };
+}
+
 export const AgeInDaysSelector = ({
   ageInDays,
   setAgeInDays,
 }: AgeSelectorProps) => {
-  const [ageInMonth, setAgeInMonth] = useState<number>(ageInDays);
-  const [ageInYear, setAgeInYear] = useState<number>(ageInDays);
+  const id = useId();
+  const [input, setInput] = useState(() => fromDays(ageInDays));
+  const lastEmitted = useRef(ageInDays);
+  useEffect(() => {
+    if (ageInDays !== lastEmitted.current) {
+      setInput(fromDays(ageInDays));
+      lastEmitted.current = ageInDays;
+    }
+  }, [ageInDays]);
 
-  const ageInMonthOptions: SelectUIOption<number>[] = [
-    { label: "< 1", value: 1 },
-    ...Array.from({ length: 11 }, (_, i) => ({
-      label: `${i + 1}`,
-      value: (i + 1) * 30,
-    })),
-  ];
-
-  const ageInYearOptions: SelectUIOption<number>[] = Array.from(
-    { length: 100 },
-    (_, i) => ({
-      label: `${i + 1}`,
-      value: (i + 1) * 360,
-    }),
-  );
-
-  const selectMonthHendler = (value: number) => {
-    setAgeInMonth(value);
-    setAgeInYear(0);
-    setAgeInDays(value);
-  };
-
-  const selectYearHendler = (value: number) => {
-    setAgeInMonth(0);
-    setAgeInYear(value);
-    setAgeInDays(value);
-  };
+  const valid = (value: string, unit: AgeUnit) =>
+    /^\d+$/.test(value) &&
+    Number(value) >= 1 &&
+    Number(value) <= units[unit].max;
+  const invalid = input.value !== "" && !valid(input.value, input.unit);
+  function update(value: string, unit: AgeUnit) {
+    setInput({ value, unit });
+    const days = valid(value, unit)
+      ? Number(value) * units[unit].multiplier
+      : 0;
+    lastEmitted.current = days;
+    setAgeInDays(days);
+  }
+  function adjust(delta: number) {
+    const current = Number(input.value);
+    const next = Number.isFinite(current) ? current + delta : 1;
+    update(String(Math.max(1, Math.min(units[input.unit].max, next))), input.unit);
+  }
+  const inputClass =
+    "min-w-0 rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 shadow-sm focus-visible:outline-2 focus-visible:outline-cyan-800 dark:border-gray-600 dark:bg-gray-900 dark:text-white";
+  const stepButtonClass =
+    "flex w-11 shrink-0 items-center justify-center self-stretch bg-cyan-800 text-3xl font-semibold text-white hover:bg-cyan-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white disabled:text-white/50 lg:hidden";
 
   return (
-    <div className={"flex flex-col"}>
-      <span
-        className={"text-lg font-medium text-gray-700 mb-1 dark:text-gray-100 "}
+    <div className="contents lg:grid lg:min-w-0 lg:flex-1 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-x-2 lg:gap-y-1">
+      <label
+        htmlFor={`${id}-value`}
+        className="block text-lg font-medium text-gray-700 dark:text-gray-100 max-lg:col-start-2 max-lg:row-start-1 max-lg:flex max-lg:h-11 max-lg:items-center lg:col-span-2"
       >
-        Введите возраст
-      </span>
-      <div className={"flex flex-col gap-2 lg:flex-row lg:gap-4"}>
-        <SelectUI<number>
-          label={
-            <>
-              В месяцах для детей до 1 года{" "}
-              <Baby className={"size-5 -mt-1 ml-1 inline-flex"} />
-            </>
-          }
-          name={"ageInMonth"}
-          options={ageInMonthOptions}
-          value={ageInMonth}
-          onChange={selectMonthHendler}
-          placeholder="Выберите возраст в месяцах"
-          className="flex-grow"
+        Возраст
+      </label>
+      <div className="row-start-2 flex min-w-0 items-center max-lg:col-start-2 max-lg:overflow-hidden max-lg:rounded-md max-lg:border max-lg:border-gray-300 max-lg:shadow-sm max-lg:focus-within:ring-2 max-lg:focus-within:ring-cyan-800 max-lg:dark:border-gray-600 lg:col-span-1">
+        <button
+          type="button"
+          aria-label="Уменьшить возраст"
+          disabled={input.value !== "" && Number(input.value) <= 1}
+          onClick={() => adjust(-1)}
+          className={stepButtonClass}
+        >
+          −
+        </button>
+        <input
+          id={`${id}-value`}
+          type="number"
+          inputMode="numeric"
+          required
+          min={1}
+          max={units[input.unit].max}
+          step={1}
+          placeholder="Число"
+          value={input.value}
+          onChange={(event) => update(event.target.value, input.unit)}
+          aria-invalid={invalid}
+          aria-describedby={`${id}-hint${invalid ? ` ${id}-error` : ""}`}
+          className={`${inputClass} w-full flex-1 max-lg:min-h-11 max-lg:appearance-textfield max-lg:rounded-none max-lg:border-0 max-lg:px-1 max-lg:text-center max-lg:text-xl max-lg:shadow-none max-lg:focus-visible:outline-none max-lg:[&::-webkit-inner-spin-button]:appearance-none max-lg:[&::-webkit-outer-spin-button]:appearance-none`}
         />
-        <SelectUI<number>
-          label={
-            <>
-              В годах для детей старше 1 года и взрослых{" "}
-              <Quest className={"size-4 -mt-1 ml-1 inline-flex"} />
-            </>
-          }
-          name={"ageInYear"}
-          options={ageInYearOptions}
-          value={ageInYear}
-          onChange={selectYearHendler}
-          placeholder="Выберите возраст в годах"
-          className="flex-grow"
-        />
+        <button
+          type="button"
+          aria-label="Увеличить возраст"
+          disabled={Number(input.value) >= units[input.unit].max}
+          onClick={() => adjust(1)}
+          className={stepButtonClass}
+        >
+          +
+        </button>
       </div>
+        <div className="relative col-start-2 row-start-3 min-w-0 max-lg:mt-2 lg:row-start-2 lg:w-36 lg:shrink-0">
+          <select
+            aria-label="Единица возраста"
+            value={input.unit}
+            onChange={(event) =>
+              update(input.value, event.target.value as AgeUnit)
+            }
+            className={`${inputClass} w-full appearance-none pr-12 max-lg:h-11 max-lg:pl-2 max-lg:pr-6`}
+          >
+            {Object.entries(units).map(([unit, { label }]) => (
+              <option key={unit} value={unit}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-gray-600 dark:text-gray-300 lg:right-4 lg:size-6"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="m6 9 6 6 6-6"
+            />
+          </svg>
+        </div>
+      <p
+        id={`${id}-hint`}
+        className="mt-2 text-sm text-gray-500 dark:text-gray-300 max-lg:col-start-1 max-lg:row-start-3 lg:col-span-2"
+      >
+        Для детей младше года укажите возраст в месяцах или днях.
+      </p>
+      {invalid && (
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="col-span-2 mt-2 text-sm text-red-700 dark:text-red-300"
+        >
+          Введите целое число от 1 до {units[input.unit].max}.
+        </p>
+      )}
     </div>
   );
 };

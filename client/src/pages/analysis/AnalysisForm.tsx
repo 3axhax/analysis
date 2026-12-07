@@ -68,17 +68,17 @@ export const AnalysisForm = () => {
   return (
     <div className="mx-auto text-left relative">
       <div className="b-border">
-        <div className="trail"></div>
+        <div className="trail hidden lg:block"></div>
       </div>
-      <div className="b-border__content p-4 lg:p-8">
+      <div className="b-border__content lg:p-8">
         <DropFile />
         <form
-          className="space-y-2 text-gray-600 dark:text-gray-300"
+          className="space-y-2 p-4 lg:p-0 text-gray-600 dark:text-gray-300"
           onSubmit={handlerSubmit}
         >
           <div
             className={
-              "flex gap:2 flex-col lg:flex-row justify-between lg:gap-8"
+              "grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] items-start gap-x-3 gap-y-1 lg:flex lg:flex-row lg:justify-between lg:gap-8"
             }
           >
             <GenderSelector gender={gender} setGender={handlerGenderSelect} />
@@ -94,9 +94,11 @@ export const AnalysisForm = () => {
           ) : null}
           <AnalysisPointList />
 
-          <button type={"submit"} className={"btn w-full"} disabled={pending}>
-            Расшифровать
-          </button>
+          <div className="max-lg:sticky max-lg:bottom-0 max-lg:z-20 max-lg:bg-[var(--canvas)] max-lg:pt-2 max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            <button type={"submit"} className={"btn w-full"} disabled={pending}>
+              Расшифровать
+            </button>
+          </div>
         </form>
       </div>
     </div>

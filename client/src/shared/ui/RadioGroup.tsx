@@ -1,6 +1,9 @@
+import { useId } from "react";
+
 export interface RadioOption<T = string> {
   value: T;
   label: string;
+  mobileLabel?: string;
   disabled?: boolean;
 }
 
@@ -25,6 +28,7 @@ export const RadioGroup = <T = string,>({
   labelClassName,
   required = false,
 }: RadioGroupProps<T>) => {
+  const id = useId();
   return (
     <fieldset
       className={`radio-group-container flex items-center lg:flex-col lg:items-start ${className ? " " + className : ""}`}
@@ -44,9 +48,11 @@ export const RadioGroup = <T = string,>({
         {options.map((option) => (
           <label
             key={option.value as string}
+            htmlFor={`${id}-${String(option.value)}`}
             className={`radio-label cursor-pointer flex gap-2 items-center ${option.disabled ? "disabled" : ""}`}
           >
             <input
+              id={`${id}-${String(option.value)}`}
               type="radio"
               name={name}
               value={option.value as string}
@@ -58,7 +64,12 @@ export const RadioGroup = <T = string,>({
               className="radio-input cursor-pointer"
               aria-checked={value === option.value}
             />
-            {option.label}
+            {option.mobileLabel ? (
+              <>
+                <span className="lg:hidden">{option.mobileLabel}</span>
+                <span className="hidden lg:inline">{option.label}</span>
+              </>
+            ) : option.label}
           </label>
         ))}
       </div>
