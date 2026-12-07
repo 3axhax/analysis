@@ -3,13 +3,13 @@ import { useAnalysisPointsLoad } from "@entities/analysisPoint";
 import { AnalysisPointSelectedList } from "@features/analysisPointList";
 import { AnalysisPointGroupSelect } from "@features/analysisPointList/ui/AnalysisPointGroupSelect.tsx";
 
-export const AnalysisPointList = () => {
+export const AnalysisPointList = ({ onUpload }: { onUpload?: () => void }) => {
   useAnalysisTypeLoad();
   useAnalysisPointsLoad();
 
   return (
     <>
-      <AnalysisPointGroupSelect />
+      <AnalysisPointGroupSelect onUpload={onUpload} />
       <AnalysisPointSelectedList />
     </>
   );

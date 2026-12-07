@@ -4,6 +4,7 @@ import { SelectAnalysisResultSelectedList } from "@entities/analysisResult";
 
 export const AnalysisPointSelectedList = () => {
   const selectedList = useAppSelector(SelectAnalysisResultSelectedList);
+  if (selectedList.length === 0) return null;
 
   return (
     <div className="lg:contents">

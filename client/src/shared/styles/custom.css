@@ -25,3 +25,103 @@
   offset-anchor: 100% 50%;
   animation: journey var(--speed, 6s) infinite linear;
 }
+.gender-switch,
+.age-field {
+  @media (width < 64rem) {
+    position: relative;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 0.75rem;
+    background: var(--color-white);
+  }
+}
+
+.gender-switch__legend,
+.age-field__legend {
+  @media (width < 64rem) {
+    position: absolute;
+    top: 0;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    padding: 0 0.375rem;
+    background: var(--color-white);
+    color: var(--color-cyan-800);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+.gender-switch {
+  @media (width < 64rem) {
+    .radio-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      border: 1px solid var(--color-cyan-800);
+      border-radius: 0.5rem;
+    }
+    .radio-label {
+      min-height: 44px;
+      justify-content: center;
+      gap: 0.375rem;
+      color: var(--color-cyan-800);
+      font-size: 0.875rem;
+      background: white;
+      touch-action: manipulation;
+    }
+    .radio-label:has(input:checked) {
+      background: var(--color-cyan-800);
+      color: white;
+    }
+    .radio-label:has(input:focus-visible) {
+      outline: 2px solid var(--color-cyan-600);
+      outline-offset: -3px;
+    }
+    .radio-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+.age-unit-select {
+  option {
+    padding: 0.625rem 0.75rem;
+  }
+  @supports (appearance: base-select) {
+    appearance: base-select;
+    &::picker-icon {
+      display: none;
+    }
+    &::picker(select) {
+      appearance: base-select;
+      margin-top: 0.375rem;
+      padding: 0.25rem;
+      border: 1px solid var(--color-gray-300);
+      border-radius: 0.75rem;
+      background: white;
+      color: var(--color-gray-900);
+      box-shadow: 0 8px 24px #0002;
+    }
+    option {
+      border-radius: 0.5rem;
+      cursor: pointer;
+      &:hover,
+      &:focus {
+        background: var(--color-cyan-50);
+      }
+      &:checked {
+        background: var(--color-cyan-800);
+        color: white;
+      }
+    }
+  }
+}

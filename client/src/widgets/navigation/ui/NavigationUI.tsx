@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { JSX, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { Logo } from "@widgets/logo";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { BurgerButton } from "@widgets/navigation/ui/BurgerButton.tsx";
@@ -23,8 +23,13 @@ export const NavigationUI = ({ navItems }: { navItems: NavItem[] }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<string>("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
+  useEffect(() => {
+    if (!location.hash) return;
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [location.pathname, location.hash, location.key]);
+
   return (
-    <header className="header bg-cyan-800 shadow-lg dark:bg-cyan-950 dark:shadow-white/20">
+    <header className={`header bg-cyan-800 shadow-lg dark:bg-cyan-950 dark:shadow-white/20 ${isMobileMenuOpen ? "max-lg:z-110" : ""}`}>
       <Logo />
       <BurgerButton
         isOpen={isMobileMenuOpen}
@@ -135,14 +140,14 @@ export const NavigationUI = ({ navItems }: { navItems: NavItem[] }) => {
                   {item.label}
                 </button>
               ) : (
-                <a
+                <Link
                   onClick={() => setIsMobileMenuOpen(false)}
-                  href={item.path.startsWith("/") ? item.path : "/#" + item.key}
+                  to={item.path.startsWith("/") ? item.path : "/#" + item.key}
                   className={
                     item.isCallToAction
                       ? "relative flex items-center justify-center rounded-full bg-orange-600 hover:bg-orange-700 text-white px-5 py-2 mx-3 my-2 lg:ml-0 lg:mr-6 uppercase whitespace-nowrap transition-colors"
                       : `relative flex w-full overflow-hidden items-center hover:text-shadow-[0_0px_.5px_#faa968]
-                          flex-gap-2 pr-10 pl-3 lg:pl-0 py-2 lg:py-6 bg-cyan-800 dark:bg-cyan-950 z-2 uppercase group lg:whitespace-pre hover:text-orange-50  ${
+                          flex-gap-2 pr-3 pl-3 lg:pr-10 lg:pl-0 py-2 lg:py-6 bg-cyan-800 dark:bg-cyan-950 z-2 uppercase group lg:whitespace-pre hover:text-orange-50 max-lg:[&>svg]:shrink-0 ${
                             location.pathname === item.path
                               ? " text-orange-200"
                               : " text-orange-50"
@@ -154,12 +159,12 @@ export const NavigationUI = ({ navItems }: { navItems: NavItem[] }) => {
                     className={
                       item.isCallToAction
                         ? ""
-                        : "group-hover:translate-x-6 transition-transform duration-200 ease-linear"
+                        : "lg:group-hover:translate-x-6 transition-transform duration-200 ease-linear max-lg:whitespace-nowrap max-lg:text-[clamp(12px,3.8vw,16px)]"
                     }
                   >
                     {item.label}
                   </span>
-                </a>
+                </Link>
               )}
             </li>
           ))}

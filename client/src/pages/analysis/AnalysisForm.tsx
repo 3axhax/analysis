@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { GenderSelector } from "@features/genderSelector";
 import { AnalysisPointList } from "@features/analysisPointList";
 import { useAppDispatch, useAppSelector } from "@shared/store/hooks";
@@ -20,6 +20,7 @@ import { DropFile } from "@pages/analysis/Dropfile.tsx";
 import { AgeInDaysSelector } from "@features/ageInDaysSelector";
 
 export const AnalysisForm = () => {
+  const formContainer = useRef<HTMLDivElement>(null);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -66,7 +67,7 @@ export const AnalysisForm = () => {
   };
 
   return (
-    <div className="mx-auto text-left relative">
+    <div ref={formContainer} className="mx-auto text-left relative">
       <div className="b-border">
         <div className="trail hidden lg:block"></div>
       </div>
@@ -78,7 +79,7 @@ export const AnalysisForm = () => {
         >
           <div
             className={
-              "grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] items-start gap-x-3 gap-y-1 lg:flex lg:flex-row lg:justify-between lg:gap-8"
+              "flex flex-col gap-3 lg:flex-row lg:justify-between lg:gap-8"
             }
           >
             <GenderSelector gender={gender} setGender={handlerGenderSelect} />
@@ -92,9 +93,9 @@ export const AnalysisForm = () => {
               {error}
             </div>
           ) : null}
-          <AnalysisPointList />
+          <AnalysisPointList onUpload={() => formContainer.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()} />
 
-          <div className="max-lg:sticky max-lg:bottom-0 max-lg:z-20 max-lg:bg-[var(--canvas)] max-lg:pt-2 max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <div className="pt-6 max-lg:sticky max-lg:bottom-0 max-lg:z-20 max-lg:bg-[var(--canvas)] max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
             <button type={"submit"} className={"btn w-full"} disabled={pending}>
               Расшифровать
             </button>

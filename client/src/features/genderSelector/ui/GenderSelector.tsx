@@ -1,3 +1,4 @@
+import { GenderIcon } from "./GenderIcon";
 import { RadioGroup, SelectUI } from "@shared/ui";
 import { useAppSelector } from "@shared/store/hooks";
 import { useTranslation } from "react-i18next";
@@ -25,13 +26,13 @@ export const GenderSelector = ({
       {type === "radio" ? (
         <RadioGroup<GenderType>
           label="Пол"
-          labelClassName="max-lg:flex max-lg:h-11 max-lg:items-center"
-          className="min-w-0 max-lg:row-span-2 max-lg:flex-col max-lg:items-start max-lg:gap-y-1 max-lg:[&_.radio-options]:h-[46px] max-lg:[&_.radio-options]:gap-2 max-lg:[&_.radio-label]:min-h-11 max-lg:[&_.radio-label]:min-w-11 max-lg:[&_.radio-label]:touch-manipulation max-lg:[&_.radio-label]:gap-1 max-lg:[&_.radio-label]:text-sm lg:w-[12.5rem] lg:shrink-0"
+          labelClassName="gender-switch__legend"
+          className="gender-switch min-w-0 lg:w-[12.5rem] lg:shrink-0"
           name="gender"
           options={genderOptions.map((item) => ({
             ...item,
             label: tEntities(`gender.${item.label}`),
-            mobileLabel: item.value === "m" ? "Муж" : "Жен",
+            mobileIcon: <GenderIcon male={item.value === "m"} />,
           }))}
           value={gender}
           onChange={setGender}

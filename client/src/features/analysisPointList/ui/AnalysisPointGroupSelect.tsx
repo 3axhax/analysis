@@ -9,7 +9,8 @@ import {
   setSelectedPoint,
 } from "@entities/analysisResult";
 
-export const AnalysisPointGroupSelect = () => {
+export const AnalysisPointGroupSelect = ({ onUpload }: { onUpload?: () => void }) => {
+  const [manualVisible, setManualVisible] = useState(!onUpload);
   const instanceId = useId();
   const dispatch = useAppDispatch();
 
@@ -78,7 +79,17 @@ export const AnalysisPointGroupSelect = () => {
   };
 
   return (
-    <div className={"w-full m-auto mb-8"}>
+    <div className={`w-full m-auto ${onUpload ? "mb-0" : "mb-4"}`}>
+      {onUpload && (
+        <div className="grid grid-cols-2 gap-3 pt-3">
+          <button type="button" className="min-h-11 rounded-md border border-gray-300 bg-gray-50 px-2 py-3 text-sm font-medium whitespace-nowrap text-cyan-800 hover:bg-gray-100 cursor-pointer dark:border-gray-600 dark:bg-gray-800 dark:text-cyan-100" onClick={onUpload}>Загрузи PDF</button>
+          <button type="button" className="min-h-11 rounded-md border border-gray-300 bg-gray-50 px-2 py-3 text-sm font-medium whitespace-nowrap text-cyan-800 hover:bg-gray-100 cursor-pointer dark:border-gray-600 dark:bg-gray-800 dark:text-cyan-100" aria-expanded={manualVisible} onClick={() => {
+            setManualVisible((visible) => !visible);
+            setIsMenuOpen(!manualVisible);
+          }}>Ввести вручную</button>
+        </div>
+      )}
+      {manualVisible && <>
       <label
         className={"text-sm font-medium text-gray-700 mb-1 dark:text-gray-100"}
         htmlFor={"analysisPoints"}
@@ -156,6 +167,7 @@ export const AnalysisPointGroupSelect = () => {
           )}
         </div>
       </div>
+      </>}
     </div>
   );
 };

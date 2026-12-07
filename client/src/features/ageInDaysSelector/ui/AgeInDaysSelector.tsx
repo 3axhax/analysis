@@ -54,17 +54,17 @@ export const AgeInDaysSelector = ({
   const inputClass =
     "min-w-0 rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 shadow-sm focus-visible:outline-2 focus-visible:outline-cyan-800 dark:border-gray-600 dark:bg-gray-900 dark:text-white";
   const stepButtonClass =
-    "flex w-11 shrink-0 items-center justify-center self-stretch bg-cyan-800 text-3xl font-semibold text-white hover:bg-cyan-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white disabled:text-white/50 lg:hidden";
+    "flex w-8 shrink-0 items-center justify-center self-stretch bg-cyan-800 text-3xl font-semibold text-white hover:bg-cyan-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white disabled:text-white/50 lg:hidden";
 
   return (
-    <div className="contents lg:grid lg:min-w-0 lg:flex-1 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-x-2 lg:gap-y-1">
+    <div className="age-field relative grid w-full min-w-0 grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-2 gap-y-1 lg:w-auto lg:flex-1 lg:grid-cols-[auto_minmax(0,1fr)]">
       <label
         htmlFor={`${id}-value`}
-        className="block text-lg font-medium text-gray-700 dark:text-gray-100 max-lg:col-start-2 max-lg:row-start-1 max-lg:flex max-lg:h-11 max-lg:items-center lg:col-span-2"
+        className="age-field__legend block text-lg font-medium text-gray-700 dark:text-gray-100 lg:col-span-2"
       >
         Возраст
       </label>
-      <div className="row-start-2 flex min-w-0 items-center max-lg:col-start-2 max-lg:overflow-hidden max-lg:rounded-md max-lg:border max-lg:border-gray-300 max-lg:shadow-sm max-lg:focus-within:ring-2 max-lg:focus-within:ring-cyan-800 max-lg:dark:border-gray-600 lg:col-span-1">
+      <div className="lg:row-start-2 flex min-w-0 items-center max-lg:col-start-1 max-lg:row-start-1 max-lg:overflow-hidden max-lg:rounded-md max-lg:border max-lg:border-gray-300 max-lg:shadow-sm max-lg:focus-within:ring-2 max-lg:focus-within:ring-cyan-800 max-lg:dark:border-gray-600 lg:col-span-1">
         <button
           type="button"
           aria-label="Уменьшить возраст"
@@ -99,14 +99,14 @@ export const AgeInDaysSelector = ({
           +
         </button>
       </div>
-        <div className="relative col-start-2 row-start-3 min-w-0 max-lg:mt-2 lg:row-start-2 lg:w-36 lg:shrink-0">
+        <div className="relative max-lg:col-start-2 max-lg:row-start-1 min-w-0 lg:col-start-2 lg:row-start-2 lg:w-36 lg:shrink-0">
           <select
             aria-label="Единица возраста"
             value={input.unit}
             onChange={(event) =>
               update(input.value, event.target.value as AgeUnit)
             }
-            className={`${inputClass} w-full appearance-none pr-12 max-lg:h-11 max-lg:pl-2 max-lg:pr-6`}
+            className={`${inputClass} age-unit-select w-full appearance-none pr-12 max-lg:h-11 max-lg:pl-2 max-lg:pr-9`}
           >
             {Object.entries(units).map(([unit, { label }]) => (
               <option key={unit} value={unit}>
@@ -120,7 +120,7 @@ export const AgeInDaysSelector = ({
             fill="none"
             stroke="currentColor"
             strokeWidth={2}
-            className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-gray-600 dark:text-gray-300 lg:right-4 lg:size-6"
+            className="pointer-events-none absolute right-2 top-1/2 size-7 -translate-y-1/2 bg-white text-gray-600 dark:bg-gray-900 dark:text-gray-300 lg:right-4 lg:size-6"
           >
             <path
               strokeLinecap="round"
@@ -131,7 +131,7 @@ export const AgeInDaysSelector = ({
         </div>
       <p
         id={`${id}-hint`}
-        className="mt-2 text-sm text-gray-500 dark:text-gray-300 max-lg:col-start-1 max-lg:row-start-3 lg:col-span-2"
+        className="mt-2 text-sm text-gray-500 dark:text-gray-300 max-lg:col-span-2 max-lg:row-start-2 lg:col-span-2"
       >
         Для детей младше года укажите возраст в месяцах или днях.
       </p>

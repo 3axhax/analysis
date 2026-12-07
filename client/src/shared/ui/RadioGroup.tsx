@@ -1,9 +1,10 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 
 export interface RadioOption<T = string> {
   value: T;
   label: string;
   mobileLabel?: string;
+  mobileIcon?: ReactNode;
   disabled?: boolean;
 }
 
@@ -64,6 +65,7 @@ export const RadioGroup = <T = string,>({
               className="radio-input cursor-pointer"
               aria-checked={value === option.value}
             />
+            {option.mobileIcon && <span className="lg:hidden" aria-hidden="true">{option.mobileIcon}</span>}
             {option.mobileLabel ? (
               <>
                 <span className="lg:hidden">{option.mobileLabel}</span>
