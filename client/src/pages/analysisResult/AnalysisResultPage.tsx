@@ -123,6 +123,30 @@ export const AnalysisResultPage = () => {
           {analysisResult.result.analysisResultPointData.length > 0 && (
             <AnalysisPointDataList resultId={analysisResult.resultId} />
           )}
+          <div data-pdf-omit className="flex flex-wrap justify-center gap-3 px-3 py-4">
+            <button
+              type="button"
+              onClick={download}
+              disabled={exporting}
+              aria-busy={exporting}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-800 to-cyan-600 px-4 py-2 text-white cursor-pointer disabled:opacity-50"
+            >
+              <ArrowDownTrayIcon aria-hidden="true" className="size-5 shrink-0" />
+              Скачать результат
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-800 to-cyan-600 px-4 py-2 text-white cursor-pointer"
+            >
+              {copied ? (
+                <CheckIcon aria-hidden="true" className="size-5 shrink-0" />
+              ) : (
+                <LinkIcon aria-hidden="true" className="size-5 shrink-0" />
+              )}
+              <span aria-live="polite">{copied ? "Ссылка скопирована" : "Скопировать ссылку"}</span>
+            </button>
+          </div>
           {(analysisResult.descriptions.length > 0 ||
             sourceGroups.length > 0) && (
             <>

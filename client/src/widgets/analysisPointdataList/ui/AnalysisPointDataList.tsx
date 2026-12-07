@@ -293,7 +293,7 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
   return (
     <Table
       tableData={tableData}
-      className="result-table"
+      className="result-table max-sm:[&>tbody>tr:nth-child(odd)]:bg-gray-100 max-sm:[&>tbody>tr:nth-child(even)]:bg-white max-sm:dark:[&>tbody>tr:nth-child(odd)]:bg-gray-800 max-sm:dark:[&>tbody>tr:nth-child(even)]:bg-gray-900"
       leadingContent={selector}
     />
   );
