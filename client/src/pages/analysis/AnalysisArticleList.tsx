@@ -98,7 +98,7 @@ export const AnalysisArticleList = () => {
                             className="flex-1 text-base font-medium"
                           >
                             <Link
-                              className="bg-underline-hover inline-flex min-h-6 items-center"
+                              className="inline-flex min-h-6 items-center"
                               to={groupPath(group.alias)}
                             >
                               {group.title}
@@ -127,7 +127,7 @@ export const AnalysisArticleList = () => {
                               <span key={point.id}>
                                 {index > 0 && ", "}
                                 <Link
-                                  className="bg-underline-hover inline-flex min-h-6 items-center"
+                                  className="inline-flex min-h-6 items-center"
                                   to={pointPath(point.alias)}
                                 >
                                   {point.name}

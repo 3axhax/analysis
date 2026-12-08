@@ -9,6 +9,7 @@ import { commonReference } from './interval-reference';
 import { displayReferences } from './interval-display-references';
 import {
   evaluateIntervals,
+  intervalPrerequisitesMet,
   IntervalDescription,
   IntervalInput,
   SourcedInterval,
@@ -42,7 +43,7 @@ export class IntervalReaderService {
     const [intervals, units, rules, descriptions, conditions] =
       await Promise.all([
         this.db.query<SourcedInterval>(
-          'SELECT id,"sourceId","pointId","ageId","genderId","unitId","minValue"::text AS "minValue","maxValue"::text AS "maxValue","minValueEqual","maxValueEqual",status FROM "analysisPointIntervalValue" WHERE "pointId" IN (:pointIds) AND "ageId" IN (:ageIds)',
+          'SELECT id,"sourceId","pointId","ageId","genderId","unitId","minValue"::text AS "minValue","maxValue"::text AS "maxValue","minValueEqual","maxValueEqual",status,"requiredNormalPointId" FROM "analysisPointIntervalValue" WHERE "pointId" IN (:pointIds) AND "ageId" IN (:ageIds)',
           { ...options, replacements: { pointIds, ageIds } },
         ),
         this.db.query<{ pointId: number; unitId: number }>(
@@ -115,16 +116,20 @@ export class IntervalReaderService {
         sourceAppliesToAges(source.ageIds, [interval.ageId])
       );
     });
+    const preliminary = evaluateIntervals(inputs, applicableIntervals, []);
+    const eligibleIntervals = applicableIntervals.filter((interval) =>
+      intervalPrerequisitesMet(interval, preliminary.intervals),
+    );
     return {
-      ...evaluateIntervals(inputs, applicableIntervals, [
+      ...evaluateIntervals(inputs, eligibleIntervals, [
         ...byDescription.values(),
       ]),
       references: inputs.map((input) => ({
         pointId: input.measurement.pointId,
-        reference: commonReference(input, applicableIntervals),
+        reference: commonReference(input, eligibleIntervals),
       })),
       displayReferences: inputs.flatMap((input) =>
-        displayReferences(input, applicableIntervals),
+        displayReferences(input, eligibleIntervals),
       ),
     };
   }

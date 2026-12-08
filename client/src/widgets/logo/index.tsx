@@ -17,7 +17,7 @@ export const Logo = () => {
         Р
         <span
           className={
-            "max-w-0 transition-all duration-400 ease-in-out-cubic group-hover:max-w-[250px]"
+            "max-w-[250px] lg:max-w-0 transition-all duration-400 ease-in-out-cubic group-hover:max-w-[250px]"
           }
         >
           асшифровка&nbsp;
@@ -31,7 +31,7 @@ export const Logo = () => {
         А
         <span
           className={
-            "max-w-0 transition-all duration-400 ease-in-out-cubic group-hover:max-w-[250px]"
+            "max-w-[250px] lg:max-w-0 transition-all duration-400 ease-in-out-cubic group-hover:max-w-[250px]"
           }
         >
           нализов&nbsp;

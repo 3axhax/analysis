@@ -95,7 +95,7 @@ export async function createResultPdf(report: HTMLElement) {
     }
     if (el.matches(".result-table")) paragraph("Референсы", 15);
     const labels = Array.from(el.querySelectorAll("thead th"), th => th.textContent ?? "");
-    const widths = labels.length === 3 ? [62, 49, 73] : [115, 69];
+    const widths = labels.length === 4 ? [48, 40, 40, 56] : labels.length === 3 ? [62, 49, 73] : [115, 69];
     function header() {
       doc.setFontSize(10).setFillColor(teal).rect(margin, y, width, 9, "F");
       let x = margin;

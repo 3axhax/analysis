@@ -14,6 +14,21 @@ export type IntervalStatus = 'LOW' | 'NORMAL' | 'HIGH' | 'OPTIMUM';
 export interface SourcedInterval extends Interval {
   sourceId: number | null;
   status: IntervalStatus | null;
+  requiredNormalPointId?: number | null;
+}
+
+/** Conditional optima require an observed common normal and no common abnormal. */
+export function intervalPrerequisitesMet(
+  interval: SourcedInterval,
+  matched: readonly SourcedInterval[],
+): boolean {
+  if (interval.requiredNormalPointId == null) return true;
+  const required = matched.filter((item) =>
+    item.pointId === interval.requiredNormalPointId && item.sourceId === null &&
+    item.genderId === interval.genderId,
+  );
+  return required.some((item) => item.status === 'NORMAL') &&
+    !required.some((item) => item.status === 'LOW' || item.status === 'HIGH');
 }
 export interface IntervalDescription {
   id: number;
@@ -62,7 +77,10 @@ export function evaluateIntervals(
       }
     }
   }
-  const matchingIntervals = [...matched.values()];
+  const allMatches = [...matched.values()];
+  const matchingIntervals = allMatches.filter((interval) =>
+    intervalPrerequisitesMet(interval, allMatches),
+  );
   return {
     intervals: matchingIntervals,
     descriptions: descriptions.filter((description) =>

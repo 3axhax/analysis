@@ -1,3 +1,5 @@
+import { METHOD45_OPTIMUM_SQL } from './method45-optimum.sql';
+import { ESR_METHOD45_OPTIMUM_SQL } from './esr-method45-optimum.sql';
 import { POINT_TITLE_CAPITALIZATION_SQL } from './point-title-capitalization.sql';
 import { POINT_DESCRIPTIONS_LONG_FORM_SQL } from './point-descriptions-long-form.sql';
 import { PROLACTIN_DESCRIPTION_SQL } from './prolactin-description.sql';
@@ -631,5 +633,7 @@ export class MigrationsService implements OnModuleInit {
       20103,
       POINT_TITLE_CAPITALIZATION_SQL,
     );
+    await runRecordedMigration(this.sequelize, '0104-esr-method45-optimum', 20104, ESR_METHOD45_OPTIMUM_SQL);
+    await runRecordedMigration(this.sequelize, '0105-method45-optimum', 20105, METHOD45_OPTIMUM_SQL);
   }
 }

@@ -7,7 +7,7 @@ import { AnalysisFaq } from "./AnalysisFaq";
 import { AnalysisArticleList } from "./AnalysisArticleList";
 
 export const AnalysisPage = () => (
-  <main className="app w-full">
+  <main className="app w-full -mt-3">
     <AnalysisIntroduction />
     <div className="mb-5 lg:mb-8 lg:w-8/12 sm:w-full" id="analysis">
       <h2 className="text-2xl font-light lg:text-3xl font-sans text-gray-900 mb-2 dark:text-white sr-only">

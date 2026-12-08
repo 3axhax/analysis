@@ -182,7 +182,7 @@ export class IntervalResultReadService {
     const lymphocytes = rows.find(
       (row) => (row.point as AnalysisPoint | null)?.name === 'lymphocyte-count',
     );
-    const hasNlrReference = sources.some(
+    const hasNlrReference = plain.ageInDays >= 1800 || sources.some(
       (source) =>
         source.metadata.derivedPoint === 'nlr' &&
         sourceAppliesToAges(source.ageIds, ageIds),

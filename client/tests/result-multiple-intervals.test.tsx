@@ -125,20 +125,22 @@ it("renders all references, prioritizes optimum per document, and keeps conflict
   const table = screen.getByRole("table");
   expect(table.contains(screen.getByText("Только общие"))).toBe(true);
   fireEvent.click(screen.getByText("Все источники"));
-  expect(within(table).getByText(/3 - 7.*Оптимум/)).toBeTruthy();
+  expect(within(table).getByText(/3 - 7/)).toBeTruthy();
   expect(
     within(table)
-      .getByText(/3 - 7.*Оптимум/)
+      .getByText(/3 - 7/)
       .parentElement?.classList.contains("divide-y"),
   ).toBe(true);
-  expect(within(table).getByText(/1 - 10.*Норма/)).toBeTruthy();
+  expect(within(table).getByText(/1 - 10/)).toBeTruthy();
   expect(within(table).getByText(/> 1, ≤ 9/)).toBeTruthy();
-  expect(within(table).getByText(/4 - 6.*Оптимум/)).toBeTruthy();
+  expect(within(table).getByText(/4 - 6/)).toBeTruthy();
   const cellText =
-    within(table).getByText(/3 - 7.*Оптимум/).parentElement?.textContent ?? "";
-  expect(cellText.indexOf("3 - 7")).toBeLessThan(cellText.indexOf("1 - 10"));
-  expect(cellText.indexOf("1 - 10")).toBeLessThan(cellText.indexOf("3 - 8"));
-  expect(cellText.indexOf("3 - 8")).toBeLessThan(cellText.indexOf("2 - 9"));
+    within(table).getByText(/3 - 7/).parentElement?.textContent ?? "";
+  expect(cellText).not.toContain("1 - 10");
+  const referenceText = within(table).getByText(/1 - 10/).parentElement?.textContent ?? "";
+  expect(referenceText).not.toContain("3 - 7");
+  expect(cellText.indexOf("3 - 7")).toBeLessThan(cellText.indexOf("3 - 8"));
+  expect(referenceText.indexOf("1 - 10")).toBeLessThan(referenceText.indexOf("2 - 9"));
   expect(
     within(table).getAllByText("analysisDescriptionConditionStatus.0"),
   ).toHaveLength(1);
@@ -148,7 +150,8 @@ it("renders all references, prioritizes optimum per document, and keeps conflict
   expect(
     within(table).getAllByText("analysisDescriptionConditionStatus.-1"),
   ).toHaveLength(1);
-  expect(within(table).getAllByText("Оптимум")).toHaveLength(2);
+  expect(within(table).getByRole("columnheader", {name:"Оптимум"})).toBeTruthy();
+  expect(within(table).getAllByText("Отлично, входит в Оптимум")).toHaveLength(2);
   expect(
     within(table).getAllByRole("button", {
       name: "Информация об источнике: Документ А",
@@ -159,14 +162,14 @@ it("renders all references, prioritizes optimum per document, and keeps conflict
 it("filters the table by root source, including the empty selection", () => {
   render(<AnalysisPointDataList resultId="synthetic" />);
   fireEvent.click(screen.getByText("Только общие"));
-  expect(screen.getByText(/1 - 10.*Норма/)).toBeTruthy();
+  expect(screen.getByText(/1 - 10/)).toBeTruthy();
   expect(
     screen.queryByRole("button", {
       name: "Информация об источнике: Документ А",
     }),
   ).toBeNull();
   fireEvent.click(screen.getByText("Только библиотека"));
-  expect(screen.queryByText(/1 - 10.*Норма/)).toBeNull();
+  expect(screen.queryByText(/1 - 10/)).toBeNull();
   expect(
     screen.getAllByRole("button", {
       name: "Информация об источнике: Документ Б",

@@ -119,6 +119,7 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
     header: [
       { name: "name", label: tWidgets("analysisPointDataList.name") },
       { name: "interval", label: tWidgets("analysisPointDataList.interval") },
+      { name: "optimum", label: "Оптимум" },
       { name: "value", label: tWidgets("analysisPointDataList.value") },
     ],
     rows: selectedRows.map((row): TableDataRow[] => {
@@ -185,40 +186,34 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
               )
             ) : (
               <div className="divide-y divide-gray-300 dark:divide-gray-600">
-                {references.map((ref) => {
-                  const hasNormal = references.some(
-                    (other) =>
-                      sourceKey(other) === sourceKey(ref) &&
-                      other.status === "NORMAL",
-                  );
-                  const hasOptimum = references.some(
-                    (other) =>
-                      sourceKey(other) === sourceKey(ref) &&
-                      other.status === "OPTIMUM",
-                  );
-                  const label =
-                    ref.status === "OPTIMUM"
-                      ? " - Оптимум"
-                      : hasNormal && hasOptimum
-                        ? " - Норма"
-                        : "";
-                  return (
-                    <div key={ref.id} className="py-2 first:pt-0 last:pb-0">
-                      {intervalText(ref)}{" "}
-                      {unitLabel(row.pointUnit.name, row.sourceUnitText)}
-                      {label} {ref.source && <SourceInfo source={ref.source} />}
-                    </div>
-                  );
-                })}
+                {references.filter((ref) => ref.status !== "OPTIMUM").map((ref) => (
+                  <div key={ref.id} className="py-2 first:pt-0 last:pb-0">
+                    {intervalText(ref)} {unitLabel(row.pointUnit.name, row.sourceUnitText)}
+                    {ref.source && <SourceInfo source={ref.source} />}
+                  </div>
+                ))}
               </div>
             ),
+        },
+        {
+          name: "optimum",
+          data: references.some((ref) => ref.status === "OPTIMUM") ? (
+            <div className="divide-y divide-gray-300 dark:divide-gray-600">
+              {references.filter((ref) => ref.status === "OPTIMUM").map((ref) => (
+                <div key={ref.id} className="py-2 first:pt-0 last:pb-0">
+                  {intervalText(ref)} {unitLabel(row.pointUnit.name, row.sourceUnitText)}
+                  {ref.source && <SourceInfo source={ref.source} />}
+                </div>
+              ))}
+            </div>
+          ) : "—",
         },
         {
           name: "value",
           data: (
             <span
               className={cn(
-                "flex items-baseline",
+                "flex flex-wrap items-baseline gap-x-1",
                 abnormal ? "font-bold" : "font-normal",
               )}
             >
@@ -230,9 +225,11 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
                 statuses.map(([status, item], index) => (
                   <span key={`${sourceKey(item)}-${status}`}>
                     {index > 0 && ", "}
-                    <AnalysisPointDataListStatus
-                      status={statusValues[status]}
-                    />{" "}
+                    {status === "OPTIMUM" ? (
+                      <span className="text-green-600">Отлично, входит в Оптимум</span>
+                    ) : (
+                      <AnalysisPointDataListStatus status={statusValues[status]} />
+                    )}{" "}
                     {item.source && <SourceInfo source={item.source} />}
                   </span>
                 ))
@@ -293,7 +290,7 @@ export const AnalysisPointDataList = ({ resultId }: { resultId: string }) => {
   return (
     <Table
       tableData={tableData}
-      className="result-table max-sm:[&>tbody>tr:nth-child(odd)]:bg-gray-100 max-sm:[&>tbody>tr:nth-child(even)]:bg-white max-sm:dark:[&>tbody>tr:nth-child(odd)]:bg-gray-800 max-sm:dark:[&>tbody>tr:nth-child(even)]:bg-gray-900"
+      className="result-table result-table--optimum max-sm:[&>tbody>tr:nth-child(odd)]:bg-gray-100 max-sm:[&>tbody>tr:nth-child(even)]:bg-white max-sm:dark:[&>tbody>tr:nth-child(odd)]:bg-gray-800 max-sm:dark:[&>tbody>tr:nth-child(even)]:bg-gray-900"
       leadingContent={selector}
     />
   );

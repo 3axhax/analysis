@@ -1,3 +1,5 @@
+import { ArticleOptimumController } from './article-optimum.controller';
+import { ArticleOptimumService } from './article-optimum.service';
 import { Module } from '@nestjs/common';
 import { IntervalAdminController } from './interval-admin.controller';
 import { IntervalAdminService } from './interval-admin.service';
@@ -18,9 +20,10 @@ import { UnitConversionModule } from '../unitConversion/unit-conversion.module';
     AnalysisPointUnitsModule,
     UnitConversionModule,
   ],
-  controllers: [IntervalAdminController],
+  controllers: [IntervalAdminController, ArticleOptimumController],
   providers: [
     IntervalAdminService,
+    ArticleOptimumService,
     IntervalReaderService,
     IntervalResultService,
     IntervalResultReadService,

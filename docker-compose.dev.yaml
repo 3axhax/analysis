@@ -50,6 +50,7 @@ services:
       - ./client:/app/client
       - /app/client/node_modules
     environment:
+      - ARTICLE_CATALOG_URL=http://server_analysis:5050/analysisType?view=articles
       - CHOKIDAR_USEPOLLING=true
       - WATCHPACK_POLLING=true
 
