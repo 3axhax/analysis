@@ -4,7 +4,10 @@ import { Sequelize } from 'sequelize-typescript';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
 import { AnalysisType } from './analysisType.model';
-import { AnalysisPoint, calculatedAnalysisPointNames } from '../analysisPoint/analysisPoint.model';
+import {
+  AnalysisPoint,
+  calculatedAnalysisPointNames,
+} from '../analysisPoint/analysisPoint.model';
 import { GetAnalysisTypeListQueryDto } from './dto/analysisType.dto';
 import { LangValue } from '../gender/lang-value.enum';
 import { TranslationService } from '../translation/translation.service';
@@ -24,7 +27,10 @@ export class AnalysisTypeService {
   async getAll() {
     return this.analysisTypeRepository.findAll({
       attributes: ['id', 'name'],
-      order: [['articleOrder', 'ASC'], ['id', 'ASC']],
+      order: [
+        ['articleOrder', 'ASC'],
+        ['id', 'ASC'],
+      ],
       include: {
         model: AnalysisPoint,
         attributes: ['id', 'name', 'translationRu', 'translationEn'],
@@ -37,7 +43,10 @@ export class AnalysisTypeService {
 
   async getArticleCatalog() {
     // Only project public catalog fields. Never serialize result or parsing models.
-    const [catalog] = await this.sequelize.query<{ groups: unknown[]; points: unknown[] }>(
+    const [catalog] = await this.sequelize.query<{
+      groups: unknown[];
+      points: unknown[];
+    }>(
       `SELECT
         COALESCE((
           SELECT json_agg(json_build_object(
@@ -63,7 +72,8 @@ export class AnalysisTypeService {
           SELECT json_agg(json_build_object(
             'id', p.id, 'alias', p."urlAlias",
             'name', COALESCE(NULLIF(p."translationRu", ''), p.name),
-            'hint', p."pointHintRu", 'description', p."pointDescriptionRu"
+            'hint', p."pointHintRu", 'description', p."pointDescriptionRu",
+            'hasOptimum', EXISTS (SELECT 1 FROM "analysisPointIntervalValue" oi WHERE oi."pointId"=p.id AND oi.status='OPTIMUM')
           ) ORDER BY p.id)
           FROM "analysisPoint" p WHERE p."urlAlias" IS NOT NULL
         ), '[]'::json) AS points`,

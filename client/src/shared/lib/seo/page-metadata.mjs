@@ -1,6 +1,7 @@
 // Shared by the build generator and the browser: no request or medical data.
 import config from '../../config/page-metadata.json' with { type: 'json' };
 import canonical from '../../config/canonical-pages.json' with { type: 'json' };
+import articleSeo from '../../config/article-seo.json' with { type: 'json' };
 
 export const publicPaths = canonical.paths;
 export const servicePaths = Object.keys(config.servicePages);
@@ -12,9 +13,10 @@ export function getPageMetadata(pathname, articleTitle, articleDescription) {
   const isPublic = isArticle || publicPaths.includes(path);
   const isResult = /^\/result\/[^/]+$/.test(path);
   const service = config.servicePages[path];
+  const articleEntry = articleSeo[path];
   const entry = isArticle ? {
-    title: `${articleTitle} — Проанализируй`,
-    description: articleDescription ?? articleTitle,
+    title: articleEntry?.title ?? `${articleTitle} — Проанализируй`,
+    description: articleEntry?.description ?? articleDescription ?? articleTitle,
     schemaType: 'WebPage',
   } : isPublic ? config.pages[path] : service ?? (isResult ? config.result : config.notFound);
   if (!entry) throw new Error('Missing public page metadata');

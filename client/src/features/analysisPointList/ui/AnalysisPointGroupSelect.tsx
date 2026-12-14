@@ -99,7 +99,7 @@ export const AnalysisPointGroupSelect = ({ onUpload, manualOpen, onManualChange 
         className={"text-sm font-medium text-gray-700 mb-1 dark:text-gray-100"}
         htmlFor={"analysisPoints"}
       >
-        Параметры анализов для ввода и корректировки вручную
+        Добавить показатель
       </label>
       <div style={{ position: "relative" }}>
         <Select<SelectUIOption<number>, true>

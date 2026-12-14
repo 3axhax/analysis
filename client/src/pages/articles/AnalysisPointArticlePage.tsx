@@ -2,7 +2,9 @@ import { useParams } from "react-router-dom";
 import { NotFoundPage } from "@pages/404";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
 import { ArticleCatalogState } from "./ArticleCatalogState";
-import { AltArticleLayout } from "./AltArticleLayout";
+import { StructuredPointArticle } from "./StructuredPointArticle";
+import { EsrArticle } from "./EsrArticle";
+import { HemoglobinArticle } from "./HemoglobinArticle";
 
 export function AnalysisPointArticlePage() {
   const { slug } = useParams();
@@ -10,6 +12,7 @@ export function AnalysisPointArticlePage() {
   if (!catalog) return <ArticleCatalogState failed={failed} />;
   const point = catalog.points.find(({ alias }) => alias === slug);
   if (!point) return <NotFoundPage />;
+  if (point.alias === "esr") return <EsrArticle point={point} catalog={catalog} />;
 
 
   const [description, sources] = (point.description ?? "").split(
@@ -22,77 +25,9 @@ export function AnalysisPointArticlePage() {
     .filter(Boolean);
   const sourceLines = sources?.trim().split(/\r?\n/).filter(Boolean) ?? [];
 
-  const articleBody = (
-    <>
-      {paragraphs.length > 0 && (
-        <div className="space-y-3">
-          {paragraphs.map((paragraph, index) => {
-            const lines = paragraph.split(/\r?\n/);
-            const listStart = lines.findIndex((line) => line.startsWith("- "));
-            if (
-              listStart >= 0 &&
-              lines.slice(listStart).every((line) => line.startsWith("- "))
-            ) {
-              return (
-                <div key={index} className="space-y-2 break-words">
-                  {listStart > 0 && (
-                    <p className="whitespace-pre-line indent-6">
-                      {lines.slice(0, listStart).join("\n")}
-                    </p>
-                  )}
-                  <ul className="ml-6 list-disc space-y-1 pl-5">
-                    {lines.slice(listStart).map((line, lineIndex) => (
-                      <li key={lineIndex}>{line.slice(2)}</li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            }
-            return (
-              <p
-                key={index}
-                className="whitespace-pre-line break-words indent-6"
-              >
-                {paragraph}
-              </p>
-            );
-          })}
-        </div>
-      )}
-      {sourceLines.length > 0 && (
-        <section className="mt-4 break-words" aria-label="Источники">
-          <h2 className="font-medium">Источники</h2>
-          <ul>
-            {sourceLines.map((source, index) => {
-              const url = source.trim();
-              const isLink =
-                URL.canParse(url) && new URL(url).protocol === "https:";
-              return (
-                <li key={index}>
-                  {isLink ? (
-                    <a
-                      className="text-cyan-600 underline"
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {url}
-                    </a>
-                  ) : (
-                    source
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-    </>
-  );
+  if (point.alias === "hemoglobin") return <HemoglobinArticle key={point.id} point={point} catalog={catalog} paragraphs={paragraphs} sourceLines={sourceLines} />;
 
   return (
-    <AltArticleLayout key={point.id} point={point} catalog={catalog}>
-      {articleBody}
-    </AltArticleLayout>
+    <StructuredPointArticle key={point.id} point={point} catalog={catalog} paragraphs={paragraphs} sourceLines={sourceLines} />
   );
 }

@@ -26,10 +26,16 @@ export function AltArticleLayout({
   point,
   catalog,
   children,
+  inlineCheck = false,
+  title,
+  sidebar,
 }: {
   point: ArticlePoint;
   catalog: ArticleCatalog;
   children: ReactNode;
+  inlineCheck?: boolean;
+  title?: string;
+  sidebar?: ReactNode;
 }) {
   const groups = catalog.groups.filter(({ pointIds }) =>
     pointIds.includes(point.id),
@@ -50,7 +56,7 @@ export function AltArticleLayout({
         <ArticleBreadcrumbs title={point.name} />
       </div>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
-        <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1">
+        <div className={`grid min-w-0 gap-8 ${inlineCheck && !sidebar ? "mx-auto max-w-4xl" : "xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1"}`}>
           <div className="min-w-0">
             <article
               itemScope
@@ -75,7 +81,7 @@ export function AltArticleLayout({
                   itemProp="headline"
                   className="text-3xl font-medium leading-tight sm:text-4xl"
                 >
-                  {point.name}
+                  {title ?? point.name}
                 </h1>
                 {point.alias === "alanine-aminotransferase" && <p className="mt-4 text-sm text-gray-600 dark:text-gray-300">
                   Опубликовано:{" "}
@@ -86,7 +92,9 @@ export function AltArticleLayout({
               </header>
               <div
                 itemProp="articleBody"
-                className="space-y-6 text-base leading-relaxed [&_p]:indent-0 [&_section]:mt-8 [&_section]:rounded-xl [&_section]:bg-cyan-50 [&_section]:p-5 dark:[&_section]:bg-gray-800 [&_ul]:space-y-2"
+                className={inlineCheck
+                  ? "space-y-8 text-base leading-relaxed [&_p]:indent-0 [&_ul]:space-y-2"
+                  : "space-y-6 text-base leading-relaxed [&_p]:indent-0 [&_section]:mt-8 [&_section]:rounded-xl [&_section]:bg-cyan-50 [&_section]:p-5 dark:[&_section]:bg-gray-800 [&_ul]:space-y-2"}
               >
                 {children}
               </div>
@@ -107,10 +115,10 @@ export function AltArticleLayout({
               </p>
               <ArticleAnalysisForm />
             </section>
-            <ArticleInterpretations
+            {!inlineCheck && <ArticleInterpretations
               pointId={point.id}
               points={catalog.points}
-            />
+            />}
             {groups.length > 0 && (
               <nav
                 aria-label="Разделы показателя"
@@ -128,12 +136,17 @@ export function AltArticleLayout({
               </nav>
             )}
           </div>
-          <aside
+          {sidebar ? <aside
+            aria-label="Содержание статьи"
+            className="order-first min-w-0 xl:order-last xl:sticky xl:top-28 xl:self-start"
+          >
+            {sidebar}
+          </aside> : !inlineCheck && <aside
             aria-label="Проверка показателя"
             className="min-w-0 empty:hidden xl:self-start xl:sticky xl:top-6"
           >
             <ArticlePointCheck point={point} />
-          </aside>
+          </aside>}
         </div>
         {related.length > 0 && (
           <section

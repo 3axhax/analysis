@@ -27,6 +27,27 @@ if (catalog) {
   }
 }
 
+// Fetch dictionary references before disabling network for pure SSR. Attach only
+// the current point's rows, so home/catalog payloads do not grow with all tables.
+const articleReferences = new Map();
+const referenceBase = process.env.ARTICLE_REFERENCE_BASE_URL ||
+  (catalogUrl ? new URL('analysisPoint/', catalogUrl).href : null);
+if (catalog && referenceBase) {
+  const pending = catalog.points.filter(point => !['esr', 'hemoglobin'].includes(point.alias));
+  await Promise.all(Array.from({ length: Math.min(6, pending.length) }, async () => {
+    while (pending.length) {
+      const point = pending.shift();
+      const response = await fetch(new URL(`${point.id}/references`, referenceBase), {
+        signal: AbortSignal.timeout(15000), redirect: 'error',
+      });
+      if (!response.ok) throw new Error(`Article reference request failed (HTTP ${response.status})`);
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error('Invalid public article references');
+      articleReferences.set(point.id, rows);
+    }
+  }));
+}
+
 // Rendering is pure and uses only the public data loaded above.
 const denyNetwork = () => { throw new Error('Network access is forbidden during public prerender'); };
 globalThis.fetch = denyNetwork;
@@ -58,7 +79,6 @@ const routes = catalog ? [
   ...catalog.points.map(({ alias }) => pointPath(alias).slice(0, -1)),
 ] : [];
 const publicPages = new Set([...publicPaths, ...routes]);
-const serializedCatalog = catalog && JSON.stringify(catalog).replace(/</g, '\\u003c');
 
 for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-found']) {
   if (path !== '/' && !/^\/[a-zA-Z0-9/-]+$/.test(path)) throw new Error('Invalid metadata route');
@@ -68,10 +88,15 @@ for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-
   let html = renderPageHead(shell, path, article?.title, article?.description);
   if (publicPages.has(path)) {
     html = inlinePublicStyles(html);
-    const pageCatalog = path === '/' || isArticleCatalogPath(path) ? catalog : undefined;
+    let pageCatalog = path === '/' || isArticleCatalogPath(path) ? catalog : undefined;
+    const activePoint = catalog?.points.find(point => pointPath(point.alias).slice(0, -1) === path);
+    if (activePoint && articleReferences.has(activePoint.id)) {
+      pageCatalog = { ...catalog, points: catalog.points.map(point => point.id === activePoint.id
+        ? { ...point, references: articleReferences.get(point.id) } : point) };
+    }
     const body = renderPublicPage(path, pageCatalog);
     if (!body.includes('<h1')) throw new Error('Public prerender missing primary heading');
-    const data = pageCatalog ? `<script id="article-catalog-data" type="application/json">${serializedCatalog}</script>` : '';
+    const data = pageCatalog ? `<script id="article-catalog-data" type="application/json">${JSON.stringify(pageCatalog).replace(/</g, '\\u003c')}</script>` : '';
     html = html.replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${body}</div>${data}`);
   }
   writeFileSync(destination, html);
@@ -83,7 +108,7 @@ for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-
   }
 }
 
-const sitemap = ['/', '/articles', ...routes].map((path) => {
+const sitemap = [...publicPages].map((path) => {
   const { canonical } = getPageMetadata(path, getArticleRoute(path, catalog)?.title);
   return `  <url><loc>${canonical}</loc></url>`;
 }).join('\n');

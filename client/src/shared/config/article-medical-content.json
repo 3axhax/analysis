@@ -1,0 +1,1305 @@
+{
+  "sources": {
+    "rbc": {
+      "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-count/",
+      "name": "MedlinePlus — Red Blood Cell Count"
+    },
+    "hct": {
+      "url": "https://medlineplus.gov/lab-tests/hematocrit-test/",
+      "name": "MedlinePlus — Hematocrit Test"
+    },
+    "indices": {
+      "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-indices/",
+      "name": "MedlinePlus — Red Blood Cell Indices"
+    },
+    "rdw": {
+      "url": "https://medlineplus.gov/lab-tests/rdw-red-cell-distribution-width/",
+      "name": "MedlinePlus — RDW"
+    },
+    "plt": {
+      "url": "https://medlineplus.gov/lab-tests/platelet-tests/",
+      "name": "MedlinePlus — Platelet Tests"
+    },
+    "mpv": {
+      "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/",
+      "name": "MedlinePlus — MPV Blood Test"
+    },
+    "ret": {
+      "url": "https://medlineplus.gov/lab-tests/reticulocyte-count/",
+      "name": "MedlinePlus — Reticulocyte Count"
+    },
+    "wbc": {
+      "url": "https://medlineplus.gov/lab-tests/blood-differential/",
+      "name": "MedlinePlus — Blood Differential"
+    },
+    "diff": {
+      "url": "https://medlineplus.gov/ency/article/003657.htm",
+      "name": "MedlinePlus — Blood differential test"
+    },
+    "spep": {
+      "url": "https://medlineplus.gov/ency/article/003540.htm",
+      "name": "MedlinePlus — Protein electrophoresis"
+    },
+    "protein": {
+      "url": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/",
+      "name": "MedlinePlus — Total Protein and A/G Ratio"
+    },
+    "iron": {
+      "url": "https://nutritionalassessment.org/iron/",
+      "name": "Principles of Nutritional Assessment — Iron"
+    },
+    "ferritin": {
+      "url": "https://medlineplus.gov/lab-tests/ferritin-blood-test/",
+      "name": "MedlinePlus — Ferritin Blood Test"
+    },
+    "cp": {
+      "url": "https://medlineplus.gov/lab-tests/ceruloplasmin-test/",
+      "name": "MedlinePlus — Ceruloplasmin Test"
+    },
+    "urea": {
+      "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/",
+      "name": "MedlinePlus — Blood Urea Nitrogen"
+    },
+    "creatinine": {
+      "url": "https://medlineplus.gov/lab-tests/creatinine-test/",
+      "name": "MedlinePlus — Creatinine Test"
+    },
+    "ammonia": {
+      "url": "https://medlineplus.gov/lab-tests/ammonia-levels/",
+      "name": "MedlinePlus — Ammonia Levels"
+    },
+    "ua": {
+      "url": "https://medlineplus.gov/lab-tests/uric-acid-test/",
+      "name": "MedlinePlus — Uric Acid Test"
+    },
+    "alt": {
+      "url": "https://medlineplus.gov/lab-tests/alt-blood-test/",
+      "name": "MedlinePlus — ALT Blood Test"
+    },
+    "ast": {
+      "url": "https://medlineplus.gov/lab-tests/ast-test/",
+      "name": "MedlinePlus — AST Test"
+    },
+    "alp": {
+      "url": "https://medlineplus.gov/lab-tests/alkaline-phosphatase/",
+      "name": "MedlinePlus — Alkaline Phosphatase"
+    },
+    "ggt": {
+      "url": "https://medlineplus.gov/lab-tests/gamma-glutamyl-transferase-ggt-test/",
+      "name": "MedlinePlus — GGT Test"
+    },
+    "ldh": {
+      "url": "https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/",
+      "name": "MedlinePlus — LDH Test"
+    },
+    "bilirubin": {
+      "url": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/",
+      "name": "MedlinePlus — Bilirubin Blood Test"
+    },
+    "tg": {
+      "url": "https://medlineplus.gov/lab-tests/triglycerides-test/",
+      "name": "MedlinePlus — Triglycerides Test"
+    },
+    "glucose": {
+      "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+      "name": "MedlinePlus — Blood Glucose Test"
+    },
+    "insulin": {
+      "url": "https://medlineplus.gov/lab-tests/insulin-in-blood-test/",
+      "name": "MedlinePlus — Insulin in Blood Test"
+    },
+    "cpeptide": {
+      "url": "https://medlineplus.gov/lab-tests/c-peptide-test/",
+      "name": "MedlinePlus — C-Peptide Test"
+    },
+    "a1c": {
+      "url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+      "name": "MedlinePlus — Hemoglobin A1C Test"
+    },
+    "fructosamine": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10516260/",
+      "name": "Sacks et al. — Laboratory Analysis in the Diagnosis and Management of Diabetes Mellitus (2023)"
+    },
+    "ft3": {
+      "url": "https://medlineplus.gov/lab-tests/triiodothyronine-t3-tests/",
+      "name": "MedlinePlus — T3 Tests"
+    },
+    "ft4": {
+      "url": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/",
+      "name": "MedlinePlus — T4 Test"
+    },
+    "antibodies": {
+      "url": "https://medlineplus.gov/lab-tests/thyroid-antibody-tests/",
+      "name": "MedlinePlus — Thyroid Antibody Tests"
+    },
+    "na": {
+      "url": "https://medlineplus.gov/lab-tests/sodium-blood-test/",
+      "name": "MedlinePlus — Sodium Blood Test"
+    },
+    "k": {
+      "url": "https://medlineplus.gov/lab-tests/potassium-blood-test/",
+      "name": "MedlinePlus — Potassium Blood Test"
+    },
+    "ca": {
+      "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/",
+      "name": "MedlinePlus — Calcium Blood Test"
+    },
+    "mg": {
+      "url": "https://medlineplus.gov/lab-tests/magnesium-blood-test/",
+      "name": "MedlinePlus — Magnesium Blood Test"
+    },
+    "p": {
+      "url": "https://medlineplus.gov/lab-tests/phosphate-in-blood-test/",
+      "name": "MedlinePlus — Phosphate in Blood Test"
+    },
+    "cl": {
+      "url": "https://medlineplus.gov/lab-tests/chloride-blood-test/",
+      "name": "MedlinePlus — Chloride Blood Test"
+    },
+    "deritis": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3866949/",
+      "name": "Botros, Sikaris — The De Ritis Ratio: The Test of Time (2013)"
+    },
+    "homa": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11475114/",
+      "name": "Biomarkers of insulin sensitivity/resistance (2024)"
+    },
+    "nlr": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7024748/",
+      "name": "Farkas — The complete blood count to diagnose septic shock (2020)"
+    },
+    "b12": {
+      "url": "https://nutritionalassessment.org/b12/",
+      "name": "Principles of Nutritional Assessment — Vitamin B12"
+    },
+    "c": {
+      "url": "https://nutritionalassessment.org/vitaminc/",
+      "name": "Principles of Nutritional Assessment — Vitamin C"
+    },
+    "a": {
+      "url": "https://nutritionalassessment.org/vitamina/",
+      "name": "Principles of Nutritional Assessment — Vitamin A"
+    },
+    "e": {
+      "url": "https://nutritionalassessment.org/vitamine/",
+      "name": "Principles of Nutritional Assessment — Vitamin E"
+    },
+    "b1": {
+      "url": "https://nutritionalassessment.org/thiamine/",
+      "name": "Principles of Nutritional Assessment — Thiamine"
+    },
+    "b2": {
+      "url": "https://nutritionalassessment.org/riboflavin/",
+      "name": "Principles of Nutritional Assessment — Riboflavin"
+    },
+    "b3": {
+      "url": "https://nutritionalassessment.org/niacin/",
+      "name": "Principles of Nutritional Assessment — Niacin"
+    },
+    "folate": {
+      "url": "https://nutritionalassessment.org/folate/",
+      "name": "Principles of Nutritional Assessment — Folate"
+    },
+    "copper": {
+      "url": "https://nutritionalassessment.org/copper/",
+      "name": "Principles of Nutritional Assessment — Copper"
+    },
+    "zinc": {
+      "url": "https://nutritionalassessment.org/zinc/",
+      "name": "Principles of Nutritional Assessment — Zinc"
+    },
+    "iodine": {
+      "url": "https://nutritionalassessment.org/iodine/",
+      "name": "Principles of Nutritional Assessment — Iodine"
+    },
+    "selenium": {
+      "url": "https://nutritionalassessment.org/selenium/",
+      "name": "Principles of Nutritional Assessment — Selenium"
+    },
+    "d": {
+      "url": "https://medlineplus.gov/lab-tests/vitamin-d-test/",
+      "name": "MedlinePlus — Vitamin D Test"
+    },
+    "prl": {
+      "url": "https://medlineplus.gov/lab-tests/prolactin-levels/",
+      "name": "MedlinePlus — Prolactin Levels"
+    },
+    "urineca": {
+      "url": "https://medlineplus.gov/lab-tests/calcium-in-urine-test/",
+      "name": "MedlinePlus — Calcium in Urine Test"
+    },
+    "crp": {
+      "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
+      "name": "MedlinePlus — C-Reactive Protein Test"
+    },
+    "pct": {
+      "url": "https://medlineplus.gov/lab-tests/procalcitonin-test/",
+      "name": "MedlinePlus — Procalcitonin Test"
+    },
+    "cbc": {
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604207/",
+      "name": "StatPearls — Normal and Abnormal Complete Blood Count With Differential"
+    },
+    "ata": {
+      "url": "https://www.thyroid.org/thyroid-function-tests/",
+      "name": "American Thyroid Association — Thyroid Function Tests"
+    },
+    "cholesterol-causes": {
+      "url": "https://medlineplus.gov/cholesterol.html",
+      "name": "MedlinePlus — Cholesterol"
+    }
+  },
+  "points": {
+    "erythrocyte": {
+      "source": "rbc",
+      "low": "Клеток может становиться меньше при кровопотере, недостатке питательных веществ, болезнях почек или костного мозга.",
+      "high": "Повышение встречается при обезвоживании, недостатке кислорода и избыточном образовании эритроцитов.",
+      "related": [
+        "hemoglobin",
+        "hematocrit",
+        "mcv",
+        "reticulocytes",
+        "ferritin"
+      ],
+      "note": ""
+    },
+    "hematocrit": {
+      "source": "hct",
+      "low": "Доля эритроцитов уменьшается при анемии, кровопотере и увеличении объёма жидкости во время беременности.",
+      "high": "Доля может увеличиваться при обезвоживании или увеличении числа эритроцитов, в том числе при заболеваниях лёгких и сердца.",
+      "related": [
+        "hemoglobin",
+        "erythrocyte",
+        "mcv"
+      ],
+      "note": ""
+    },
+    "mcv": {
+      "source": "indices",
+      "low": "Мелкие эритроциты встречаются при железодефицитной анемии и талассемии — наследственном нарушении образования гемоглобина.",
+      "high": "Крупные эритроциты встречаются при анемии, связанной с недостатком витаминов группы B, и при болезнях печени.",
+      "related": [
+        "hemoglobin",
+        "mch",
+        "rdw",
+        "ferritin",
+        "vitamin-b12-plasma",
+        "serum-folate"
+      ],
+      "note": ""
+    },
+    "mch": {
+      "source": "indices",
+      "low": "Меньше гемоглобина в клетке бывает при железодефицитной анемии.",
+      "high": "Больше гемоглобина в клетке бывает при анемии, связанной с недостатком витаминов группы B.",
+      "related": [
+        "hemoglobin",
+        "mcv",
+        "mchc",
+        "ferritin"
+      ],
+      "note": ""
+    },
+    "mchc": {
+      "source": "indices",
+      "low": "Снижение встречается при железодефицитной анемии и талассемии.",
+      "high": "Повышение встречается при ускоренном разрушении эритроцитов и наследственном сфероцитозе.",
+      "related": [
+        "hemoglobin",
+        "hematocrit",
+        "mcv",
+        "reticulocytes"
+      ],
+      "note": ""
+    },
+    "rdw": {
+      "source": "rdw",
+      "low": "Низкий RDW обычно не указывает на анемию.",
+      "high": "Высокий RDW означает, что размеры клеток сильнее различаются; встречается при разных анемиях.",
+      "related": [
+        "hemoglobin",
+        "mcv",
+        "mch",
+        "vitamin-b12-plasma",
+        "serum-folate"
+      ],
+      "note": "RDW оценивают вместе с MCV: одинаковый разброс размеров может сопровождать разный средний объём клеток."
+    },
+    "rdw-sd": {
+      "source": "rdw",
+      "low": "",
+      "high": "",
+      "related": [
+        "hemoglobin",
+        "mcv",
+        "rdw"
+      ],
+      "note": "RDW-SD измеряет разброс объёмов в фемтолитрах. Причину неоднородности клеток уточняют вместе с MCV и гемоглобином; перечень причин изменения RDW-CV нельзя автоматически переносить на RDW-SD."
+    },
+    "platelets": {
+      "source": "plt",
+      "low": "Причинами могут быть вирусные инфекции, иммунное разрушение тромбоцитов, поражение костного мозга и болезни печени.",
+      "high": "Повышение бывает при воспалении, недостатке железа и заболеваниях костного мозга.",
+      "related": [
+        "mpv",
+        "hemoglobin",
+        "ferritin",
+        "c-reactive-protein"
+      ],
+      "note": ""
+    },
+    "mpv": {
+      "source": "mpv",
+      "low": "Мелкие тромбоциты могут указывать на недостаточное образование новых клеток; среди причин бывают инфекции, лекарства и болезни костного мозга.",
+      "high": "Более крупные тромбоциты могут появляться, когда костный мозг восполняет их ускоренное разрушение.",
+      "related": [
+        "platelets"
+      ],
+      "note": "Средний объём оценивают вместе с количеством тромбоцитов и методом анализатора."
+    },
+    "reticulocytes": {
+      "source": "ret",
+      "low": "Образование новых эритроцитов может снижаться при недостатке железа, B12 или фолата, болезнях почек и костного мозга.",
+      "high": "Количество новых клеток может расти в ответ на кровотечение или ускоренное разрушение эритроцитов.",
+      "related": [
+        "hemoglobin",
+        "erythrocyte",
+        "hematocrit",
+        "ferritin",
+        "vitamin-b12-plasma",
+        "serum-folate"
+      ],
+      "note": ""
+    },
+    "leukocytes": {
+      "source": "wbc",
+      "low": "Число клеток может снижаться при болезнях костного мозга, ВИЧ-инфекции, химиотерапии и действии некоторых лекарств.",
+      "high": "Повышение встречается при инфекциях, воспалении, аллергии и заболеваниях крови.",
+      "related": [
+        "neutrophil-count",
+        "lymphocyte-count",
+        "monocyte-count",
+        "eosinophil-count",
+        "basophil-count"
+      ],
+      "note": "На результат также могут влиять стресс, травмы и курение."
+    },
+    "neutrophil-percentage": {
+      "source": "diff",
+      "low": "Снижение встречается при вирусных инфекциях и химиотерапии.",
+      "high": "Повышение встречается при инфекции, воспалении и стрессе.",
+      "related": [
+        "leukocytes",
+        "neutrophil-count"
+      ],
+      "note": "Процент зависит и от количества других лейкоцитов. Сопоставьте его с абсолютным числом клеток."
+    },
+    "lymphocyte-percentage": {
+      "source": "diff",
+      "low": "Снижение встречается при действии стероидов и химиотерапии.",
+      "high": "Повышение встречается при вирусных инфекциях.",
+      "related": [
+        "leukocytes",
+        "lymphocyte-count"
+      ],
+      "note": "Процент зависит и от количества других лейкоцитов. Сопоставьте его с абсолютным числом клеток."
+    },
+    "monocyte-percentage": {
+      "source": "diff",
+      "low": "",
+      "high": "Повышение встречается при хроническом воспалении и некоторых инфекциях.",
+      "related": [
+        "leukocytes",
+        "monocyte-count"
+      ],
+      "note": "Процент зависит и от количества других лейкоцитов. Сопоставьте его с абсолютным числом клеток."
+    },
+    "eosinophil-percentage": {
+      "source": "diff",
+      "low": "",
+      "high": "Повышение встречается при аллергии и паразитарных инфекциях.",
+      "related": [
+        "leukocytes",
+        "eosinophil-count"
+      ],
+      "note": "Процент зависит и от количества других лейкоцитов. Сопоставьте его с абсолютным числом клеток."
+    },
+    "basophil-percentage": {
+      "source": "diff",
+      "low": "Снижение встречается при острой инфекции.",
+      "high": "Повышение встречается при аллергии и некоторых заболеваниях крови.",
+      "related": [
+        "leukocytes",
+        "basophil-count"
+      ],
+      "note": "Процент зависит и от количества других лейкоцитов. Сопоставьте его с абсолютным числом клеток."
+    },
+    "neutrophil-count": {
+      "source": "cbc",
+      "low": "Снижение бывает при действии лекарств, вирусных инфекциях и нарушении работы костного мозга.",
+      "high": "Повышение встречается при инфекциях, воспалении и стрессе.",
+      "related": [
+        "leukocytes",
+        "neutrophil-percentage"
+      ],
+      "note": "Абсолютное число и процент клеток — разные показатели. Причины изменения уточняют по всей формуле крови; относительное увеличение доли не доказывает увеличения числа клеток."
+    },
+    "lymphocyte-count": {
+      "source": "cbc",
+      "low": "Снижение встречается при инфекциях, иммунодефицитах и действии некоторых лекарств.",
+      "high": "Повышение встречается при некоторых инфекциях и заболеваниях лимфоидных клеток.",
+      "related": [
+        "leukocytes",
+        "lymphocyte-percentage"
+      ],
+      "note": "Абсолютное число и процент клеток — разные показатели. Причины изменения уточняют по всей формуле крови; относительное увеличение доли не доказывает увеличения числа клеток."
+    },
+    "monocyte-count": {
+      "source": "cbc",
+      "low": "Снижение встречается при инфекциях, болезнях костного мозга и действии лекарств.",
+      "high": "Повышение бывает при инфекциях и хроническом воспалении.",
+      "related": [
+        "leukocytes",
+        "monocyte-percentage"
+      ],
+      "note": "Абсолютное число и процент клеток — разные показатели. Причины изменения уточняют по всей формуле крови; относительное увеличение доли не доказывает увеличения числа клеток."
+    },
+    "eosinophil-count": {
+      "source": "cbc",
+      "low": "Снижение встречается при остром стрессе, воспалении и действии глюкокортикоидов.",
+      "high": "Повышение бывает при аллергии и паразитарных инфекциях.",
+      "related": [
+        "leukocytes",
+        "eosinophil-percentage"
+      ],
+      "note": "Абсолютное число и процент клеток — разные показатели. Причины изменения уточняют по всей формуле крови; относительное увеличение доли не доказывает увеличения числа клеток."
+    },
+    "basophil-count": {
+      "source": "cbc",
+      "low": "Снижение бывает при острой инфекции, гипертиреозе и действии лекарств.",
+      "high": "Повышение бывает при некоторых заболеваниях крови.",
+      "related": [
+        "leukocytes",
+        "basophil-percentage"
+      ],
+      "note": "Абсолютное число и процент клеток — разные показатели. Причины изменения уточняют по всей формуле крови; относительное увеличение доли не доказывает увеличения числа клеток."
+    },
+    "albumin-fraction": {
+      "source": "protein",
+      "low": "Снижение концентрации альбумина встречается при болезнях печени и почек, недостаточном питании и ожогах.",
+      "high": "Повышение концентрации бывает при обезвоживании.",
+      "related": [
+        "total-protein"
+      ],
+      "note": "Причины изменения концентрации не переносят напрямую на процент альбумина среди всех белков."
+    },
+    "alpha-1-globulin-fraction": {
+      "source": "spep",
+      "low": "Снижение бывает при недостатке альфа-1-антитрипсина.",
+      "high": "Повышение встречается при остром и хроническом воспалении.",
+      "related": [
+        "total-protein",
+        "alpha-2-globulins"
+      ],
+      "note": ""
+    },
+    "alpha-2-globulins": {
+      "source": "spep",
+      "low": "Снижение встречается при разрушении эритроцитов.",
+      "high": "Повышение встречается при воспалении.",
+      "related": [
+        "total-protein",
+        "alpha-1-globulin-fraction"
+      ],
+      "note": ""
+    },
+    "beta-globulins": {
+      "source": "spep",
+      "low": "Снижение бывает при недостаточном питании.",
+      "high": "Повышение бывает при нарушениях обмена липидов и приёме эстрогенов.",
+      "related": [
+        "total-protein",
+        "cholesterol"
+      ],
+      "note": ""
+    },
+    "beta-1-globulins": {
+      "source": "spep",
+      "low": "",
+      "high": "",
+      "related": [
+        "beta-globulins",
+        "total-protein"
+      ],
+      "note": "Источник описывает бета-глобулины суммарно. Его перечень причин не задаёт отдельные условия для бета-1 и бета-2: эти фракции оценивают по полной электрофореграмме."
+    },
+    "beta-2-globulins": {
+      "source": "spep",
+      "low": "",
+      "high": "",
+      "related": [
+        "beta-globulins",
+        "total-protein"
+      ],
+      "note": "Источник описывает бета-глобулины суммарно. Его перечень причин не задаёт отдельные условия для бета-1 и бета-2: эти фракции оценивают по полной электрофореграмме."
+    },
+    "gamma-globulins": {
+      "source": "spep",
+      "low": "",
+      "high": "Повышение бывает при инфекциях, хроническом воспалении, болезнях печени и некоторых заболеваниях крови.",
+      "related": [
+        "total-protein"
+      ],
+      "note": "Оценивают весь профиль белковых фракций."
+    },
+    "total-protein": {
+      "source": "protein",
+      "low": "Снижение встречается при болезнях печени и почек, недостаточном питании или нарушении всасывания.",
+      "high": "Повышение бывает при некоторых инфекциях и множественной миеломе — заболевании клеток костного мозга.",
+      "related": [
+        "albumin-fraction",
+        "gamma-globulins",
+        "creatinine"
+      ],
+      "note": ""
+    },
+    "ferrum": {
+      "source": "iron",
+      "low": "Снижение бывает при недостатке железа и воспалении.",
+      "high": "Повышение бывает при перегрузке железом.",
+      "related": [
+        "ferritin",
+        "transferrin",
+        "tibc",
+        "transferrin-saturation"
+      ],
+      "note": "Сывороточное железо меняется в течение суток; одно измерение не описывает все запасы."
+    },
+    "transferrin": {
+      "source": "iron",
+      "low": "Снижение встречается при воспалении и перегрузке железом.",
+      "high": "При недостатке железа образование переносчика может усиливаться.",
+      "related": [
+        "ferrum",
+        "ferritin",
+        "tibc",
+        "transferrin-saturation"
+      ],
+      "note": ""
+    },
+    "tibc": {
+      "source": "iron",
+      "low": "Снижение встречается при воспалении и перегрузке железом.",
+      "high": "Повышение встречается при недостатке железа и действии эстрогенов.",
+      "related": [
+        "ferrum",
+        "transferrin",
+        "ferritin",
+        "transferrin-saturation"
+      ],
+      "note": ""
+    },
+    "transferrin-saturation": {
+      "source": "iron",
+      "low": "Снижение бывает при недостатке железа и воспалении.",
+      "high": "Повышение бывает при перегрузке железом.",
+      "related": [
+        "ferrum",
+        "tibc",
+        "ferritin"
+      ],
+      "note": "Отношение зависит от обоих исходных измерений."
+    },
+    "ferritin": {
+      "source": "ferritin",
+      "low": "Низкий уровень указывает на уменьшение запасов железа.",
+      "high": "Повышение бывает при перегрузке железом, воспалении, болезнях печени и других состояниях.",
+      "related": [
+        "ferrum",
+        "transferrin",
+        "transferrin-saturation",
+        "c-reactive-protein"
+      ],
+      "note": "Высокий ферритин сам по себе не доказывает избыток железа."
+    },
+    "ceruloplasmin": {
+      "source": "cp",
+      "low": "Снижение встречается при болезни Вильсона, дефиците меди, тяжёлых болезнях печени и некоторых болезнях почек.",
+      "high": "Повышение бывает при воспалении, беременности и приёме эстрогенов.",
+      "related": [
+        "serum-copper",
+        "alanine-aminotransferase"
+      ],
+      "note": "Показатель оценивают вместе с обменом меди; по нему одному диагноз не устанавливают."
+    },
+    "urea": {
+      "source": "urea",
+      "low": "Снижение образования мочевины бывает при недостатке белка в питании и болезнях печени.",
+      "high": "Повышение бывает при ухудшении работы почек, обезвоживании и питании с большим количеством белка.",
+      "related": [
+        "creatinine",
+        "total-protein"
+      ],
+      "note": "В источнике рассматривается азот мочевины (BUN), поэтому его числовые нормы нельзя подставлять в таблицу мочевины."
+    },
+    "ammonia": {
+      "source": "ammonia",
+      "low": "Низкий уровень обычно не указывает на нарушение здоровья.",
+      "high": "Повышение может означать, что организм хуже выводит аммиак, например при болезни печени; на результат могут влиять лекарства.",
+      "related": [
+        "alanine-aminotransferase",
+        "aspartate-aminotransferase",
+        "bilirubin",
+        "urea"
+      ],
+      "note": ""
+    },
+    "creatinine": {
+      "source": "creatinine",
+      "low": "Снижение встречается при небольшой мышечной массе, недостаточном питании и тяжёлых болезнях печени.",
+      "high": "Повышение бывает при ухудшении работы почек, обезвоживании, повреждении мышц и интенсивной нагрузке.",
+      "related": [
+        "urea"
+      ],
+      "note": "Учитывают мышечную массу, питание и динамику. Нормальный результат не исключает раннюю болезнь почек."
+    },
+    "uric-acid": {
+      "source": "ua",
+      "low": "Низкие значения встречаются редко и обычно сами по себе не вызывают проблем.",
+      "high": "Повышение бывает, если образуется больше мочевой кислоты или почки хуже её выводят; влияют питание и алкоголь.",
+      "related": [
+        "creatinine",
+        "urea"
+      ],
+      "note": "Повышение не равнозначно диагнозу подагры."
+    },
+    "alanine-aminotransferase": {
+      "source": "alt",
+      "low": "Редкое снижение встречается при дефиците B6 и хронической болезни почек.",
+      "high": "Повышение бывает при повреждении печени, в том числе при гепатите и действии лекарств; результат может меняться после интенсивной нагрузки.",
+      "related": [
+        "aspartate-aminotransferase",
+        "bilirubin",
+        "ggtp",
+        "alkaline-phosphatase"
+      ],
+      "note": ""
+    },
+    "aspartate-aminotransferase": {
+      "source": "ast",
+      "low": "Низкая активность обычно считается нормальной.",
+      "high": "Повышение встречается при болезнях печени и повреждении других тканей; влияют операции, нагрузка и некоторые лекарства.",
+      "related": [
+        "alanine-aminotransferase",
+        "bilirubin",
+        "ggtp"
+      ],
+      "note": ""
+    },
+    "alkaline-phosphatase": {
+      "source": "alp",
+      "low": "Снижение бывает при недостаточном питании, дефиците цинка, болезнях щитовидной железы и редкой гипофосфатазии.",
+      "high": "Повышение встречается при нарушении оттока желчи и болезнях костей. У детей и подростков активность выше из-за роста; влияет беременность.",
+      "related": [
+        "ggtp",
+        "bilirubin",
+        "ca",
+        "p",
+        "vitamin-d-25oh-total"
+      ],
+      "note": ""
+    },
+    "ggtp": {
+      "source": "ggt",
+      "low": "Низкая активность обычно не указывает на болезнь печени.",
+      "high": "Повышение бывает при болезнях печени, употреблении алкоголя и действии некоторых лекарств.",
+      "related": [
+        "alkaline-phosphatase",
+        "alanine-aminotransferase",
+        "aspartate-aminotransferase",
+        "bilirubin"
+      ],
+      "note": "Сопоставление с щелочной фосфатазой помогает уточнить происхождение её повышения."
+    },
+    "ldh": {
+      "source": "ldh",
+      "low": "Низкая активность встречается редко и обычно не рассматривается как проблема; возможны влияние витаминов и редкие наследственные особенности.",
+      "high": "Повышение бывает при повреждении тканей, болезнях печени, почек и крови. Разрушение клеток в пробирке и интенсивная нагрузка тоже могут повышать результат.",
+      "related": [
+        "hemoglobin",
+        "reticulocytes",
+        "bilirubin",
+        "alanine-aminotransferase"
+      ],
+      "note": ""
+    },
+    "bilirubin": {
+      "source": "bilirubin",
+      "low": "Низкое значение обычно не вызывает опасений; на него могут влиять лекарства.",
+      "high": "Повышение встречается при ускоренном разрушении эритроцитов, болезнях печени и нарушении оттока желчи.",
+      "related": [
+        "direct-bilirubin",
+        "indirect-bilirubin",
+        "alanine-aminotransferase",
+        "alkaline-phosphatase"
+      ],
+      "note": ""
+    },
+    "direct-bilirubin": {
+      "source": "bilirubin",
+      "low": "",
+      "high": "",
+      "related": [
+        "bilirubin",
+        "indirect-bilirubin",
+        "alanine-aminotransferase"
+      ],
+      "note": "Фракции оценивают вместе с общим билирубином. Общий перечень причин его повышения не определяет, какая фракция изменилась и почему."
+    },
+    "indirect-bilirubin": {
+      "source": "bilirubin",
+      "low": "",
+      "high": "",
+      "related": [
+        "bilirubin",
+        "direct-bilirubin",
+        "alanine-aminotransferase"
+      ],
+      "note": "Фракции оценивают вместе с общим билирубином. Общий перечень причин его повышения не определяет, какая фракция изменилась и почему."
+    },
+    "cholesterol": {
+      "source": "cholesterol-causes",
+      "low": "",
+      "high": "Повышению способствуют питание с избытком насыщенных жиров, курение и некоторые наследственные нарушения. Влиять могут болезни и лекарства.",
+      "related": [
+        "ldl-cholesterol",
+        "hdl-cholesterol",
+        "triglycerides"
+      ],
+      "note": "Общий холестерин оценивают по составу липидного профиля и общему сердечно-сосудистому риску. Одно число не показывает вклад отдельных липопротеинов."
+    },
+    "hdl-cholesterol": {
+      "source": "cholesterol-causes",
+      "low": "Низкий ЛПВП может сопровождать недостаточную физическую активность и курение.",
+      "high": "",
+      "related": [
+        "ldl-cholesterol",
+        "cholesterol",
+        "triglycerides"
+      ],
+      "note": "Результат оценивают вместе с ЛПНП, триглицеридами и другими факторами риска."
+    },
+    "ldl-cholesterol": {
+      "source": "cholesterol-causes",
+      "low": "",
+      "high": "Повышению способствуют избыток насыщенных жиров, курение, наследственные нарушения, некоторые болезни и лекарства.",
+      "related": [
+        "hdl-cholesterol",
+        "triglycerides",
+        "cholesterol"
+      ],
+      "note": "Целевой уровень зависит от общего риска; лабораторный референс не заменяет индивидуальную цель лечения."
+    },
+    "triglycerides": {
+      "source": "tg",
+      "low": "Очень низкий уровень встречается редко.",
+      "high": "Высокий уровень связан с сердечно-сосудистым риском; при очень высоких значениях возрастает риск острого панкреатита.",
+      "related": [
+        "cholesterol",
+        "hdl-cholesterol",
+        "ldl-cholesterol",
+        "glucose"
+      ],
+      "note": "Учитывают, сдавалась ли кровь натощак, питание, алкоголь и лекарства."
+    },
+    "glucose": {
+      "source": "glucose",
+      "low": "Снижение бывает при действии сахароснижающих лекарств и некоторых других состояниях.",
+      "high": "Повышение может указывать на нарушение обмена глюкозы; на результат влияют приём пищи, лекарства и острые заболевания.",
+      "related": [
+        "glycated-hemoglobin",
+        "insulin",
+        "c-peptide"
+      ],
+      "note": "Для анализа натощак, случайного измерения и глюкозотолерантного теста применяются разные критерии."
+    },
+    "insulin": {
+      "source": "insulin",
+      "low": "Низкий инсулин при высокой глюкозе может означать недостаточную выработку гормона.",
+      "high": "Повышенный инсулин при нормальной или немного повышенной глюкозе может сопровождать инсулинорезистентность. При низкой глюкозе рассматривают избыток действия инсулина.",
+      "related": [
+        "glucose",
+        "c-peptide",
+        "homa-ir"
+      ],
+      "note": "Условия сочетания с глюкозой обязательны; по одному инсулину их не оценивают."
+    },
+    "c-peptide": {
+      "source": "cpeptide",
+      "low": "Снижение может означать недостаточную выработку собственного инсулина.",
+      "high": "Повышение бывает при усиленной выработке инсулина и при почечной недостаточности.",
+      "related": [
+        "glucose",
+        "insulin"
+      ],
+      "note": "Результат сопоставляют с глюкозой и лечением; С-пептид сам по себе не используется для диагностики диабета."
+    },
+    "glycated-hemoglobin": {
+      "source": "a1c",
+      "low": "",
+      "high": "Повышение отражает большую долю гемоглобина, связанного с глюкозой; диагностические результаты обычно подтверждают повторным или другим тестом.",
+      "related": [
+        "glucose",
+        "fructosamine",
+        "hemoglobin"
+      ],
+      "note": "Анемии, другие нарушения эритроцитов, болезни почек и печени могут искажать оценку глюкозы по HbA1c."
+    },
+    "fructosamine": {
+      "source": "fructosamine",
+      "low": "",
+      "high": "",
+      "related": [
+        "glucose",
+        "glycated-hemoglobin",
+        "total-protein",
+        "tsh"
+      ],
+      "note": "Фруктозамин отражает среднюю глюкозу за более короткий период, чем HbA1c, поскольку зависит от обновления белков крови. Универсальные цели лечения для него не установлены; результат оценивают вместе с глюкозой и методом лаборатории."
+    },
+    "tsh": {
+      "source": "ata",
+      "low": "Низкий ТТГ при высоком свободном Т4 встречается при избытке тиреоидных гормонов. Низкий ТТГ вместе с низким свободным Т4 может быть связан с нарушением работы гипофиза.",
+      "high": "Высокий ТТГ вместе с низким свободным Т4 указывает на недостаточную функцию самой щитовидной железы.",
+      "related": [
+        "ft4",
+        "ft3",
+        "antibody-to-thyroid-peroxidase"
+      ],
+      "note": "Сочетание с Т4 обязательно для оценки причины. Изменение только ТТГ не определяет все варианты нарушения функции."
+    },
+    "ft3": {
+      "source": "ft3",
+      "low": "Снижение может сопровождать недостаток тиреоидных гормонов.",
+      "high": "Повышение может сопровождать их избыток.",
+      "related": [
+        "tsh",
+        "ft4"
+      ],
+      "note": "Сочетание с ТТГ и свободным Т4 обязательно для оценки причины. Нормальный Т3 сам по себе не исключает болезнь щитовидной железы."
+    },
+    "ft4": {
+      "source": "ft4",
+      "low": "Снижение встречается при недостаточной функции щитовидной железы, некоторых стадиях тиреоидита и нарушениях работы гипофиза.",
+      "high": "Повышение бывает при избыточной функции железы, некоторых стадиях тиреоидита и приёме избытка тиреоидного гормона.",
+      "related": [
+        "tsh",
+        "ft3",
+        "antibody-to-thyroid-peroxidase"
+      ],
+      "note": ""
+    },
+    "antibodies-to-thyroglobulin": {
+      "source": "antibodies",
+      "low": "",
+      "high": "",
+      "related": [
+        "tsh",
+        "ft4"
+      ],
+      "note": "Обнаружение антител может сопровождать аутоиммунные заболевания щитовидной железы. Отрицательный результат и количество антител оценивают вместе с гормонами; это не измерение функции железы."
+    },
+    "antibody-to-thyroid-peroxidase": {
+      "source": "antibodies",
+      "low": "",
+      "high": "",
+      "related": [
+        "tsh",
+        "ft4"
+      ],
+      "note": "Обнаружение антител может сопровождать аутоиммунные заболевания щитовидной железы. Отрицательный результат и количество антител оценивают вместе с гормонами; это не измерение функции железы."
+    },
+    "na": {
+      "source": "na",
+      "low": "Снижение бывает при потере натрия с рвотой или диареей и при задержке лишней воды, например при болезнях сердца, печени или почек.",
+      "high": "Повышение бывает при обезвоживании, болезнях почек и нарушениях гормональной регуляции.",
+      "related": [
+        "k",
+        "cl",
+        "creatinine",
+        "glucose"
+      ],
+      "note": ""
+    },
+    "k": {
+      "source": "k",
+      "low": "Снижение встречается при рвоте, диарее, действии некоторых мочегонных и нарушениях работы надпочечников.",
+      "high": "Повышение бывает при болезнях почек, повреждении тканей и действии некоторых лекарств.",
+      "related": [
+        "na",
+        "mg",
+        "creatinine"
+      ],
+      "note": "Повторное сжимание кулака перед забором крови может временно повысить результат."
+    },
+    "ca": {
+      "source": "ca",
+      "low": "Снижение общего кальция бывает при низком белке крови, недостатке витамина D или магния, болезнях почек и недостатке паратгормона.",
+      "high": "Повышение встречается при избытке паратгормона, некоторых опухолях и длительном избытке витамина D.",
+      "related": [
+        "ionized-calcium",
+        "albumin-fraction",
+        "mg",
+        "p",
+        "vitamin-d-25oh-total"
+      ],
+      "note": "Низкий общий кальций при низком белке не равнозначен снижению ионизированного кальция."
+    },
+    "ionized-calcium": {
+      "source": "ca",
+      "low": "",
+      "high": "",
+      "related": [
+        "ca",
+        "mg",
+        "p",
+        "vitamin-d-25oh-total"
+      ],
+      "note": "Ионизированный кальций — свободная часть кальция крови. Его определяют отдельно, когда важно оценить баланс свободного и связанного кальция; причины изменения общего кальция не переносят на него автоматически."
+    },
+    "mg": {
+      "source": "mg",
+      "low": "Снижение бывает при недостаточном поступлении, нарушении всасывания и усиленных потерях через кишечник или почки.",
+      "high": "Повышение бывает при приёме магнийсодержащих средств и снижении выведения почками.",
+      "related": [
+        "k",
+        "ca",
+        "creatinine"
+      ],
+      "note": ""
+    },
+    "p": {
+      "source": "p",
+      "low": "Снижение бывает при избытке паратгормона и дефиците витамина D.",
+      "high": "Повышение встречается при поздних стадиях болезни почек, недостатке паратгормона и избытке витамина D.",
+      "related": [
+        "ca",
+        "creatinine",
+        "vitamin-d-25oh-total"
+      ],
+      "note": ""
+    },
+    "cl": {
+      "source": "cl",
+      "low": "Снижение бывает при некоторых болезнях сердца и лёгких, недостатке гормонов надпочечников и сдвиге кислотно-основного равновесия в щелочную сторону.",
+      "high": "Повышение встречается при обезвоживании, болезнях почек и сдвиге равновесия в кислую сторону.",
+      "related": [
+        "na",
+        "k",
+        "creatinine"
+      ],
+      "note": "Учитывают потери жидкости, питьевой режим и лекарства."
+    },
+    "de-ritis-ratio": {
+      "source": "deritis",
+      "low": "",
+      "high": "",
+      "related": [
+        "aspartate-aminotransferase",
+        "alanine-aminotransferase"
+      ],
+      "note": "Отношение меняется при изменении АСТ или АЛТ. Его рассматривают вместе с активностью обоих ферментов и клиническими данными; даже нормальные ферменты могут давать разные отношения. Коэффициент сам по себе не устанавливает болезнь печени или сердца."
+    },
+    "homa-ir": {
+      "source": "homa",
+      "low": "",
+      "high": "",
+      "related": [
+        "glucose",
+        "insulin"
+      ],
+      "note": "Индекс рассчитывают по глюкозе и инсулину натощак. Более высокие значения могут отражать меньшую чувствительность к инсулину. Референсы зависят от возраста, пола, популяции и метода измерения инсулина; единый порог для всех людей не установлен."
+    },
+    "nlr": {
+      "source": "nlr",
+      "low": "",
+      "high": "",
+      "related": [
+        "neutrophil-count",
+        "lymphocyte-count",
+        "leukocytes"
+      ],
+      "note": "Отношение может увеличиваться при воспалении и физиологическом стрессе. Оно зависит от обоих видов клеток и не определяет причину инфекции. Пороговые значения из исследований тяжёлых пациентов нельзя автоматически переносить на здоровых людей."
+    },
+    "vitamin-b12-plasma": {
+      "source": "b12",
+      "low": "Снижение может сопровождать недостаточное поступление B12 или нарушение его всасывания, в том числе из-за болезней и лекарств.",
+      "high": "",
+      "related": [
+        "serum-folate",
+        "plasma-total-homocysteine",
+        "hemoglobin",
+        "mcv"
+      ],
+      "note": "Общий B12 зависит и от белков-переносчиков. При сомнительном результате используют сочетание маркеров; высокое число само по себе не описывает доступность витамина клеткам."
+    },
+    "vitamin-c-plasma": {
+      "source": "c",
+      "low": "Снижение бывает при недостаточном поступлении; влияют курение и тяжёлые инфекции.",
+      "high": "Концентрация растёт с поступлением витамина лишь до определённого уровня.",
+      "related": [],
+      "note": "Плазменный показатель отражает недавнее питание и плохо подходит для определения избыточного приёма."
+    },
+    "serum-retinol": {
+      "source": "a",
+      "low": "Снижение может сопровождать истощение запасов витамина A, но сывороточный ретинол не чувствителен к ранним изменениям.",
+      "high": "",
+      "related": [],
+      "note": "Для оценки избытка витамина A используют и другие показатели, включая ретиниловые эфиры. Сам ретинол не позволяет точно измерить запасы в печени."
+    },
+    "vitamin-d-25oh-total": {
+      "source": "d",
+      "low": "Снижение бывает при недостаточном образовании витамина в коже, поступлении или всасывании.",
+      "high": "Очень высокие значения могут возникать при избытке добавок и сопровождаться токсическим действием.",
+      "related": [
+        "ca",
+        "p",
+        "mg"
+      ],
+      "note": "25-ОН витамин D и активный кальцитриол — разные анализы."
+    },
+    "alpha-tocopherol": {
+      "source": "e",
+      "low": "Снижение бывает при нарушении усвоения или переноса витамина E.",
+      "high": "",
+      "related": [
+        "cholesterol",
+        "triglycerides",
+        "alpha-tocopherol-cholesterol-ratio"
+      ],
+      "note": "Концентрация зависит от липидов крови. Её оценивают вместе с отношением токоферола к липидам или холестерину."
+    },
+    "alpha-tocopherol-total-lipids-ratio": {
+      "source": "e",
+      "low": "Низкое отношение может указывать на недостаточную обеспеченность витамином E с учётом липидов.",
+      "high": "",
+      "related": [
+        "alpha-tocopherol",
+        "cholesterol",
+        "triglycerides"
+      ],
+      "note": "Учитывают исходную концентрацию токоферола и состав знаменателя; отношение к общим липидам не равно отношению к холестерину."
+    },
+    "alpha-tocopherol-cholesterol-ratio": {
+      "source": "e",
+      "low": "Низкое отношение используют при оценке недостаточной обеспеченности витамином E.",
+      "high": "",
+      "related": [
+        "alpha-tocopherol",
+        "cholesterol"
+      ],
+      "note": "Отношение учитывает перенос токоферола липопротеинами. Для сравнения необходимы одинаковые единицы и именно холестерин в знаменателе."
+    },
+    "thiamine-diphosphate-whole-blood": {
+      "source": "b1",
+      "low": "Снижение может отражать недостаточную обеспеченность тиамином.",
+      "high": "",
+      "related": [
+        "erythrocyte-transketolase-activity"
+      ],
+      "note": "Универсальные клинические пороги для тиаминдифосфата не установлены. Цельная кровь и эритроциты — разные образцы: сравнивают только соответствующие методики и единицы."
+    },
+    "thiamine-diphosphate-erythrocytes": {
+      "source": "b1",
+      "low": "Снижение может отражать недостаточную обеспеченность тиамином.",
+      "high": "",
+      "related": [
+        "erythrocyte-transketolase-activity"
+      ],
+      "note": "Универсальные клинические пороги для тиаминдифосфата не установлены. Цельная кровь и эритроциты — разные образцы: сравнивают только соответствующие методики и единицы."
+    },
+    "erythrocyte-transketolase-activity": {
+      "source": "b1",
+      "low": "",
+      "high": "",
+      "related": [
+        "thiamine-diphosphate-erythrocytes",
+        "thiamine-diphosphate-whole-blood"
+      ],
+      "note": "Базальная активность транскетолазы и коэффициент её активации — разные измерения. Высокий коэффициент после добавления кофактора используют для выявления дефицита тиамина; этот вывод нельзя переносить на высокую базальную активность фермента."
+    },
+    "erythrocyte-glutathione-reductase-activation": {
+      "source": "b2",
+      "low": "",
+      "high": "Высокий коэффициент означает, что добавление FAD сильнее увеличивает активность фермента; это используют при оценке недостатка рибофлавина.",
+      "related": [],
+      "note": "Это функциональная проба, а не концентрация витамина B2. Метод и факторы, влияющие на фермент, учитывают отдельно."
+    },
+    "urine-n1-methylnicotinamide-creatinine": {
+      "source": "b3",
+      "low": "Низкое выделение метаболита может отражать недостаточную обеспеченность ниацином.",
+      "high": "",
+      "related": [
+        "urine-2-pyridone-creatinine",
+        "urine-2-pyridone-n1-mna-ratio"
+      ],
+      "note": "Сопоставляют способ сбора мочи и пересчёт на креатинин. Для беременности применимость критериев проверяют отдельно."
+    },
+    "urine-2-pyridone-creatinine": {
+      "source": "b3",
+      "low": "Низкое выделение 2-пиридона используют при оценке недостаточной обеспеченности ниацином.",
+      "high": "",
+      "related": [
+        "urine-n1-methylnicotinamide-creatinine",
+        "urine-2-pyridone-n1-mna-ratio"
+      ],
+      "note": "Результат оценивают с другим метаболитом и способом сбора мочи; концентрация и выделение за сутки не взаимозаменяемы."
+    },
+    "urine-2-pyridone-n1-mna-ratio": {
+      "source": "b3",
+      "low": "",
+      "high": "",
+      "related": [
+        "urine-n1-methylnicotinamide-creatinine",
+        "urine-2-pyridone-creatinine"
+      ],
+      "note": "Низкое отношение может выявлять тяжёлую недостаточность ниацина с пеллагрой, но плохо отражает пограничную обеспеченность. Источник не рекомендует использовать его для оценки небольшого недостатка ниацина."
+    },
+    "serum-folate": {
+      "source": "folate",
+      "low": "Низкая концентрация может отражать недостаток фолата.",
+      "high": "",
+      "related": [
+        "erythrocyte-folate",
+        "vitamin-b12-plasma",
+        "plasma-total-homocysteine",
+        "hemoglobin"
+      ],
+      "note": "Сывороточный фолат и фолат эритроцитов — разные маркеры. При оценке анемии учитывают B12: проявления дефицита этих витаминов могут быть похожи."
+    },
+    "erythrocyte-folate": {
+      "source": "folate",
+      "low": "Снижение используют при оценке недостаточности фолата.",
+      "high": "",
+      "related": [
+        "serum-folate",
+        "vitamin-b12-plasma",
+        "hemoglobin",
+        "mcv"
+      ],
+      "note": "Фолат эритроцитов оценивают по критериям для этого образца, отдельно от сывороточного фолата."
+    },
+    "plasma-total-homocysteine": {
+      "source": "folate",
+      "low": "",
+      "high": "Повышение может сопровождать нарушения обмена, в котором участвуют фолат, B12, B6 и рибофлавин.",
+      "related": [
+        "serum-folate",
+        "vitamin-b12-plasma",
+        "creatinine"
+      ],
+      "note": "Это функциональный маркер, который сам по себе не определяет, какого витамина недостаточно."
+    },
+    "serum-copper": {
+      "source": "copper",
+      "low": "Низкая сывороточная медь может быть признаком выраженного дефицита, но плохо выявляет пограничную недостаточность.",
+      "high": "На концентрацию могут влиять инфекция и стресс, а также изменения церулоплазмина.",
+      "related": [
+        "ceruloplasmin"
+      ],
+      "note": "Медь в сыворотке и её общее содержание в организме — разные величины."
+    },
+    "serum-zinc": {
+      "source": "zinc",
+      "low": "Низкий результат используют вместе с питанием, анамнезом и клиническими данными; чувствительного одиночного теста на небольшой дефицит нет.",
+      "high": "Разрушение эритроцитов в пробе и задержка отделения сыворотки могут повышать результат.",
+      "related": [],
+      "note": "Учитывают время суток, приём пищи, возраст, пол и качество образца."
+    },
+    "urine-iodine-concentration": {
+      "source": "iodine",
+      "low": "",
+      "high": "",
+      "related": [
+        "tsh",
+        "ft4"
+      ],
+      "note": "Концентрация отражает недавнее поступление йода и сильно меняется между пробами. Её применяют для оценки групп населения; разовая проба не подходит для диагностики дефицита или избытка йода у отдельного человека."
+    },
+    "serum-selenium": {
+      "source": "selenium",
+      "low": "Низкий уровень встречается при недостаточном поступлении селена и недостатке белка.",
+      "high": "",
+      "related": [
+        "selenoprotein-p",
+        "erythrocyte-glutathione-peroxidase-activity"
+      ],
+      "note": "Общий селен объединяет разные соединения. Его концентрация не равна активности отдельного фермента."
+    },
+    "selenoprotein-p": {
+      "source": "selenium",
+      "low": "Малая обеспеченность селеном может сопровождаться меньшей концентрацией этого переносчика.",
+      "high": "",
+      "related": [
+        "serum-selenium",
+        "erythrocyte-glutathione-peroxidase-activity"
+      ],
+      "note": "Ответ на добавление селена зависит от исходной обеспеченности. Максимум разных селенопротеинов достигается при разных условиях."
+    },
+    "erythrocyte-glutathione-peroxidase-activity": {
+      "source": "selenium",
+      "low": "",
+      "high": "",
+      "related": [
+        "serum-selenium",
+        "selenoprotein-p"
+      ],
+      "note": "Активность эритроцитарной глутатионпероксидазы используют как функциональный маркер селена. Это отдельная изоформа: пороги и выводы для плазменной глутатионпероксидазы нельзя переносить на эритроциты."
+    },
+    "prolactin": {
+      "source": "prl",
+      "low": "Редкое снижение может быть связано с нарушением работы гипофиза.",
+      "high": "Вне беременности и кормления повышение бывает при пролактиноме, гипотиреозе, болезнях почек и действии лекарств; небольшое повышение возможно при стрессе и нагрузке.",
+      "related": [
+        "tsh",
+        "ft4",
+        "creatinine"
+      ],
+      "note": "Беременность, кормление, сон и время забора крови меняют условия оценки; обычный референс для них может не подходить."
+    },
+    "urine-calcium-24h": {
+      "source": "urineca",
+      "low": "Снижение бывает при болезнях почек, недостатке паратгормона, витамина D или магния и нарушении всасывания.",
+      "high": "Повышение бывает при избытке паратгормона, некоторых болезнях костей и других состояниях.",
+      "related": [
+        "ca",
+        "creatinine",
+        "vitamin-d-25oh-total",
+        "mg"
+      ],
+      "note": "Учитывают полноту суточного сбора, питание и лекарства. Суточное выделение нельзя заменять концентрацией в разовой пробе."
+    },
+    "c-reactive-protein": {
+      "source": "crp",
+      "low": "В норме СРБ присутствует в крови в малом количестве.",
+      "high": "Повышение может указывать на воспаление; на концентрацию также влияют ожирение и некоторые гормональные препараты.",
+      "related": [
+        "leukocytes",
+        "neutrophil-count",
+        "esr"
+      ],
+      "note": "СРБ не показывает сам по себе причину и место воспаления."
+    },
+    "procalcitonin": {
+      "source": "pct",
+      "low": "",
+      "high": "Повышение встречается при системной бактериальной инфекции; умеренное повышение бывает также после травмы, ожога или операции.",
+      "related": [
+        "c-reactive-protein",
+        "leukocytes",
+        "neutrophil-count"
+      ],
+      "note": "Показатель используют преимущественно при тяжёлом состоянии. Небольшой результат не исключает начинающуюся инфекцию; при лечении динамику оценивает врач."
+    }
+  }
+}

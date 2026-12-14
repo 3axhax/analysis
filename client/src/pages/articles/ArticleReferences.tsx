@@ -1,0 +1,49 @@
+import { useEffect, useState } from "react";
+import type { ArticlePoint } from "@shared/catalog/article-catalog";
+import { unitLabel } from "@entities/units";
+import Request from "@shared/transport/RestAPI";
+import { referenceAge, referenceBounds } from "./article-reference-format";
+
+export function ArticleReferences({ point }: { point: ArticlePoint }) {
+  const [rows, setRows] = useState(point.references);
+  const [failed, setFailed] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  useEffect(() => {
+    if (point.references) { setRows(point.references); return; }
+    let active = true;
+    Request.get(`/analysisPoint/${point.id}/references`).then(({ data }) => {
+      if (active && Array.isArray(data)) setRows(data);
+    }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [point.id, point.references]);
+  if (failed && !rows) return <p role="status">Не удалось загрузить референсы. Сверьте диапазон с бланком лаборатории.</p>;
+  if (!rows) return <p role="status">Загружаем референсы из справочника…</p>;
+  const sourcedRows = rows.filter((row) => row.sourceId !== null && row.source?.name.trim());
+  if (!sourcedRows.length) return <p>Для этого показателя пока нет референсов с указанным источником. Используйте диапазон и метод, указанные на бланке лаборатории.</p>;
+  const sources = [...new Map(sourcedRows.map((r) => [String(r.sourceId), r.source])).entries()];
+  const activeSource = selected === "all" || sources.some(([key]) => key === selected) ? selected! : sources[0][0];
+  // The catalog uses 360 days per year. Show intervals applicable to adults
+  // first, including source ranges that also cover children; keep their bounds.
+  const visible = sourcedRows.filter((r) => activeSource === "all" || String(r.sourceId) === activeSource)
+    .sort((a, b) => Number(b.ageEndDays >= 18 * 360) - Number(a.ageEndDays >= 18 * 360));
+  return <div className="space-y-4">
+    {sources.length > 1 && <label className="block text-sm font-medium">Источник референсов
+      <select value={activeSource} onChange={(e) => setSelected(e.target.value)} className="mt-2 block w-full min-w-0 rounded-lg border border-gray-300 bg-white p-2 text-gray-900 dark:bg-gray-900 dark:text-white">
+        {sources.map(([id, source]) => <option key={id} value={id}>{source!.name}</option>)}
+        <option value="all">Все источники</option>
+      </select>
+    </label>}
+    <div role="region" aria-label="Таблица референсов" tabIndex={0} className="max-h-96 overflow-auto rounded-xl border border-gray-300 focus-visible:outline-2 focus-visible:outline-cyan-800 dark:border-gray-600">
+      <table className="w-full text-left text-sm">
+        <caption className="sr-only">Референсы: {point.name}</caption>
+        <thead className="sticky top-0 bg-cyan-800 text-white"><tr>{["Возраст", "Пол", "Референс", "Единица", "Источник"].map((h) => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
+        <tbody>{visible.map((row, i) => <tr key={i} className="border-t border-gray-300 odd:bg-gray-50 even:bg-white dark:border-gray-600 dark:odd:bg-gray-800 dark:even:bg-gray-900">
+          <td className="p-3">{referenceAge(row)}</td><td className="p-3">{row.gender === "m" ? "Мужской" : row.gender === "f" ? "Женский" : row.gender}</td>
+          <td className="p-3"><span className="whitespace-nowrap">{referenceBounds(row)}</span>{row.requiredNormalPoint && <p className="mt-1">При нормальном значении: {row.requiredNormalPoint}</p>}</td>
+          <td className="p-3">{unitLabel(row.unit)}</td>
+          <td className="p-3">{row.source?.url?.startsWith("https://") ? <a href={row.source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 underline dark:text-cyan-200">{row.source.name}</a> : row.source?.name ?? "Без указанного источника"}{row.source?.year ? ` (${row.source.year})` : ""}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </div>;
+}

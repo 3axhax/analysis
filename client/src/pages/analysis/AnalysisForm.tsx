@@ -96,7 +96,7 @@ export const AnalysisForm = () => {
           ) : null}
           <AnalysisPointList manualOpen={manualOpen} onManualChange={setManualOpen} onUpload={() => formContainer.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()} />
 
-          <div className="pt-6 max-lg:sticky max-lg:bottom-0 max-lg:z-20 max-lg:bg-[var(--canvas)] max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <div className="pt-6 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:bg-[var(--canvas)] max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
             <button type={"submit"} className={"btn w-full"} disabled={pending}>
               Расшифровать
             </button>

@@ -36,6 +36,7 @@ vi.mock("@entities/analysisPoint/analysisPont.hooks", () => ({
               translationEn: "ALT",
               units: ["U/L"],
             },
+            {id: 1, name: "hemoglobin", translationRu: "Гемоглобин", translationEn: "Hemoglobin", units: ["g/dl", "g/l"]},
           ],
           "fixture",
         ),
@@ -160,8 +161,8 @@ it.each(["alanine-aminotransferase", "other"])(
       const mainForm = screen.getByRole("form", { name: "Главная форма" });
       expect(
         mainForm.compareDocumentPosition(
-          screen.getByText("Возможные интерпретации"),
-        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+          screen.getByRole("heading", { name: /Причины повышения и снижения/ }),
+        ) & Node.DOCUMENT_POSITION_PRECEDING,
       ).toBeTruthy();
       expect(
         container
@@ -182,4 +183,117 @@ it("does not show the check when the point has no optimum", async () => {
   render(<MemoryRouter><ArticlePointCheck point={point} /></MemoryRouter>);
   await waitFor(()=>expect(Request.get).toHaveBeenCalled());
   expect(screen.queryByText(/Проверьте, соответствует/)).toBeNull();
+});
+
+it("shows the ESR checker first and preserves its method-specific references", async () => {
+  const esr = { ...point, id: 21, alias: "esr", name: "СОЭ (ESR)", hasOptimum: true };
+  const catalog = { points: [esr], groups: [] };
+  const { container } = render(
+    <ArticleCatalogContext.Provider value={{ catalog, failed: false }}>
+      <MemoryRouter initialEntries={["/pokazateli/esr/"]}>
+        <Routes><Route path="/pokazateli/:slug" element={<AnalysisPointArticlePage />} /></Routes>
+      </MemoryRouter>
+    </ArticleCatalogContext.Provider>,
+  );
+  await screen.findByRole("form", { name: /Проверьте, соответствует/ });
+  const article = container.querySelector('[itemprop="articleBody"]')!;
+  expect(Array.from(article.children).filter((node) => node.tagName === "SECTION").map((node) => node.id)).toEqual([
+    "esr-check", "esr-about", "esr-references", "esr-changes", "esr-factors", "esr-doctor", "esr-sources",
+  ]);
+  expect(screen.getByRole("navigation", { name: "Содержание статьи" }).closest("aside")).not.toBeNull();
+  expect(screen.getAllByRole("form", { name: /Проверьте, соответствует/ })).toHaveLength(1);
+  const table = screen.getByRole("table");
+  expect(table.textContent).toContain("фотометрия");
+  expect(table.textContent).toContain("2–30 мм/ч");
+  expect(screen.getByText(/Проверка использует заданный/).textContent).toContain("5–9 мм/ч");
+  expect(screen.getByText(/В пособии Юлии Крушановой указан другой/).textContent).toContain("3–5 мм/ч");
+  expect(container.querySelector('time[itemprop="dateModified"]')?.getAttribute("datetime")).toBe("2026-12-09");
+});
+
+it("uses published reference tables and plain-language causes only for hemoglobin", () => {
+  const hemoglobin = { ...point, id: 1, alias: "hemoglobin", name: "Гемоглобин (HGB)", hasOptimum: false };
+  const { container } = render(
+    <ArticleCatalogContext.Provider value={{ catalog: { points: [hemoglobin], groups: [] }, failed: false }}>
+      <MemoryRouter initialEntries={["/pokazateli/hemoglobin/"]}>
+        <Routes><Route path="/pokazateli/:slug" element={<AnalysisPointArticlePage />} /></Routes>
+      </MemoryRouter>
+    </ArticleCatalogContext.Provider>,
+  );
+  const table = screen.getByRole("table");
+  expect(table.textContent).toContain("145–225");
+  expect(table.textContent).toContain("138–172");
+  expect(table.textContent).toContain("121–151");
+  expect(table.querySelectorAll("tbody tr")).toHaveLength(14);
+  const referenceRows = Array.from(table.querySelectorAll("tbody tr"));
+  expect(referenceRows.slice(0, 4).every((row) => row.textContent?.includes("Взрослые") || row.textContent?.includes("включая взрослых"))).toBe(true);
+  expect(referenceRows[4].textContent).toContain("0–3 дня");
+  const breadcrumbs = container.querySelector('[itemtype="https://schema.org/BreadcrumbList"]');
+  expect(breadcrumbs?.querySelectorAll('[itemprop="itemListElement"]')).toHaveLength(3);
+  expect(Array.from(breadcrumbs!.querySelectorAll('[itemprop="position"]')).map((item) => item.getAttribute("content"))).toEqual(["1", "2", "3"]);
+  expect(breadcrumbs?.querySelector('[aria-current="page"] [itemprop="name"]')?.textContent).toBe("Гемоглобин (HGB)");
+  expect(container.querySelector("#point-changes table")).toBeNull();
+  expect(screen.queryByText("Возможные интерпретации")).toBeNull();
+  expect(screen.queryByRole("heading", { name: "Что может означать повышение или снижение" })).toBeNull();
+  expect(screen.getByRole("heading", { name: "Почему гемоглобин может быть низким" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Почему гемоглобин может быть высоким" })).toBeTruthy();
+  expect(container.querySelector('time[itemprop="dateModified"]')?.getAttribute("datetime")).toBe("2026-12-10");
+  expect(vi.mocked(Request.get)).not.toHaveBeenCalled();
+});
+
+it('shows database reference explanations inline for hemoglobin', async () => {
+  vi.mocked(Request.post).mockResolvedValue({data:{
+    messages:['Гемоглобин — ниже оптимума.'],
+    interpretations:[{id:1,description:'<p>Пояснение из базы</p>',source:'Источник справочника'}],
+  }} as never);
+  render(<ArticlePointCheck point={{...point,alias:'hemoglobin',hasOptimum:true}} />);
+  fireEvent.change(await screen.findByLabelText('Значение показателя'), {target:{value:'90'}});
+  fireEvent.change(screen.getByLabelText('Возраст', {exact:true}), {target:{value:'30'}});
+  fireEvent.submit(screen.getByRole('form'));
+  expect(await screen.findByText('Пояснение из базы')).toBeTruthy();
+  expect(screen.getByText('Источник: Источник справочника')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Проверить другое значение'}));
+  expect(screen.queryByText('Пояснение из базы')).toBeNull();
+  expect(screen.getByRole('form')).toBeTruthy();
+});
+
+
+it('defaults hemoglobin to g/l but preserves an explicit g/dl selection', async () => {
+  vi.mocked(Request.post).mockResolvedValue({data:{messages:['Гемоглобин — ниже оптимума.'],interpretations:[]}} as never);
+  render(<ArticlePointCheck point={{...point,id:1,alias:'hemoglobin',hasOptimum:true}} />);
+  fireEvent.change(await screen.findByLabelText('Значение показателя'), {target:{value:'100'}});
+  fireEvent.change(screen.getByLabelText('Возраст', {exact:true}), {target:{value:'40'}});
+  fireEvent.submit(screen.getByRole('form'));
+  await waitFor(() => expect(Request.post).toHaveBeenLastCalledWith('/analysisPoint/1/optimum', expect.objectContaining({value:100,unit:'g/l'})));
+  fireEvent.click(await screen.findByRole('button',{name:'Проверить другое значение'}));
+  fireEvent.change(screen.getAllByRole('combobox')[0], {target:{value:'g/dl'}});
+  fireEvent.submit(screen.getByRole('form'));
+  await waitFor(() => expect(Request.post).toHaveBeenLastCalledWith('/analysisPoint/1/optimum', expect.objectContaining({unit:'g/dl'})));
+});
+
+it.each([true, false])('places the shared checker first only when optimum is available (%s)', (hasOptimum) => {
+  const articlePoint = { ...point, hasOptimum, references: [] };
+  const { container } = render(
+    <ArticleCatalogContext.Provider value={{ catalog: { points: [articlePoint], groups: [] }, failed: false }}>
+      <MemoryRouter initialEntries={['/pokazateli/alanine-aminotransferase/']}>
+        <Routes><Route path='/pokazateli/:slug' element={<AnalysisPointArticlePage />} /></Routes>
+      </MemoryRouter>
+    </ArticleCatalogContext.Provider>,
+  );
+  const article = container.querySelector('[itemprop="articleBody"]')!;
+  expect(article.firstElementChild?.id).toBe(hasOptimum ? 'point-check' : 'point-about');
+  expect(container.querySelectorAll('#point-check')).toHaveLength(hasOptimum ? 1 : 0);
+  expect(container.querySelectorAll('a[href="#point-check"]')).toHaveLength(hasOptimum ? 1 : 0);
+  expect(container.querySelector('#point-changes table')).toBeNull();
+  expect(container.querySelector('#point-changes')?.textContent).toContain('MedlinePlus');
+});
+
+it('shows reference explanations after checking a point other than hemoglobin', async () => {
+  vi.mocked(Request.post).mockResolvedValue({data:{ messages:['АЛТ — ниже оптимума.'], interpretations:[{id:10,description:'Пояснение из справочника',source:'Проверенный источник'}] }} as never);
+  render(<ArticlePointCheck point={{ ...point, hasOptimum: true }} />);
+  fireEvent.change(await screen.findByLabelText('Значение показателя'), { target: { value: '10' } });
+  fireEvent.change(screen.getByLabelText('Единица возраста'), { target: { value: 'days' } });
+  fireEvent.change(screen.getByLabelText('Возраст', { exact: true }), { target: { value: '1' } });
+  fireEvent.submit(screen.getByRole('form'));
+  expect(await screen.findByText('Пояснение из справочника')).toBeTruthy();
+  expect(screen.getByText('Источник: Проверенный источник')).toBeTruthy();
 });

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 interface AgeSelectorProps {
+  compact?: boolean;
   ageInDays: number;
   setAgeInDays: (value: number) => void;
 }
@@ -22,6 +23,7 @@ function fromDays(days: number): { value: string; unit: AgeUnit } {
 export const AgeInDaysSelector = ({
   ageInDays,
   setAgeInDays,
+  compact = false,
 }: AgeSelectorProps) => {
   const id = useId();
   const [input, setInput] = useState(() => fromDays(ageInDays));
@@ -57,7 +59,7 @@ export const AgeInDaysSelector = ({
     "flex w-8 shrink-0 items-center justify-center self-stretch bg-cyan-800 text-3xl font-semibold text-white hover:bg-cyan-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white disabled:text-white/50";
 
   return (
-    <div className="age-field relative grid w-full min-w-0 grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-2 gap-y-1 lg:w-auto lg:flex-1 lg:grid-cols-[minmax(7rem,1fr)_6rem_minmax(0,1.3fr)]">
+    <div className={`age-field relative grid w-full min-w-0 grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-2 gap-y-1 ${compact ? "" : "lg:w-auto lg:flex-1 lg:grid-cols-[minmax(7rem,1fr)_6rem_minmax(0,1.3fr)]"}`}>
       <label
         htmlFor={`${id}-value`}
         className="age-field__legend block text-lg font-medium text-gray-700 dark:text-gray-100"
@@ -131,7 +133,7 @@ export const AgeInDaysSelector = ({
         </div>
       <p
         id={`${id}-hint`}
-        className="mt-2 text-sm text-gray-500 dark:text-gray-300 col-span-2 row-start-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:mt-0"
+        className={`mt-2 text-sm text-gray-500 dark:text-gray-300 col-span-2 row-start-2 ${compact ? "" : "lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:mt-0"}`}
       >
         Для детей младше года укажите возраст в месяцах или днях.
       </p>

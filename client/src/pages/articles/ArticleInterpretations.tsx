@@ -9,9 +9,11 @@ import {
 export function ArticleInterpretations({
   pointId,
   points,
+  embedded = false,
 }: {
   pointId: number;
   points: ArticlePoint[];
+  embedded?: boolean;
 }) {
   const [interpretations, setInterpretations] = useState<ArticleInterpretation[]>([]);
   const [failed, setFailed] = useState(false);
@@ -49,14 +51,15 @@ export function ArticleInterpretations({
     ),
   }));
 
+  const Wrapper = embedded ? "div" : "section";
   return (
-    <section className="mt-8" aria-labelledby="possible-interpretations">
-      <h2 id="possible-interpretations" className="mb-4 text-2xl">Возможные интерпретации</h2>
+    <Wrapper className="mt-4" aria-labelledby={embedded ? undefined : "possible-interpretations"}>
+      {!embedded && <h2 id="possible-interpretations" className="mb-4 text-2xl">Возможные интерпретации</h2>}
       <AnalysisDescriptionList
         articleInterpretations={orderedInterpretations}
         pointLabels={pointLabels}
         pointLinks={pointLinks}
       />
-    </section>
+    </Wrapper>
   );
 }

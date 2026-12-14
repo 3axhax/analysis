@@ -11,9 +11,14 @@ import { AnalysisPointUnitsModule } from '../analysisPointUnits/analysisPointUni
 
 import { ArticleInterpretationsService } from './article-interpretations.service';
 import { UnitConversionModule } from '../unitConversion/unit-conversion.module';
+import { ArticleReferencesService } from './article-references.service';
 
 @Module({
-  providers: [AnalysisPointService, ArticleInterpretationsService],
+  providers: [
+    AnalysisPointService,
+    ArticleInterpretationsService,
+    ArticleReferencesService,
+  ],
   controllers: [AnalysisPointController],
   imports: [
     SequelizeModule.forFeature([
