@@ -1,4 +1,14 @@
 import type { ArticleCatalog } from "./article-catalog";
+export interface GuideArticle {
+  slug: string;
+  title: string;
+  seoTitle: string;
+  description: string;
+  updated: string;
+}
+export const guideArticles: GuideArticle[];
+export function guidePath(slug: string): string;
+export function getGuideArticle(path: string): GuideArticle | undefined;
 export function groupPath(alias: string): string;
 export function pointPath(alias: string): string;
 export function isArticleCatalogPath(path: string): boolean;

@@ -1,7 +1,7 @@
 // Generate static public content and route-specific heads, never private data.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { getPageMetadata, renderPageHead, publicPaths, servicePaths } from '../src/shared/lib/seo/page-metadata.mjs';
-import { getArticleRoute, groupPath, pointPath, isArticleCatalogPath } from '../src/shared/catalog/article-routes.mjs';
+import { getArticleRoute, groupPath, pointPath, guidePath, guideArticles, isArticleCatalogPath } from '../src/shared/catalog/article-routes.mjs';
 import { publicMarkdown } from './public-markdown.mjs';
 import http from 'node:http';
 import https from 'node:https';
@@ -78,7 +78,7 @@ const routes = catalog ? [
   ...catalog.groups.map(({ alias }) => groupPath(alias).slice(0, -1)),
   ...catalog.points.map(({ alias }) => pointPath(alias).slice(0, -1)),
 ] : [];
-const publicPages = new Set([...publicPaths, ...routes]);
+const publicPages = new Set([...publicPaths, ...routes, ...guideArticles.map(({ slug }) => guidePath(slug).slice(0, -1))]);
 
 for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-found']) {
   if (path !== '/' && !/^\/[a-zA-Z0-9/-]+$/.test(path)) throw new Error('Invalid metadata route');

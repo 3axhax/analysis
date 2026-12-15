@@ -12,6 +12,7 @@ import { ContactsPage } from "@pages/contacts";
 import { AnalysisGroupPage } from "@pages/analysis/AnalysisGroupPage";
 import { AnalysisPage } from "@pages/analysis";
 import { ArticlesPage } from "@pages/articles/ArticlesPage";
+import { GuideArticlePage } from "@pages/articles/GuideArticlePage";
 import { AnalysisPointArticlePage } from "@pages/articles/AnalysisPointArticlePage";
 import { checkLSUser, selectIsUserAdmin } from "@entities/user";
 import { ConsentPersonalData } from "@pages/consentPersonalData";
@@ -102,6 +103,7 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
           <Route path="/analizy/:slug" element={<AnalysisGroupPage />} />
           <Route path="/pokazateli/:slug" element={<AnalysisPointArticlePage />} />
           <Route path="/articles" element={<ArticlesPage />} />
+          <Route path="/articles/:slug" element={<GuideArticlePage />} />
           <Route path="/test" element={<TestPage />} />
           <Route
             path="/analysis"

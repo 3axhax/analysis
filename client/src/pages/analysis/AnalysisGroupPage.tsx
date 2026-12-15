@@ -3,7 +3,7 @@ import { NotFoundPage } from "@pages/404";
 import { ArticleBreadcrumbs } from "@pages/articles/ArticleBreadcrumbs";
 import { ArticleCatalogState } from "@pages/articles/ArticleCatalogState";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
-import { pointPath } from "@shared/catalog/article-routes.mjs";
+import { pointPath, guidePath, guideArticles } from "@shared/catalog/article-routes.mjs";
 import articleSeo from "@shared/config/article-seo.json";
 import { useState } from "react";
 import { Provider } from "react-redux";
@@ -44,6 +44,10 @@ export function AnalysisGroupPage() {
           );
         })}
       </div>
+      {group.alias === "obshchiy-analiz-krovi" && <section aria-labelledby="cbc-guides-title" className="mt-10 text-left">
+        <h2 id="cbc-guides-title" className="mb-4 text-2xl font-medium">Статьи об общем анализе крови</h2>
+        <ul className="space-y-3">{guideArticles.map((guide) => <li key={guide.slug}><Link className="bg-underline-hover inline-flex min-h-6 text-cyan-800 dark:text-cyan-200" to={guidePath(guide.slug)}>{guide.title}</Link></li>)}</ul>
+      </section>}
       <section id="group-analysis" aria-labelledby="group-analysis-title" className="mt-10 scroll-mt-28 text-left">
         <h2 id="group-analysis-title" className="mb-3 text-2xl font-medium">Расшифруйте свои анализы</h2>
         <p className="mb-5 text-gray-600 dark:text-gray-300">Загрузите PDF или введите показатели вручную.</p>
