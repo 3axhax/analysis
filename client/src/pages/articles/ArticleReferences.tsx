@@ -27,6 +27,7 @@ export function ArticleReferences({ point }: { point: ArticlePoint }) {
   const visible = sourcedRows.filter((r) => activeSource === "all" || String(r.sourceId) === activeSource)
     .sort((a, b) => Number(b.ageEndDays >= 18 * 360) - Number(a.ageEndDays >= 18 * 360));
   return <div className="space-y-4">
+    <p>{sources.length > 1 ? "Выберите источник и найдите" : "Найдите"} строку для своего возраста, пола и единицы измерения.</p>
     {sources.length > 1 && <label className="block text-sm font-medium">Источник референсов
       <select value={activeSource} onChange={(e) => setSelected(e.target.value)} className="mt-2 block w-full min-w-0 rounded-lg border border-gray-300 bg-white p-2 text-gray-900 dark:bg-gray-900 dark:text-white">
         {sources.map(([id, source]) => <option key={id} value={id}>{source!.name}</option>)}

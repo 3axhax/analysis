@@ -237,6 +237,7 @@ it("uses published reference tables and plain-language causes only for hemoglobi
   expect(screen.getByRole("heading", { name: "Почему гемоглобин может быть низким" })).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Почему гемоглобин может быть высоким" })).toBeTruthy();
   expect(container.querySelector('time[itemprop="dateModified"]')?.getAttribute("datetime")).toBe("2026-12-10");
+  expect(container.querySelector("#point-sources")?.textContent).not.toContain("г..");
   expect(vi.mocked(Request.get)).not.toHaveBeenCalled();
 });
 

@@ -51,7 +51,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
   return <AltArticleLayout point={point} catalog={catalog} inlineCheck sidebar={contents} title={seo?.heading ?? point.name}>
     {point.hasOptimum && <section id="point-check" aria-labelledby="point-check-title-section" className="scroll-mt-28 space-y-3">
       <h2 id="point-check-title-section" className={headingClass}>Проверка своего значения</h2>
-      <ArticlePointCheck point={point} wide optimumNote={<p className="mt-3 text-sm text-gray-600 dark:text-gray-300">Проверка использует доступные в справочнике оптимумы и условия их применимости. Референсный интервал и оптимум показываются раздельно.</p>} />
+      <ArticlePointCheck point={point} wide optimumNote={<p className="mt-3 text-sm text-gray-600 dark:text-gray-300">Сервис подбирает подходящий оптимум из справочника и показывает его отдельно от референсного интервала.</p>} />
     </section>}
     <section id="point-about" aria-labelledby="point-about-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-about-title" className={headingClass}>Что показывает анализ</h2>
@@ -59,16 +59,13 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>
     <section id="point-references" aria-labelledby="point-references-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-references-title" className={headingClass}>Нормы и референсы: {point.name}</h2>
-      {referenceContent ?? <>
-        <p>Выберите источник и найдите строку для своего возраста, пола и единицы измерения. Интервалы разных источников показаны отдельно.</p>
-        <ArticleReferences point={point} />
-      </>}
+      {referenceContent ?? <ArticleReferences point={point} />}
       <p>При сравнении используйте референс на своём бланке: метод и единицы измерения должны совпадать. <a href="#point-general-source" className={linkClass}>Как читать результат</a>.</p>
     </section>
     <section id="point-changes" aria-labelledby="point-changes-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-changes-title" className={headingClass}>{changeHeading}</h2>
       {changesContent ?? (medical ? <ArticleMedicalChanges point={point} /> : <>
-        <p>Ниже приведены интерпретации справочника для этого показателя. Учитывайте указанные условия, сочетания с другими показателями и источник каждого описания.</p>
+        <p>Проверьте, совпадают ли условия в описании с вашими результатами. Учитывайте сочетания показателей и источник интерпретации.</p>
         <ArticleInterpretations pointId={point.id} points={catalog.points} embedded />
       </>)}
     </section>
@@ -78,18 +75,18 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>
     <section id="point-doctor" aria-labelledby="point-doctor-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-doctor-title" className={headingClass}>Когда обсудить результат с врачом</h2>
-      <p>Если результат выходит за применимый референс или у вас есть жалобы, обсудите его с назначившим анализ врачом. Для оценки нужны симптомы, история здоровья и другие результаты, а не только одно число. <a href="#point-general-source" className={linkClass}>Подробнее об оценке анализов</a>.</p>
+      <p>Если результат выходит за применимый референс или у вас есть жалобы, обсудите его с врачом, который назначил анализ. При оценке врач учитывает симптомы, историю болезни и результаты других исследований. <a href="#point-general-source" className={linkClass}>Подробнее об оценке анализов</a>.</p>
     </section>
     <section id="point-sources" aria-labelledby="point-sources-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-sources-title" className={headingClass}>Источники и дата обновления</h2>
-      <p>{changesContent || medical ? "Источники интервалов указаны в таблице референсов, а источники пояснений — рядом с соответствующими описаниями." : "Источники интервалов указаны в таблице референсов, а источники интерпретаций — рядом с соответствующими описаниями."}</p>
+      <p>{changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
       {sourceLines.length > 0 && <ul className="list-disc space-y-2 break-words pl-5">{sourceLines.map((source, i) => {
         const url = source.trim();
         return <li key={i}>{URL.canParse(url) && new URL(url).protocol === "https:" ? <a href={url} className={linkClass} target="_blank" rel="noopener noreferrer">{url}</a> : source}</li>;
       })}</ul>}
       {additionalSources ?? <ArticleMedicalSources alias={point.alias} />}
       <p id="point-general-source"><a href={guide} className={linkClass} target="_blank" rel="noopener noreferrer">MedlinePlus: как понимать результаты лабораторных исследований</a> — общие рекомендации по сравнению и обсуждению результатов.</p>
-      <p className="text-sm text-gray-600 dark:text-gray-300">Страница обновлена: <time itemProp="dateModified" dateTime={updatedDate}>{updatedDate === "2026-12-09" ? "9 декабря 2026 года" : new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${updatedDate}T00:00:00Z`))}</time>. {referenceContent ? "Ссылки на использованные публикации приведены выше." : "Референсы загружаются из справочника сервиса. Источники пояснений указаны выше."}</p>
+      <p className="text-sm text-gray-600 dark:text-gray-300">Страница обновлена: <time itemProp="dateModified" dateTime={updatedDate}>{updatedDate === "2026-12-09" ? "9 декабря 2026 года" : new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${updatedDate}T00:00:00Z`)).replace(/\.$/, "")}</time>.</p>
     </section>
   </AltArticleLayout>;
 }

@@ -48,11 +48,11 @@ export function ArticleCompanionTests({ point, catalog }: { point: ArticlePoint;
   return <div className="space-y-4">
     <p>Сравнивайте результат с референсом для своего возраста, пола, биоматериала и единицы измерения. Учитывайте метод лаборатории, подготовку к анализу и принимаемые препараты.</p>
     {related.length > 0 && <>
-      <p>Связанные показатели, которые помогают разобраться в контексте результата:</p>
+      <p>Связанные показатели</p>
       <ul className="list-disc space-y-2 pl-5">{related.map(candidate => <li key={candidate.id}>
         <a href={pointPath(candidate.alias)} className={linkClass}>{candidate.name}</a>
       </li>)}</ul>
-      <p>Этот список помогает сопоставить уже имеющиеся результаты. Необходимость дополнительных исследований обсудите с врачом.</p>
+      <p>Обсудите с врачом, нужны ли дополнительные исследования.</p>
     </>}
     <p><a href="#point-general-source" className={linkClass}>Как понимать результаты лабораторных исследований</a>.</p>
   </div>;

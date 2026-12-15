@@ -87,8 +87,8 @@ function PointCheckForm({ point, wide = false }: { point: ArticlePoint; wide?: b
       aria-labelledby="point-check-title"
     >
       <h2 id="point-check-title" className="text-xl font-medium leading-snug">
-        Проверьте, соответствует ли ваш показатель{" "}
-        {point.name.replace(/\s+\(/g, "(")} оптимуму
+        Проверьте, соответствует ли результат оптимуму для показателя{" "}
+        «{point.name}»
       </h2>
       <div className="grid max-w-lg grid-cols-[minmax(0,1fr)_9rem] items-start gap-3 pt-2">
       <label className="relative block min-w-0 rounded-xl border border-gray-300 bg-cyan-50 px-2 pb-2 pt-4 dark:bg-gray-800">

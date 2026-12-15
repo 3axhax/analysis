@@ -20,6 +20,7 @@ it('separates sources and exposes the prerequisite with its row', () => {
   render(<ArticleReferences point={{ id: 1, alias: 'fixture', name: 'Показатель', description: null, hint: null, references: [
     row, { ...row, sourceId: 1, source: { id: 1, name: 'Первый источник', rootName: 'Первый источник', url: null, year: null } }, { ...row, sourceId: 2, requiredNormalPoint: 'Гемоглобин', source: { id: 2, name: 'Исследование', rootName: 'Исследование', url: 'https://example.org/study', year: 2024 } },
   ] }} />);
+  expect(screen.getByText(/Выберите источник и найдите/)).toBeTruthy();
   expect(screen.queryByText(/При нормальном значении/)).toBeNull();
   expect(screen.queryByText('Без указанного источника')).toBeNull();
   fireEvent.change(screen.getByLabelText('Источник референсов'), { target: { value: '2' } });
@@ -35,6 +36,7 @@ it('shows adult-applicable ranges before children without changing source order 
   const mixed = { ...child, ageStartDays: 4320, ageEndDays: 7200 };
   const references = [child, adult, mixed];
   render(<ArticleReferences point={{ id: 1, alias: 'fixture', name: 'Показатель', description: null, hint: null, references }} />);
+  expect(screen.getByText(/^Найдите строку/)).toBeTruthy();
   const displayed = Array.from(screen.getByRole('table').querySelectorAll('tbody tr')).map((tr) => tr.cells[0].textContent);
   expect(displayed).toEqual([referenceAge(adult), referenceAge(mixed), referenceAge(child)]);
   expect(references).toEqual([child, adult, mixed]);
@@ -42,6 +44,7 @@ it('shows adult-applicable ranges before children without changing source order 
 
 it('shows an explicit empty state when only unsourced references exist', () => {
   render(<ArticleReferences point={{ id: 1, alias: 'fixture', name: 'Показатель', description: null, hint: null, references: [row, { ...row, sourceId: 2, source: null }] }} />);
+  expect(screen.queryByText(/строку для своего возраста/)).toBeNull();
   expect(screen.queryByRole('table')).toBeNull();
   expect(screen.queryByLabelText('Источник референсов')).toBeNull();
   expect(screen.getByText(/пока нет референсов с указанным источником/)).toBeTruthy();
