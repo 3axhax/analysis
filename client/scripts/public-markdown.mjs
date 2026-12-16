@@ -3,7 +3,15 @@ import { JSDOM } from 'jsdom';
 // Convert only the allowlisted, already-public prerender. Never read result HTML
 // or call the network. The same source text feeds both HTML and Markdown.
 export function publicMarkdown(html, canonical) {
-  const { document } = new JSDOM(html).window;
+  const { window } = new JSDOM(html);
+  try {
+    return renderMarkdown(window.document, canonical);
+  } finally {
+    window.close();
+  }
+}
+
+function renderMarkdown(document, canonical) {
   document.querySelectorAll('script,style,nav,footer,form,button,input,select,textarea,[role="dialog"],[role="tooltip"],[data-nosnippet],svg').forEach(el => el.remove());
   // Article headers contain the H1 and lead; only remove the global site header.
   document.querySelectorAll('header').forEach(el => { if (!el.closest('main,article')) el.remove(); });

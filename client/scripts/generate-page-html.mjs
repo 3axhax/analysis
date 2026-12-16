@@ -105,6 +105,8 @@ for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-
     const markdownDestination = new URL(markdownPath, dist);
     mkdirSync(new URL('./', markdownDestination), { recursive: true });
     writeFileSync(markdownDestination, publicMarkdown(html, getPageMetadata(path, article?.title).canonical));
+    // Let jsdom finish pending document lifecycle callbacks before the next page.
+    await new Promise(resolve => setImmediate(resolve));
   }
 }
 
