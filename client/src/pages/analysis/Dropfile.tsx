@@ -7,7 +7,7 @@ import {
 } from "@entities/analysisResult";
 import { PDF } from "@shared/ui/Icons";
 
-export const DropFile = () => {
+export const DropFile = ({ onStart }: { onStart?: () => void }) => {
   const dispatch = useAppDispatch();
   const loading = useAppSelector(SelectAnalysisResultPending);
   const error = useAppSelector(SelectAnalysisResultError);
@@ -15,6 +15,7 @@ export const DropFile = () => {
   const onDrop = async (acceptedFiles: File[]) => {
     const file = acceptedFiles[0];
     if (!file) return;
+    onStart?.();
     dispatch(sendAnalysisResultFile(file));
   };
 

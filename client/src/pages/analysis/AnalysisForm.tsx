@@ -1,3 +1,4 @@
+import { trackFormStage } from "@shared/config/metrica";
 import React, { useEffect, useRef, useState } from "react";
 import { GenderSelector } from "@features/genderSelector";
 import { AnalysisPointList } from "@features/analysisPointList";
@@ -21,6 +22,20 @@ import { AgeInDaysSelector } from "@features/ageInDaysSelector";
 
 export const AnalysisForm = () => {
   const formContainer = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+  const start = () => {
+    if (started.current) return;
+    started.current = trackFormStage("form_start");
+  };
+  const invalid = useRef(false);
+  const onInvalid = () => {
+    // Browsers fire one invalid event per field in the same submission.
+    if (invalid.current) return;
+    invalid.current = true;
+    queueMicrotask(() => { invalid.current = false; });
+    start();
+    trackFormStage("form_invalid");
+  };
   const [manualOpen, setManualOpen] = useState(false);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -39,6 +54,7 @@ export const AnalysisForm = () => {
 
   useEffect(() => {
     if (redirectTo) {
+      trackFormStage("form_saved");
       navigate(redirectTo);
       dispatch(clearRedirect());
     }
@@ -60,9 +76,14 @@ export const AnalysisForm = () => {
 
   const handlerSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (pending) return;
+    start();
     if (ageInDays && gender) {
-      dispatch(sendAnalysisData());
+      trackFormStage("form_submit");
+      const action = await dispatch(sendAnalysisData());
+      if (sendAnalysisData.rejected.match(action)) trackFormStage("form_error");
     } else {
+      trackFormStage("form_invalid");
       setError("Не заполнен пол или возраст");
     }
   };
@@ -73,9 +94,11 @@ export const AnalysisForm = () => {
         <div className="trail hidden lg:block"></div>
       </div>
       <div className="b-border__content lg:p-8">
-        <DropFile />
+        <DropFile onStart={start} />
         <form
           className="space-y-2 p-4 lg:p-0 text-gray-600 dark:text-gray-300"
+          onInvalidCapture={onInvalid}
+          onChangeCapture={start}
           onSubmit={handlerSubmit}
         >
           <div
@@ -94,7 +117,7 @@ export const AnalysisForm = () => {
               {error}
             </div>
           ) : null}
-          <AnalysisPointList manualOpen={manualOpen} onManualChange={setManualOpen} onUpload={() => formContainer.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()} />
+          <AnalysisPointList manualOpen={manualOpen} onManualChange={(open) => { if (open) start(); setManualOpen(open); }} onUpload={() => formContainer.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()} />
 
           <div className="pt-6 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:bg-[var(--canvas)] max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
             <button type={"submit"} className={"btn w-full"} disabled={pending}>

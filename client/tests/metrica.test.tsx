@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
-import { createMetricaTracker, METRICA_ID } from '../src/shared/config/metrica';
+import { createMetricaTracker, METRICA_ID, trackFormStage } from '../src/shared/config/metrica';
 
 afterEach(() => { document.head.innerHTML = ''; localStorage.clear(); });
 function setup(path = '/', consent: string | null = '1', origin = 'https://proanalize.ru') {
@@ -69,4 +69,42 @@ it('rechecks consent on load and destroys active counter on revocation', () => {
   expect(ym).toHaveBeenCalledWith(METRICA_ID, 'init', expect.anything());
   localStorage.setItem('accept_ym', '0'); tracker.update();
   expect(ym).toHaveBeenLastCalledWith(METRICA_ID, 'destruct');
+});
+
+it.each(['/pokazateli/hemoglobin/', '/analizy/obshchiy-analiz-krovi/', '/articles/obshchiy-analiz-krovi-u-detey/'])('tracks only fixed goals on approved pages %s', (path) => {
+  const { tracker, browser, ym, load } = setup(path);
+  tracker.update(); load();
+  expect(ym).toHaveBeenCalledWith(METRICA_ID, 'hit', 'https://proanalize.ru' + path, expect.anything());
+  ym.mockClear();
+  trackFormStage('form_start');
+  trackFormStage('synthetic' as never);
+  browser.location = new URL('https://proanalize.ru/result/synthetic');
+  trackFormStage('form_saved');
+  browser.location = new URL(path, 'https://proanalize.ru');
+  localStorage.clear();
+  trackFormStage('form_error');
+  expect(ym.mock.calls).toEqual([[METRICA_ID, 'reachGoal', 'form_start']]);
+  tracker.stop();
+});
+
+it.each(['/articles/unknown/', '/pokazateli/unknown/', '/analizy/unknown/', '/pokazateli/hemoglobin/?private=1', '/articles/obshchiy-analiz-krovi-u-detey/#private'])('blocks %s', path => {
+  const { tracker, ym, load } = setup(path);
+  tracker.update(); load();
+  expect(ym).not.toHaveBeenCalled();
+});
+
+it('reports the five fixed form stages without payload and stops on teardown', () => {
+  const { tracker, load, ym } = setup();
+  tracker.update();
+  expect(trackFormStage('form_start')).toBe(false);
+  load();
+  ym.mockClear();
+  const events = ['form_start','form_invalid','form_submit','form_error','form_saved'] as const;
+  for (const stage of events) expect(trackFormStage(stage)).toBe(true);
+  tracker.stop();
+  expect(trackFormStage('form_saved')).toBe(false);
+  expect(ym.mock.calls).toEqual([
+    ...events.map(stage => [METRICA_ID, 'reachGoal', stage]),
+    [METRICA_ID, 'destruct'],
+  ]);
 });

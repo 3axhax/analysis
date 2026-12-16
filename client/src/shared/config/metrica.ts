@@ -1,5 +1,25 @@
 import publicPages from './canonical-pages.json' with { type: 'json' };
 
+import seo from './article-seo.json' with { type: 'json' };
+import guides from './guide-catalog.json' with { type: 'json' };
+
+const allowed = new Set([
+  ...publicPages.paths,
+  ...Object.keys(seo).map(path => path + '/'),
+  ...guides.map(({ slug }) => '/articles/' + slug + '/'),
+]);
+
+const stages = ['form_start', 'form_submit', 'form_invalid', 'form_saved', 'form_error'] as const;
+type Stage = typeof stages[number];
+let report: ((stage: Stage) => boolean) | undefined;
+
+export function trackFormStage(stage: Stage) {
+  // Analytics must never interrupt submission or navigation.
+  try {
+    return stages.includes(stage) && report?.(stage) === true;
+  } catch { return false; }
+}
+
 export const METRICA_ID = 109419092;
 export const METRICA_CONSENT_EVENT = 'metrica-consent-change';
 
@@ -19,14 +39,23 @@ export function createMetricaTracker(browser: Window, document: Document) {
       const { origin, pathname, search, hash } = browser.location;
       return browser.localStorage.getItem('accept_ym') === '1' &&
         origin === publicPages.origin && !search && !hash &&
-        publicPages.paths.includes(pathname)
+        allowed.has(pathname)
         ? `${publicPages.origin}${pathname}` : undefined;
     } catch {
       return undefined;
     }
   };
 
+  const goal = (stage: Stage) => {
+    if (active && lastUrl && permittedUrl() === lastUrl) {
+      win.ym?.(METRICA_ID, 'reachGoal', stage);
+      return true;
+    }
+    return false;
+  };
+
   const stop = () => {
+    if (report === goal) report = undefined;
     if (active) win.ym?.(METRICA_ID, 'destruct');
     active = false;
     lastUrl = undefined;
@@ -54,6 +83,7 @@ export function createMetricaTracker(browser: Window, document: Document) {
     if (lastUrl !== url) {
       win.ym(METRICA_ID, 'hit', url, { title: 'Проанализируй', referer: '' });
       lastUrl = url;
+      report = goal;
     }
   };
 
