@@ -1,6 +1,6 @@
 import type { ArticleCatalog, ArticlePoint } from "@shared/catalog/article-catalog";
 import articleMedical from "@shared/config/article-medical-content.json";
-import articleSeo from "@shared/config/article-seo.json";
+import articleSeo from "@shared/config/article-seo.json" with { type: "json" };
 import { AltArticleLayout } from "./AltArticleLayout";
 import { ArticlePointCheck } from "./ArticlePointCheck";
 import { ArticleInterpretations } from "./ArticleInterpretations";
@@ -24,8 +24,9 @@ function Paragraphs({ paragraphs }: { paragraphs: string[] }) {
   })}</div>;
 }
 
-export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines, referenceContent, changesContent, changesTitle, additionalSources, factorsContent, updatedDate = "2026-12-14" }: {
+export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines, aboutContent, referenceContent, changesContent, changesTitle, additionalSources, factorsContent, updatedDate = "2026-12-14" }: {
   point: ArticlePoint; catalog: ArticleCatalog; paragraphs: string[]; sourceLines: string[];
+  aboutContent?: ReactNode;
   factorsContent?: ReactNode;
   referenceContent?: ReactNode;
   changesContent?: ReactNode;
@@ -55,7 +56,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>}
     <section id="point-about" aria-labelledby="point-about-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-about-title" className={headingClass}>Что показывает анализ</h2>
-      <Paragraphs paragraphs={paragraphs.length ? paragraphs : point.hint ? [point.hint] : []} />
+      {aboutContent ?? <Paragraphs paragraphs={paragraphs.length ? paragraphs : point.hint ? [point.hint] : []} />}
     </section>
     <section id="point-references" aria-labelledby="point-references-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-references-title" className={headingClass}>Нормы и референсы: {point.name}</h2>

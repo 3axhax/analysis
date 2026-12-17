@@ -298,3 +298,21 @@ it('shows reference explanations after checking a point other than hemoglobin', 
   expect(await screen.findByText('Пояснение из справочника')).toBeTruthy();
   expect(screen.getByText('Источник: Проверенный источник')).toBeTruthy();
 });
+
+it("explains HOMA-IR once with a worked example and a link to the full form", () => {
+  const homa = { ...point, alias: "homa-ir", name: "Индекс HOMA-IR", hasOptimum: false,
+    description: "Старый текст\n\nИсточники\nhttps://pubmed.ncbi.nlm.nih.gov/3899825/", references: [] };
+  const { container } = render(
+    <ArticleCatalogContext.Provider value={{ catalog: { points: [homa], groups: [] }, failed: false }}>
+      <MemoryRouter initialEntries={["/pokazateli/homa-ir/"]}>
+        <Routes><Route path="/pokazateli/:slug" element={<AnalysisPointArticlePage />} /></Routes>
+      </MemoryRouter>
+    </ArticleCatalogContext.Provider>,
+  );
+  expect(screen.queryByText("Старый текст")).toBeNull();
+  expect(screen.getByText(/HOMA-IR = глюкоза/).textContent).toContain("инсулин (мкЕд/мл) ÷ 22,5");
+  expect(screen.getByText(/5 × 9 ÷ 22,5/)).toBeTruthy();
+  expect(container.querySelector('#point-about a[href="#article-analysis"]')).toBeTruthy();
+  expect(container.querySelector("#article-analysis")).toBeTruthy();
+  expect(container.querySelector('#point-sources a[href*="3899825"]')).toBeTruthy();
+});

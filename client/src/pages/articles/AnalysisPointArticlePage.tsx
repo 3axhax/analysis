@@ -3,6 +3,8 @@ import { NotFoundPage } from "@pages/404";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
 import { ArticleCatalogState } from "./ArticleCatalogState";
 import { StructuredPointArticle } from "./StructuredPointArticle";
+import { HomaIntroduction } from "./HomaIntroduction";
+import articleSeo from "@shared/config/article-seo.json" with { type: "json" };
 import { EsrArticle } from "./EsrArticle";
 import { HemoglobinArticle } from "./HemoglobinArticle";
 
@@ -27,7 +29,17 @@ export function AnalysisPointArticlePage() {
 
   if (point.alias === "hemoglobin") return <HemoglobinArticle key={point.id} point={point} catalog={catalog} paragraphs={paragraphs} sourceLines={sourceLines} />;
 
+  const homa = point.alias === "homa-ir";
   return (
-    <StructuredPointArticle key={point.id} point={point} catalog={catalog} paragraphs={paragraphs} sourceLines={sourceLines} />
+    <StructuredPointArticle
+      key={point.id}
+      point={point}
+      catalog={catalog}
+      paragraphs={paragraphs}
+      sourceLines={sourceLines}
+      aboutContent={homa ? <HomaIntroduction /> : undefined}
+      changesTitle={homa ? "Как понять результат HOMA-IR" : undefined}
+      updatedDate={homa ? articleSeo["/pokazateli/homa-ir"].updated : undefined}
+    />
   );
 }
