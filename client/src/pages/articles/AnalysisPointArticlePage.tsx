@@ -3,6 +3,9 @@ import { NotFoundPage } from "@pages/404";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
 import { ArticleCatalogState } from "./ArticleCatalogState";
 import { StructuredPointArticle } from "./StructuredPointArticle";
+import { CholesterolAdultGuide, CholesterolIntroduction } from "./CholesterolIntroduction";
+import { ArticleReferences } from "./ArticleReferences";
+import { ArticleMedicalSources } from "./ArticleMedicalContent";
 import { HomaIntroduction } from "./HomaIntroduction";
 import articleSeo from "@shared/config/article-seo.json" with { type: "json" };
 import { EsrArticle } from "./EsrArticle";
@@ -29,7 +32,33 @@ export function AnalysisPointArticlePage() {
 
   if (point.alias === "hemoglobin") return <HemoglobinArticle key={point.id} point={point} catalog={catalog} paragraphs={paragraphs} sourceLines={sourceLines} />;
 
-  const homa = point.alias === "homa-ir";
+  const customContent = point.alias === "cholesterol" ? {
+    aboutContent: <CholesterolIntroduction />,
+    referenceContent: <>
+      <CholesterolAdultGuide />
+      <h3 className="text-xl font-medium">Референсные интервалы по возрасту</h3>
+      <ArticleReferences point={point} />
+    </>,
+    changesTitle: "Почему общий холестерин повышен или понижен",
+    additionalSources: <>
+      <ArticleMedicalSources alias={point.alias} />
+      <ul className="list-disc space-y-2 pl-5">
+        {[
+          ["NHLBI — причины повышения холестерина", "https://www.nhlbi.nih.gov/health/blood-cholesterol/causes"],
+          ["MSD Manual — причины низкого холестерина", "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/lipid-disorders/hypolipidemia"],
+          ["NHS — как снизить холестерин", "https://www.nhs.uk/conditions/high-cholesterol/how-to-lower-your-cholesterol/"],
+        ].map(([label, url]) => <li key={url}>
+          <a className="text-cyan-800 underline underline-offset-2 dark:text-cyan-200"
+            href={url} target="_blank" rel="noopener noreferrer">{label}</a>
+        </li>)}
+      </ul>
+    </>,
+    updatedDate: articleSeo["/pokazateli/cholesterol"].updated,
+  } : point.alias === "homa-ir" ? {
+    aboutContent: <HomaIntroduction />,
+    changesTitle: "Как понять результат HOMA-IR",
+    updatedDate: articleSeo["/pokazateli/homa-ir"].updated,
+  } : {};
   return (
     <StructuredPointArticle
       key={point.id}
@@ -37,9 +66,7 @@ export function AnalysisPointArticlePage() {
       catalog={catalog}
       paragraphs={paragraphs}
       sourceLines={sourceLines}
-      aboutContent={homa ? <HomaIntroduction /> : undefined}
-      changesTitle={homa ? "Как понять результат HOMA-IR" : undefined}
-      updatedDate={homa ? articleSeo["/pokazateli/homa-ir"].updated : undefined}
+      {...customContent}
     />
   );
 }

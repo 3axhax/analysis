@@ -316,3 +316,22 @@ it("explains HOMA-IR once with a worked example and a link to the full form", ()
   expect(container.querySelector("#article-analysis")).toBeTruthy();
   expect(container.querySelector('#point-sources a[href*="3899825"]')).toBeTruthy();
 });
+
+it("separates adult cholesterol guidance from age-specific references", () => {
+  const cholesterol = { ...point, alias: "cholesterol", name: "Холестерин (CHOL)",
+    hasOptimum: false, description: "Старый текст", references: [] };
+  const { container } = render(
+    <ArticleCatalogContext.Provider value={{ catalog: { points: [cholesterol], groups: [] }, failed: false }}>
+      <MemoryRouter initialEntries={["/pokazateli/cholesterol/"]}>
+        <Routes><Route path="/pokazateli/:slug" element={<AnalysisPointArticlePage />} /></Routes>
+      </MemoryRouter>
+    </ArticleCatalogContext.Provider>,
+  );
+  expect(screen.queryByText("Старый текст")).toBeNull();
+  expect(container.querySelector("#point-about")?.textContent).toContain("4,4 и 3,8 ммоль/л");
+  expect(container.querySelector("#point-references")?.textContent).toContain("ниже 5 ммоль/л");
+  expect(container.querySelector('#point-references a[href*="nhs.uk"]')).toBeTruthy();
+  expect(container.querySelector('#point-changes')?.textContent).toContain("гипотиреозе");
+  expect(container.querySelector('#point-sources a[href*="hypolipidemia"]')).toBeTruthy();
+  expect(container.querySelector('#article-analysis')).toBeTruthy();
+});
