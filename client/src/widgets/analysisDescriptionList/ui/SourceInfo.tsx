@@ -37,7 +37,7 @@ export const SourceInfo = ({
           Основа:{" "}
           {underlyingSourceUrl ? (
             <a
-              className="underline text-cyan-800 dark:text-cyan-300"
+              className="bg-underline-hover text-cyan-800 dark:text-cyan-300"
               href={underlyingSourceUrl}
               target="_blank"
               rel="noreferrer"
@@ -51,7 +51,7 @@ export const SourceInfo = ({
       )}
       {url && (
         <a
-          className="block underline text-cyan-800 dark:text-cyan-300"
+          className="block w-fit max-w-full bg-underline-hover text-cyan-800 dark:text-cyan-300"
           href={url}
           target="_blank"
           rel="noreferrer"
@@ -62,7 +62,7 @@ export const SourceInfo = ({
       {typeof source.metadata.license === "string" &&
         (licenseUrl ? (
           <a
-            className="block underline text-cyan-800 dark:text-cyan-300"
+            className="block w-fit max-w-full bg-underline-hover text-cyan-800 dark:text-cyan-300"
             href={licenseUrl}
             target="_blank"
             rel="noreferrer"

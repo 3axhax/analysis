@@ -104,7 +104,7 @@ export const AnalysisDescriptionList = (props: DescriptionListProps) => {
                   : inheritedPointIds.includes(id);
                 return (
                   <li key={condition.id}>
-                    {href ? <Link className="text-cyan-600 underline" to={href}>{label}</Link> : label}
+                    {href ? <Link className="text-cyan-600 bg-underline-hover" to={href}>{label}</Link> : label}
                     {source && !inheritedSource && <SourceInfo source={source} />}{" "}
                     {statuses.map((status, index) => (
                       <Fragment key={status}>

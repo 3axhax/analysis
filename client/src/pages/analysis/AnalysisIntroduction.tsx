@@ -7,9 +7,14 @@ export const AnalysisIntroduction = () => (
         </span>
       </h1>
       <p className="mt-4 text-base leading-relaxed text-gray-700 dark:text-gray-100">
-        Загрузите PDF или введите показатели вручную. Сервис сравнит значения с
-        доступными референсами с учётом пола и возраста и покажет пояснения со
-        ссылками на источники.
+        Загрузите PDF или введите показатели вручную. Сервис проанализирует
+        каждый показатель с учётом пола и возраста, покажет оптимальное значение
+        со ссылками на источники. Получите интерпретацию результата простым языком.
+        {" "}<button type="button" aria-controls="examples"
+          onClick={() => document.getElementById("examples")?.focus()}
+          className="cursor-pointer text-cyan-800 bg-underline-hover dark:text-cyan-200">
+          Посмотреть примеры расшифровок
+        </button>
       </p>
     </div>
   </>

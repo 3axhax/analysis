@@ -42,7 +42,7 @@ export function ArticleReferences({ point }: { point: ArticlePoint }) {
           <td className="p-3">{referenceAge(row)}</td><td className="p-3">{row.gender === "m" ? "Мужской" : row.gender === "f" ? "Женский" : row.gender}</td>
           <td className="p-3"><span className="whitespace-nowrap">{referenceBounds(row)}</span>{row.requiredNormalPoint && <p className="mt-1">При нормальном значении: {row.requiredNormalPoint}</p>}</td>
           <td className="p-3">{unitLabel(row.unit)}</td>
-          <td className="p-3">{row.source?.url?.startsWith("https://") ? <a href={row.source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 underline dark:text-cyan-200">{row.source.name}</a> : row.source?.name ?? "Без указанного источника"}{row.source?.year ? ` (${row.source.year})` : ""}</td>
+          <td className="p-3">{row.source?.url?.startsWith("https://") ? <a href={row.source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 bg-underline-hover dark:text-cyan-200">{row.source.name}</a> : row.source?.name ?? "Без указанного источника"}{row.source?.year ? ` (${row.source.year})` : ""}</td>
         </tr>)}</tbody>
       </table>
     </div>

@@ -48,7 +48,7 @@ export function AnalysisPointArticlePage() {
           ["MSD Manual — причины низкого холестерина", "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/lipid-disorders/hypolipidemia"],
           ["NHS — как снизить холестерин", "https://www.nhs.uk/conditions/high-cholesterol/how-to-lower-your-cholesterol/"],
         ].map(([label, url]) => <li key={url}>
-          <a className="text-cyan-800 underline underline-offset-2 dark:text-cyan-200"
+          <a className="text-cyan-800 bg-underline-hover dark:text-cyan-200"
             href={url} target="_blank" rel="noopener noreferrer">{label}</a>
         </li>)}
       </ul>

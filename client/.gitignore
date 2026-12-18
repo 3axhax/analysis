@@ -6,3 +6,6 @@
 /.article-catalog.json
 
 /src/shared/assets/optimized
+
+# Local medical report examples, excluded from version control
+/public/report-examples/

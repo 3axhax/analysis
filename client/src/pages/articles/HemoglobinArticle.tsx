@@ -4,7 +4,7 @@ import { StructuredPointArticle } from "./StructuredPointArticle";
 const laboratory = "https://seattlechildrenslab.testcatalog.org/show/LAB291-1";
 const encyclopedia = "https://medlineplus.gov/ency/article/003645.htm";
 const patientGuide = "https://medlineplus.gov/lab-tests/hemoglobin-test/";
-const linkClass = "text-cyan-800 underline underline-offset-2 dark:text-cyan-200";
+const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 
 // Published laboratory ranges. g/dL values from Seattle Children's converted
 // exactly to g/L (×10). These article rows do not change the calculation engine.

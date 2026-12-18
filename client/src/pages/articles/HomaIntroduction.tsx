@@ -1,4 +1,4 @@
-const linkClass = "text-cyan-800 underline underline-offset-2 dark:text-cyan-200";
+const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 
 export function HomaIntroduction() {
   return (

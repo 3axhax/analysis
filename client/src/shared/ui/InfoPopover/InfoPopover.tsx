@@ -51,7 +51,7 @@ export const InfoPopover = ({
     >
       <button
         type="button"
-        className={`cursor-pointer inline-flex text-gray-500 dark:text-gray-200 items-start justify-center hover:text-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 ${trigger ? "underline" : "w-5 h-7"}`}
+        className={`cursor-pointer inline-flex text-gray-500 dark:text-gray-200 items-start justify-center hover:text-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 ${trigger ? "bg-underline-hover" : "w-5 h-7"}`}
         aria-label={label}
         aria-expanded={pinned}
         aria-describedby={hovered || pinned ? tooltipId : undefined}

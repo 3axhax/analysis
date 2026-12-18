@@ -11,7 +11,7 @@ interface MedicalContent {
 }
 const points: Record<string, MedicalContent> = content.points;
 const sources: Record<string, { name: string; url: string }> = content.sources;
-const linkClass = "text-cyan-800 underline underline-offset-2 dark:text-cyan-200";
+const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 
 export function ArticleMedicalSources({ alias }: { alias: string }) {
   const entry = points[alias];

@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 import { ArticleMedicalChanges, ArticleMedicalSources, ArticleCompanionTests } from "./ArticleMedicalContent";
 
 const headingClass = "mb-4 text-2xl font-medium leading-tight";
-const linkClass = "text-cyan-800 underline underline-offset-2 dark:text-cyan-200";
+const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 const guide = "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/";
 
 function Paragraphs({ paragraphs }: { paragraphs: string[] }) {

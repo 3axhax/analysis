@@ -4,7 +4,7 @@ import { ArticlePointCheck } from "./ArticlePointCheck";
 import { ArticleInterpretations } from "./ArticleInterpretations";
 
 const headingClass = "mb-4 text-2xl font-medium leading-tight";
-const linkClass = "text-cyan-800 underline underline-offset-2 dark:text-cyan-200";
+const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 const sections = [
   ["esr-about", "Что показывает СОЭ"],
   ["esr-references", "Референсы по полу и возрасту"],
