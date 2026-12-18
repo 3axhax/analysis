@@ -35,15 +35,14 @@ export const AnalysisAdvantages = () => (
         <li className="flex items-center gap-3 rounded-xl bg-gradient-to-br from-orange-800 via-orange-600 to-orange-800 bg-[length:300%_100%] px-4 py-3 text-white">
           <MoneyAdvantagesIcon className="inline size-7 shrink-0 text-white max-lg:self-start" />
           <div>
-            <span className="text-xl lg:text-2xl">Бесплатно*</span> (до 1 января
-            2027 года)
+            <span className="text-xl lg:text-2xl">Бесплатно</span>
           </div>
         </li>
         <li className="flex items-center gap-3 rounded-xl bg-gradient-to-br from-orange-800 via-orange-600 to-orange-800 bg-[length:300%_100%] px-4 py-3 text-white">
           <CountAdvantagesIcon className="inline size-7 shrink-0 text-white max-lg:self-start" />
           <div>
-            Используем собственные алгоритмы, за которые несём ответственность,
-            а не калейдоскоп ИИ-генераций
+            Для анализа используем алгоритмы, разработанные врачами и проверенные
+            на практике с настоящими клиентами
           </div>
         </li>
       </ul>
