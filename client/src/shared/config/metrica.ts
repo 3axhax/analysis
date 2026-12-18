@@ -9,7 +9,7 @@ const allowed = new Set([
   ...guides.map(({ slug }) => '/articles/' + slug + '/'),
 ]);
 
-const stages = ['form_start', 'form_submit', 'form_invalid', 'form_saved', 'form_error'] as const;
+const stages = ['form_start', 'form_submit', 'form_empty', 'pdf_no_points', 'form_validation_error', 'form_network_error', 'form_invalid', 'form_saved', 'form_error'] as const;
 type Stage = typeof stages[number];
 let report: ((stage: Stage) => boolean) | undefined;
 

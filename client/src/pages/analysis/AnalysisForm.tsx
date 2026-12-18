@@ -45,6 +45,8 @@ export const AnalysisForm = () => {
   const ageInDays = useAppSelector(SelectAnalysisResultPrepareDataAgeInDays);
   const gender = useAppSelector(SelectAnalysisResultPrepareDataGender);
 
+  const points = useAppSelector(state => state.analysisResult.preparedData.pointData);
+  const [uploadError, setUploadError] = useState("");
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
@@ -61,10 +63,8 @@ export const AnalysisForm = () => {
   }, [dispatch, navigate, redirectTo]);
 
   useEffect(() => {
-    if (ageInDays || gender) {
-      setError("");
-    }
-  }, [ageInDays, gender]);
+    setError("");
+  }, [ageInDays, gender, points]);
 
   const handlerAgeSelect = (value: number) => {
     dispatch(setPrepareDataAgeInDays(value));
@@ -78,10 +78,19 @@ export const AnalysisForm = () => {
     e.preventDefault();
     if (pending) return;
     start();
+    setUploadError("");
+    if (!Object.keys(points).length) {
+      trackFormStage("form_empty");
+      setError("Загрузите PDF с результатами анализов или введите хотя бы один показатель вручную.");
+      return;
+    }
     if (ageInDays && gender) {
+      setError("");
       trackFormStage("form_submit");
       const action = await dispatch(sendAnalysisData());
-      if (sendAnalysisData.rejected.match(action)) trackFormStage("form_error");
+      if (sendAnalysisData.rejected.match(action)) {
+        setError(typeof action.payload === "string" ? action.payload : "Не удалось сохранить результат. Повторите попытку.");
+      }
     } else {
       trackFormStage("form_invalid");
       setError("Не заполнен пол или возраст");
@@ -94,7 +103,13 @@ export const AnalysisForm = () => {
         <div className="trail hidden lg:block"></div>
       </div>
       <div className="b-border__content lg:p-8">
-        <DropFile onStart={start} />
+        <DropFile onStart={() => { start(); setError(""); }} onError={setUploadError} />
+        {uploadError && (
+          <div role="alert" className="bg-red-100 text-red-900 p-2 rounded-lg text-center">
+            {uploadError}
+            {Object.keys(points).length > 0 && " Проверьте данные в форме перед отправкой."}
+          </div>
+        )}
         <form
           className="space-y-2 p-4 lg:p-0 text-gray-600 dark:text-gray-300"
           onInvalidCapture={onInvalid}
@@ -112,14 +127,10 @@ export const AnalysisForm = () => {
               setAgeInDays={handlerAgeSelect}
             />
           </div>
-          {error !== "" ? (
-            <div className={"bg-red-300 mb-2 p-2 rounded-lg text-center"}>
-              {error}
-            </div>
-          ) : null}
           <AnalysisPointList manualOpen={manualOpen} onManualChange={(open) => { if (open) start(); setManualOpen(open); }} onUpload={() => formContainer.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()} />
 
           <div className="pt-6 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:bg-[var(--canvas)] max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            {error && <div role="alert" className="bg-red-100 text-red-900 mb-2 p-2 rounded-lg text-center">{error}</div>}
             <button type={"submit"} className={"btn w-full"} disabled={pending}>
               Расшифровать
             </button>

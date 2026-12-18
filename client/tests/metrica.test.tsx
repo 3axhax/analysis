@@ -93,13 +93,13 @@ it.each(['/articles/unknown/', '/pokazateli/unknown/', '/analizy/unknown/', '/po
   expect(ym).not.toHaveBeenCalled();
 });
 
-it('reports the five fixed form stages without payload and stops on teardown', () => {
+it('reports the fixed form stages without payload and stops on teardown', () => {
   const { tracker, load, ym } = setup();
   tracker.update();
   expect(trackFormStage('form_start')).toBe(false);
   load();
   ym.mockClear();
-  const events = ['form_start','form_invalid','form_submit','form_error','form_saved'] as const;
+  const events = ['form_start','form_invalid','form_submit', 'form_empty', 'pdf_no_points', 'form_validation_error', 'form_network_error','form_error','form_saved'] as const;
   for (const stage of events) expect(trackFormStage(stage)).toBe(true);
   tracker.stop();
   expect(trackFormStage('form_saved')).toBe(false);

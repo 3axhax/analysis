@@ -1,26 +1,37 @@
+import { useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { useAppDispatch, useAppSelector } from "@shared/store/hooks.ts";
 import {
-  SelectAnalysisResultError,
   SelectAnalysisResultPending,
   sendAnalysisResultFile,
 } from "@entities/analysisResult";
 import { PDF } from "@shared/ui/Icons";
 
-export const DropFile = ({ onStart }: { onStart?: () => void }) => {
+export const DropFile = ({ onStart, onError }: { onStart: () => void; onError: (message: string) => void }) => {
   const dispatch = useAppDispatch();
+  const [uploading, setUploading] = useState(false);
   const loading = useAppSelector(SelectAnalysisResultPending);
-  const error = useAppSelector(SelectAnalysisResultError);
 
   const onDrop = async (acceptedFiles: File[]) => {
     const file = acceptedFiles[0];
     if (!file) return;
-    onStart?.();
-    dispatch(sendAnalysisResultFile(file));
+    onStart();
+    onError("");
+    setUploading(true);
+    const action = await dispatch(sendAnalysisResultFile(file));
+    setUploading(false);
+    if (sendAnalysisResultFile.rejected.match(action)) {
+      onError(typeof action.payload === "string" ? action.payload : "Не удалось прочитать PDF.");
+    }
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
+    disabled: loading,
+    onDropRejected: () => {
+      onStart();
+      onError("Выберите один PDF-файл размером до 10 МБ.");
+    },
     accept: {
       "application/pdf": [".pdf"],
     },
@@ -38,11 +49,8 @@ export const DropFile = ({ onStart }: { onStart?: () => void }) => {
         {...getRootProps({ role: "button" })}
         className={`rounded-t-[calc(var(--border-radius)*1px)] lg:rounded-[calc(var(--border-radius)*1px)] border-3 border-orange-600 border-dashed p-4 lg:p-8 cursor-grab lg:mb-5 ${isDragActive ? "bg-orange-600/40" : "bg-orange-400/10"}`}
       >
-        {error !== "" ? (
-          <div className={"bg-red-300 mb-2 p-2 rounded-lg"}>{error}</div>
-        ) : null}
         <input {...getInputProps({ "aria-label": "Выбрать PDF с анализами" })} />
-        {loading ? (
+        {uploading ? (
           <div className={"text-center my-5"}>
             <div>Обработка PDF...</div>
           </div>
