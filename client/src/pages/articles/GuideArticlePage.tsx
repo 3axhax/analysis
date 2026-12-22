@@ -13,6 +13,7 @@ import "./GuideArticlePage.css";
 interface GuideSection {
   image?: { base: string; alt: string; caption: string };
   closing?: string;
+  afterTable?: string;
   links?: Record<string, string>;
   id: string;
   title: string;
@@ -23,8 +24,9 @@ interface GuideSection {
 }
 interface GuideContent {
   intro: string[];
+  analysisLink?: { label: string; note: string };
   image?: { base: string; alt: string };
-  methodPages: string;
+  methodPages?: string;
   sourceIds: string[];
   sections: GuideSection[];
   faq: { question: string; answer: string }[];
@@ -82,6 +84,17 @@ export function GuideArticlePage() {
                   {paragraph}
                 </p>
               ))}
+              {body.analysisLink && (
+                <div className="space-y-2 rounded-xl bg-cyan-50 p-4 dark:bg-cyan-950">
+                  <a
+                    className="inline-block font-semibold text-cyan-800 underline underline-offset-4 dark:text-cyan-200"
+                    href="#guide-analysis"
+                  >
+                    {body.analysisLink.label}
+                  </a>
+                  <p>{body.analysisLink.note}</p>
+                </div>
+              )}
               {body.image && (
                 <img
                   src={`${body.image.base}-1200.webp`}
@@ -120,11 +133,15 @@ export function GuideArticlePage() {
                   </h2>
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>
-                      {section.links ? paragraph.split(/(NEU#|LYM#)/).map((part, i) =>
-                        section.links?.[part] ? (
-                          <Link key={i} className={linkClass} to={section.links[part]}>{part}</Link>
-                        ) : part,
-                      ) : paragraph}
+                      {section.links
+                        ? paragraph.split(/([А-Яа-яЁёA-Za-z]+(?:-[A-Z]+)?[#%]?)/).map((part, i) =>
+                            section.links?.[part] ? (
+                              <Link key={i} className={linkClass} to={section.links[part]}>
+                                {part}
+                              </Link>
+                            ) : part,
+                          )
+                        : paragraph}
                     </p>
                   ))}
                   {section.image && (
@@ -163,7 +180,7 @@ export function GuideArticlePage() {
                               <th
                                 key={header}
                                 scope="col"
-                                className="min-w-36 p-3 align-top"
+                                className={section.table?.headers.length === 2 ? "p-3 align-top" : "min-w-36 p-3 align-top"}
                               >
                                 {indicatorLink(section, header)}
                               </th>
@@ -205,6 +222,7 @@ export function GuideArticlePage() {
                       </table>
                     </div>
                   )}
+                  {section.afterTable && <p>{section.afterTable}</p>}
                   {section.sourceIds && (
                     <p className="text-sm text-gray-600 dark:text-gray-300">
                       Источники:{" "}

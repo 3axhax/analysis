@@ -142,9 +142,19 @@ export function CbcArticle({
             {heading}
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-cyan-50">
-            Общий анализ крови показывает число эритроцитов, лейкоцитов и
-            тромбоцитов, а также концентрацию гемоглобина. Начните с трёх строк
-            в бланке — HGB, WBC и PLT.
+            В общем анализе крови начните с трёх строк —{" "}
+            <Link className="underline" to={pointPath("hemoglobin")}>
+              HGB
+            </Link>{" "}
+            (концентрация гемоглобина),{" "}
+            <Link className="underline" to={pointPath("leukocytes")}>
+              WBC
+            </Link>{" "}
+            (общее число лейкоцитов) и{" "}
+            <Link className="underline" to={pointPath("platelets")}>
+              PLT
+            </Link>{" "}
+            (число тромбоцитов).
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <a
@@ -219,7 +229,7 @@ export function CbcArticle({
             </section>
           )}
           <section id="cbc-formula">
-            <h2>Лейкоцитарная формула — чем отличаются NEU% и NEU#</h2>
+            <h2>Лейкоцитарная формула — доля и абсолютное число клеток</h2>
             <p>
               В формуле лейкоциты разделены на пять групп — нейтрофилы,
               лимфоциты, моноциты, эозинофилы и базофилы. Для каждой группы
@@ -245,9 +255,10 @@ export function CbcArticle({
             <div className="rounded-xl border-l-4 border-cyan-600 bg-slate-50 p-5 dark:bg-slate-800">
               <h3>Пример расчёта</h3>
               <p className="mt-2">
-                Допустим, нейтрофилы составляют 50% всех лейкоцитов. При WBC 6 ×
-                10⁹/л их абсолютное число составит 3 × 10⁹/л. При WBC 10 × 10⁹/л
-                с той же долей нейтрофилов получится 5 × 10⁹/л.
+                Допустим, нейтрофилы составляют 50% всех лейкоцитов. При общем
+                числе лейкоцитов 6 × 10⁹/л их абсолютное число составит 3 ×
+                10⁹/л. При 10 × 10⁹/л с той же долей нейтрофилов получится 5 ×
+                10⁹/л.
               </p>
             </div>
             <figure>
@@ -264,9 +275,30 @@ export function CbcArticle({
               </figcaption>
             </figure>
             <p>
-              Поэтому, если в бланке отмечено отклонение NEU%, посмотрите и на
-              NEU#. Сравнивайте каждую строку со своим интервалом. То же правило
-              подходит для лимфоцитов LYM% и LYM#.
+              Сопоставьте{" "}
+              <Link
+                className={linkStyle}
+                to={pointPath("neutrophil-percentage")}
+              >
+                NEU%
+              </Link>{" "}
+              (доля нейтрофилов) и{" "}
+              <Link className={linkStyle} to={pointPath("neutrophil-count")}>
+                NEU#
+              </Link>{" "}
+              (абсолютное число нейтрофилов). Так же проверьте{" "}
+              <Link
+                className={linkStyle}
+                to={pointPath("lymphocyte-percentage")}
+              >
+                LYM%
+              </Link>{" "}
+              (доля лимфоцитов) и{" "}
+              <Link className={linkStyle} to={pointPath("lymphocyte-count")}>
+                LYM#
+              </Link>{" "}
+              (абсолютное число лимфоцитов). Для каждой строки используйте её
+              референсный интервал.
             </p>
           </section>
           <section id="cbc-preparation">
