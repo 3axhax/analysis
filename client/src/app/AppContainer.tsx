@@ -1,3 +1,4 @@
+import { BackToTop } from "@pages/articles/BackToTop";
 import { CatalogAgentTools } from "@shared/lib/agents/CatalogAgentTools";
 import { lazy, startTransition, Suspense, useEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
@@ -135,6 +136,7 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
         </Routes>
         </Suspense>
       </ArticleCatalogContext.Provider>
+      {article && <BackToTop />}
       <Basement />
       <ClientOnly>
         <Metrica />

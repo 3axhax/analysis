@@ -8,13 +8,18 @@ import { createAppStore } from "@shared/store";
 import content from "@shared/config/guide-content.json";
 import { ArticleBreadcrumbs } from "./ArticleBreadcrumbs";
 
+import "./GuideArticlePage.css";
+
 interface GuideSection {
+  image?: { base: string; alt: string; caption: string };
+  closing?: string;
+  links?: Record<string, string>;
   id: string;
   title: string;
   paragraphs: string[];
   bullets?: string[];
   sourceIds?: string[];
-  table?: { headers: string[]; rows: string[][] };
+  table?: { headers: string[]; rows: string[][]; symbols?: string[][] };
 }
 interface GuideContent {
   intro: string[];
@@ -31,6 +36,15 @@ const sources = content.sources as Record<
   { name: string; url: string }
 >;
 const linkClass = "bg-underline-hover text-cyan-800 dark:text-cyan-200";
+
+function indicatorLink(section: GuideSection, label: string) {
+  const path = section.links?.[label];
+  return path ? (
+    <Link className="text-cyan-800 underline underline-offset-2 dark:text-cyan-200" to={path}>
+      {label}
+    </Link>
+  ) : label;
+}
 
 function GuideAnalysisForm() {
   const [store] = useState(createAppStore);
@@ -56,7 +70,7 @@ export function GuideArticlePage() {
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
       <ArticleBreadcrumbs title={guide.title} />
-      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10">
+      <div className="grid min-w-0 grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10">
         <div className="min-w-0">
           <article className="min-w-0">
             <header className="mb-8 space-y-4 border-b border-cyan-800/15 pb-6">
@@ -105,8 +119,29 @@ export function GuideArticlePage() {
                     {section.title}
                   </h2>
                   {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                    <p key={paragraph}>
+                      {section.links ? paragraph.split(/(NEU#|LYM#)/).map((part, i) =>
+                        section.links?.[part] ? (
+                          <Link key={i} className={linkClass} to={section.links[part]}>{part}</Link>
+                        ) : part,
+                      ) : paragraph}
+                    </p>
                   ))}
+                  {section.image && (
+                    <figure>
+                      <img
+                        src={`${section.image.base}-1200.webp`}
+                        srcSet={`${section.image.base}-600.webp 600w, ${section.image.base}-1200.webp 1200w`}
+                        sizes="(min-width: 1280px) 872px, 100vw"
+                        width="1200"
+                        height="800"
+                        className="w-full rounded-2xl"
+                        alt={section.image.alt}
+                      />
+                      <figcaption className="mt-2 text-sm">{section.image.caption}</figcaption>
+                    </figure>
+                  )}
+                  {section.closing && <p>{section.closing}</p>}
                   {section.bullets && (
                     <ul className="list-disc space-y-2 pl-6">
                       {section.bullets.map((item) => (
@@ -115,8 +150,12 @@ export function GuideArticlePage() {
                     </ul>
                   )}
                   {section.table && (
-                    <div role="region" aria-label={section.title} tabIndex={0} className="max-w-full overflow-x-auto rounded-xl border border-cyan-800/20 focus-visible:outline-2 focus-visible:outline-cyan-800">
-                      <table className="w-full text-left text-sm sm:text-base">
+                    <div role="region" aria-label={section.title} tabIndex={0} className={section.table.symbols
+                      ? "min-w-0 max-w-full rounded-xl border border-cyan-800/20"
+                      : "max-w-full overflow-x-auto rounded-xl border border-cyan-800/20 focus-visible:outline-2 focus-visible:outline-cyan-800"}>
+                      <table className={section.table.symbols
+                          ? "guide-comparison w-full text-left text-sm"
+                          : "w-full text-left text-sm sm:text-base"}>
                         <caption className="sr-only">{section.title}</caption>
                         <thead className="bg-cyan-50 text-gray-900 dark:bg-gray-800 dark:text-gray-100">
                           <tr>
@@ -126,13 +165,13 @@ export function GuideArticlePage() {
                                 scope="col"
                                 className="min-w-36 p-3 align-top"
                               >
-                                {header}
+                                {indicatorLink(section, header)}
                               </th>
                             ))}
                           </tr>
                         </thead>
                         <tbody>
-                          {section.table.rows.map((row) => (
+                          {section.table.rows.map((row, rowIndex) => (
                             <tr
                               key={row[0]}
                               className="border-t border-cyan-800/15"
@@ -148,6 +187,14 @@ export function GuideArticlePage() {
                                   </th>
                                 ) : (
                                   <td key={index} className="p-3 align-top">
+                                    {section.table?.symbols && (
+                                      <div className="mb-1 font-semibold">
+                                        <span className="guide-marker">{indicatorLink(section, section.table.headers[index])}</span>
+                                        <span className="text-lg text-cyan-800 dark:text-cyan-200">
+                                          {section.table.symbols[rowIndex][index - 1]}
+                                        </span>
+                                      </div>
+                                    )}
                                     {cell}
                                   </td>
                                 ),
