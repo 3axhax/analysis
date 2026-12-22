@@ -18,6 +18,7 @@ interface GuideSection {
 }
 interface GuideContent {
   intro: string[];
+  image?: { base: string; alt: string };
   methodPages: string;
   sourceIds: string[];
   sections: GuideSection[];
@@ -67,6 +68,18 @@ export function GuideArticlePage() {
                   {paragraph}
                 </p>
               ))}
+              {body.image && (
+                <img
+                  src={`${body.image.base}-1200.webp`}
+                  srcSet={`${body.image.base}-600.webp 600w, ${body.image.base}-1200.webp 1200w`}
+                  sizes="(min-width: 1280px) 872px, 100vw"
+                  width="1200"
+                  height="800"
+                  fetchPriority="high"
+                  className="w-full rounded-2xl"
+                  alt={body.image.alt}
+                />
+              )}
               <p className="text-sm text-gray-600 dark:text-gray-300">
                 Обновлено:{" "}
                 <time dateTime={guide.updated}>
