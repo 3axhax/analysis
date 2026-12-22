@@ -3,7 +3,7 @@ import { NotFoundPage } from "@pages/404";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
 import { ArticleCatalogState } from "./ArticleCatalogState";
 import { StructuredPointArticle } from "./StructuredPointArticle";
-import { CholesterolAdultGuide, CholesterolIntroduction } from "./CholesterolIntroduction";
+import { CholesterolAdultGuide, CholesterolComparison, CholesterolIntroduction } from "./CholesterolIntroduction";
 import { ArticleReferences } from "./ArticleReferences";
 import { ArticleMedicalSources } from "./ArticleMedicalContent";
 import { HomaIntroduction } from "./HomaIntroduction";
@@ -34,6 +34,7 @@ export function AnalysisPointArticlePage() {
 
   const customContent = point.alias === "cholesterol" ? {
     aboutContent: <CholesterolIntroduction />,
+    factorsContent: <CholesterolComparison />,
     referenceContent: <>
       <CholesterolAdultGuide />
       <h3 className="text-xl font-medium">Референсные интервалы по возрасту</h3>
@@ -44,6 +45,8 @@ export function AnalysisPointArticlePage() {
       <ArticleMedicalSources alias={point.alias} />
       <ul className="list-disc space-y-2 pl-5">
         {[
+          ["MedlinePlus — подготовка к анализу на холестерин", "https://medlineplus.gov/lab-tests/cholesterol-levels/"],
+          ["HEART UK — липиды при беременности", "https://www.heartuk.org.uk/cholesterol/pregnancy-and-blood-fats"],
           ["NHLBI — причины повышения холестерина", "https://www.nhlbi.nih.gov/health/blood-cholesterol/causes"],
           ["MSD Manual — причины низкого холестерина", "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/lipid-disorders/hypolipidemia"],
           ["NHS — как снизить холестерин", "https://www.nhs.uk/conditions/high-cholesterol/how-to-lower-your-cholesterol/"],
