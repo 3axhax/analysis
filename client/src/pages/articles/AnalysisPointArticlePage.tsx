@@ -38,7 +38,7 @@ export function AnalysisPointArticlePage() {
     referenceContent: <>
       <CholesterolAdultGuide />
       <h3 className="text-xl font-medium">Референсные интервалы по возрасту</h3>
-      <ArticleReferences point={point} />
+      <ArticleReferences point={point} sourcesBelow />
     </>,
     changesTitle: "Почему общий холестерин повышен или понижен",
     additionalSources: <>

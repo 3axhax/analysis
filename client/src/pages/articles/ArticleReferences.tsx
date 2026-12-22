@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
-import type { ArticlePoint } from "@shared/catalog/article-catalog";
+import type { ArticlePoint, ArticleReference } from "@shared/catalog/article-catalog";
 import { unitLabel } from "@entities/units";
 import Request from "@shared/transport/RestAPI";
 import { referenceAge, referenceBounds } from "./article-reference-format";
 
-export function ArticleReferences({ point }: { point: ArticlePoint }) {
+function ReferenceSource({ source }: { source: ArticleReference["source"] }) {
+  return <>{source?.url?.startsWith("https://") ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 bg-underline-hover dark:text-cyan-200">{source.name}</a> : source?.name ?? "Без указанного источника"}{source?.year ? ` (${source.year})` : ""}</>;
+}
+
+export function ArticleReferences({ point, sourcesBelow = false }: { point: ArticlePoint; sourcesBelow?: boolean }) {
   const [rows, setRows] = useState(point.references);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -26,6 +30,10 @@ export function ArticleReferences({ point }: { point: ArticlePoint }) {
   // first, including source ranges that also cover children; keep their bounds.
   const visible = sourcedRows.filter((r) => activeSource === "all" || String(r.sourceId) === activeSource)
     .sort((a, b) => Number(b.ageEndDays >= 18 * 360) - Number(a.ageEndDays >= 18 * 360));
+  const displayedSources = sources.filter(([id]) => activeSource === "all" || id === activeSource);
+  const numbered = sourcesBelow && displayedSources.length > 1;
+  const headers = ["Возраст", "Пол", "Референс", "Единица"];
+  if (!sourcesBelow) headers.push("Источник");
   return <div className="space-y-4">
     <p>{sources.length > 1 ? "Выберите источник и найдите" : "Найдите"} строку для своего возраста, пола и единицы измерения.</p>
     {sources.length > 1 && <label className="block text-sm font-medium">Источник референсов
@@ -37,14 +45,21 @@ export function ArticleReferences({ point }: { point: ArticlePoint }) {
     <div role="region" aria-label="Таблица референсов" tabIndex={0} className="max-h-96 overflow-auto rounded-xl border border-gray-300 focus-visible:outline-2 focus-visible:outline-cyan-800 dark:border-gray-600">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">Референсы: {point.name}</caption>
-        <thead className="sticky top-0 bg-cyan-800 text-white"><tr>{["Возраст", "Пол", "Референс", "Единица", "Источник"].map((h) => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
+        <thead className="sticky top-0 bg-cyan-800 text-white"><tr>{headers.map((h) => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
         <tbody>{visible.map((row, i) => <tr key={i} className="border-t border-gray-300 odd:bg-gray-50 even:bg-white dark:border-gray-600 dark:odd:bg-gray-800 dark:even:bg-gray-900">
           <td className="p-3">{referenceAge(row)}</td><td className="p-3">{row.gender === "m" ? "Мужской" : row.gender === "f" ? "Женский" : row.gender}</td>
-          <td className="p-3"><span className="whitespace-nowrap">{referenceBounds(row)}</span>{row.requiredNormalPoint && <p className="mt-1">При нормальном значении: {row.requiredNormalPoint}</p>}</td>
+          <td className="p-3"><span className="whitespace-nowrap">{referenceBounds(row)}</span>
+            {numbered && <sup className="ml-1">[{displayedSources.findIndex(([id]) => id === String(row.sourceId)) + 1}]</sup>}
+            {row.requiredNormalPoint && <p className="mt-1">При нормальном значении: {row.requiredNormalPoint}</p>}</td>
           <td className="p-3">{unitLabel(row.unit)}</td>
-          <td className="p-3">{row.source?.url?.startsWith("https://") ? <a href={row.source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 bg-underline-hover dark:text-cyan-200">{row.source.name}</a> : row.source?.name ?? "Без указанного источника"}{row.source?.year ? ` (${row.source.year})` : ""}</td>
+          {!sourcesBelow && <td className="p-3"><ReferenceSource source={row.source} /></td>}
         </tr>)}</tbody>
       </table>
     </div>
+    {sourcesBelow && <div className="space-y-1 break-words text-sm">
+      {displayedSources.map(([id, source], index) => (
+        <p key={id}>{numbered ? `[${index + 1}] ` : "Источник: "}<ReferenceSource source={source} /></p>
+      ))}
+    </div>}
   </div>;
 }
