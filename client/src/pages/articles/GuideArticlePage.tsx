@@ -48,6 +48,26 @@ function indicatorLink(section: GuideSection, label: string) {
   ) : label;
 }
 
+function linkedParagraph(text: string, links?: Record<string, string>) {
+  if (!links) return text;
+  const labels = Object.keys(links)
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!labels.length) return text;
+  const pattern = new RegExp(
+    `(^|[^\\p{L}\\p{N}])(${labels.join("|")})(?![\\p{L}\\p{N}#%])`,
+    "gu",
+  );
+  return text.split(pattern).map((part, i) =>
+    i % 3 === 2 ? (
+      <Link key={i} className={linkClass} to={links[part]}>
+        {part}
+      </Link>
+    ) : part,
+  );
+}
+
 function GuideAnalysisForm() {
   const [store] = useState(createAppStore);
   return (
@@ -99,7 +119,7 @@ export function GuideArticlePage() {
                 <img
                   src={`${body.image.base}-1200.webp`}
                   srcSet={`${body.image.base}-600.webp 600w, ${body.image.base}-1200.webp 1200w`}
-                  sizes="(min-width: 1280px) 872px, 100vw"
+                  sizes="(min-width: 1280px) 872px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
                   width="1200"
                   height="800"
                   fetchPriority="high"
@@ -133,15 +153,7 @@ export function GuideArticlePage() {
                   </h2>
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>
-                      {section.links
-                        ? paragraph.split(/([А-Яа-яЁёA-Za-z]+(?:-[A-Z]+)?[#%]?)/).map((part, i) =>
-                            section.links?.[part] ? (
-                              <Link key={i} className={linkClass} to={section.links[part]}>
-                                {part}
-                              </Link>
-                            ) : part,
-                          )
-                        : paragraph}
+                      {linkedParagraph(paragraph, section.links)}
                     </p>
                   ))}
                   {section.image && (
@@ -149,7 +161,7 @@ export function GuideArticlePage() {
                       <img
                         src={`${section.image.base}-1200.webp`}
                         srcSet={`${section.image.base}-600.webp 600w, ${section.image.base}-1200.webp 1200w`}
-                        sizes="(min-width: 1280px) 872px, 100vw"
+                        sizes="(min-width: 1280px) 872px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
                         width="1200"
                         height="800"
                         className="w-full rounded-2xl"
