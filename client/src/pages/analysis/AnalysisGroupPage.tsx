@@ -3,16 +3,21 @@ import { NotFoundPage } from "@pages/404";
 import { ArticleBreadcrumbs } from "@pages/articles/ArticleBreadcrumbs";
 import { ArticleCatalogState } from "@pages/articles/ArticleCatalogState";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
-import { pointPath, guidePath, guideArticles } from "@shared/catalog/article-routes.mjs";
+import { pointPath } from "@shared/catalog/article-routes.mjs";
 import articleSeo from "@shared/config/article-seo.json";
 import { useState } from "react";
 import { Provider } from "react-redux";
 import { createAppStore } from "@shared/store";
+import { CbcArticle } from "./CbcArticle";
 import { AnalysisForm } from "./AnalysisForm";
 
 function GroupAnalysisForm() {
   const [store] = useState(createAppStore);
-  return <Provider store={store}><AnalysisForm /></Provider>;
+  return (
+    <Provider store={store}>
+      <AnalysisForm />
+    </Provider>
+  );
 }
 
 export function AnalysisGroupPage() {
@@ -22,35 +27,54 @@ export function AnalysisGroupPage() {
   const group = catalog.groups.find(({ alias }) => alias === slug);
   if (!group) return <NotFoundPage />;
   const points = new Map(catalog.points.map((point) => [point.id, point]));
-  const seo = (articleSeo as Record<string, { heading: string }>)[`/analizy/${group.alias}`];
+  const seo = (articleSeo as Record<string, { heading: string }>)[
+    `/analizy/${group.alias}`
+  ];
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-8 -mt-3">
       <ArticleBreadcrumbs title={group.title} />
-      <h1 className="mb-6 text-3xl lg:text-4xl">{seo?.heading ?? group.title}</h1>
-      <div className="space-y-6">
-        {group.pointIds.map((id) => {
-          const point = points.get(id);
-          if (!point) return null;
-          return (
-            <Link
-              key={point.id}
-              to={pointPath(point.alias)}
-              className="block rounded-xl border border-cyan-600 bg-linear-to-br from-sky-100 to-white p-5 text-gray-900 hover:shadow-md"
-            >
-              <h2 className="text-2xl">{point.name}</h2>
-              {point.hint?.trim() && <p className="mt-3 whitespace-pre-line">{point.hint}</p>}
-            </Link>
-          );
-        })}
-      </div>
-      {group.alias === "obshchiy-analiz-krovi" && <section aria-labelledby="cbc-guides-title" className="mt-10 text-left">
-        <h2 id="cbc-guides-title" className="mb-4 text-2xl font-medium">Статьи об общем анализе крови</h2>
-        <ul className="space-y-3">{guideArticles.map((guide) => <li key={guide.slug}><Link className="bg-underline-hover inline-flex min-h-6 text-cyan-800 dark:text-cyan-200" to={guidePath(guide.slug)}>{guide.title}</Link></li>)}</ul>
-      </section>}
-      <section id="group-analysis" aria-labelledby="group-analysis-title" className="mt-10 scroll-mt-28 text-left">
-        <h2 id="group-analysis-title" className="mb-3 text-2xl font-medium">Расшифруйте свои анализы</h2>
-        <p className="mb-5 text-gray-600 dark:text-gray-300">Загрузите PDF или введите показатели вручную.</p>
+      {group.alias === "obshchiy-analiz-krovi" ? (
+        <CbcArticle
+          heading={seo?.heading ?? group.title}
+          points={group.pointIds.flatMap((id) => points.get(id) ?? [])}
+        />
+      ) : (
+        <>
+          <h1 className="mb-6 text-3xl lg:text-4xl">
+            {seo?.heading ?? group.title}
+          </h1>
+          <div className="space-y-6">
+            {group.pointIds.map((id) => {
+              const point = points.get(id);
+              if (!point) return null;
+              return (
+                <Link
+                  key={point.id}
+                  to={pointPath(point.alias)}
+                  className="block rounded-xl border border-cyan-600 bg-linear-to-br from-sky-100 to-white p-5 text-gray-900 hover:shadow-md"
+                >
+                  <h2 className="text-2xl">{point.name}</h2>
+                  {point.hint?.trim() && (
+                    <p className="mt-3 whitespace-pre-line">{point.hint}</p>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </>
+      )}
+      <section
+        id="group-analysis"
+        aria-labelledby="group-analysis-title"
+        className="mt-10 scroll-mt-28 text-left"
+      >
+        <h2 id="group-analysis-title" className="mb-3 text-2xl font-medium">
+          Расшифруйте свои анализы
+        </h2>
+        <p className="mb-5 text-gray-600 dark:text-gray-300">
+          Загрузите PDF или введите показатели вручную.
+        </p>
         <GroupAnalysisForm key={group.alias} />
       </section>
     </main>

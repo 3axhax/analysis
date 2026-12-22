@@ -1,0 +1,27 @@
+@media (forced-colors: none) {
+  #cbc-ranges label:has(> select) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  #cbc-ranges select {
+    grid-area: 2 / 1;
+    margin-top: 0;
+    appearance: none;
+    padding-right: 3rem;
+  }
+
+  #cbc-ranges label:has(> select)::after {
+    content: "";
+    grid-area: 2 / 1;
+    place-self: center end;
+    margin-right: 1rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-25%) rotate(45deg);
+    pointer-events: none;
+  }
+}

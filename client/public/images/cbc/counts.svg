@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 296" font-family="Arial,sans-serif" fill="white" font-size="20">
+  <rect width="480" height="296" fill="#063940"/>
+  <text x="24" y="38" font-weight="bold" font-size="23">В обоих случаях NEU% = 50%</text>
+  <defs>
+    <g id="n"><circle r="16" fill="#d0cbff"/><path d="M-9 4Q-7-10 0-2T9-4" stroke="#67319a" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+    <circle id="o" r="15" fill="none" stroke="#86d5d9" stroke-width="2"/>
+  </defs>
+  <g transform="translate(40 79)"><use href="#n"/><use href="#n" x="44"/><use href="#n" x="88"/><use href="#o" x="132"/><use href="#o" x="176"/><use href="#o" x="220"/></g>
+  <text x="24" y="126">WBC 6 × 10⁹/л</text><text x="247" y="126" fill="#ffda91">NEU# 3 × 10⁹/л</text>
+  <path d="M24 147H456" stroke="#42777c"/>
+  <g transform="translate(40 182)"><use href="#n"/><use href="#n" x="44"/><use href="#n" x="88"/><use href="#n" x="132"/><use href="#n" x="176"/><use href="#o" x="220"/><use href="#o" x="264"/><use href="#o" x="308"/><use href="#o" x="352"/><use href="#o" x="396"/></g>
+  <text x="24" y="229">WBC 10 × 10⁹/л</text><text x="247" y="229" fill="#ffda91">NEU# 5 × 10⁹/л</text>
+  <g transform="translate(35 267) scale(.65)"><use href="#n"/><use href="#o" x="306"/></g>
+  <text x="55" y="273" font-size="18">Нейтрофилы</text><text x="254" y="273" font-size="18">Другие лейкоциты</text>
+</svg>
