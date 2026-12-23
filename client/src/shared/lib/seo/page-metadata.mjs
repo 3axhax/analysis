@@ -8,6 +8,33 @@ import { getGuideArticle } from '../../catalog/article-routes.mjs';
 export const publicPaths = canonical.paths;
 export const servicePaths = Object.keys(config.servicePages);
 
+function socialMetadata(page, pages) {
+  const image = pages.find(node => node['@type'] === 'ImageObject' && /\.(png|jpe?g|webp)$/i.test(node.url));
+  const src = image?.url ?? canonical.origin + '/images/social-default.png';
+  const alt = image?.description || config.name;
+  return {
+    'og:type': pages.some(node => node['@type'] === 'Article') ? 'article' : 'website',
+    'og:site_name': config.name,
+    'og:locale': 'ru_RU',
+    'og:url': page.url,
+    'og:title': page.name,
+    'og:description': page.description,
+    'og:image': src,
+    'og:image:width': String(image?.width ?? 1200),
+    'og:image:height': String(image?.height ?? 630),
+    'og:image:alt': alt,
+    'twitter:card': 'summary_large_image',
+    'twitter:title': page.name,
+    'twitter:description': page.description,
+    'twitter:image': src,
+    'twitter:image:alt': alt,
+  };
+}
+
+export function socialAttribute(key) {
+  return key.startsWith('og:') ? 'property' : 'name';
+}
+
 export function getPageMetadata(pathname, articleTitle, articleDescription, root) {
   let path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/analysis') path = '/';
@@ -52,7 +79,7 @@ export function getPageMetadata(pathname, articleTitle, articleDescription, root
   const htmlFile = isPublic || service
     ? path === '/' ? 'index.html' : `_pages${path}.html`
     : isResult ? '_result.html' : '_spa.html';
-  return { lang: config.lang, title: entry.title, description: entry.description, favicon: config.favicon, canonical: url, structuredData, htmlFile };
+  return { lang: config.lang, title: entry.title, description: entry.description, favicon: config.favicon, canonical: url, structuredData, social: isPublic ? socialMetadata(page, pages) : {}, htmlFile };
 }
 
 const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -60,6 +87,7 @@ const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;
 export function renderPageHead(html, pathname, articleTitle, articleDescription, root) {
   const metadata = getPageMetadata(pathname, articleTitle, articleDescription, root);
   const shell = html
+    .replace(/<meta\b(?=[^>]*\b(?:property|name)=["'](?:og|twitter):)[^>]*>\s*/gi, '')
     .replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, '')
     .replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>\s*/gi, '')
     .replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi, '')
@@ -68,11 +96,14 @@ export function renderPageHead(html, pathname, articleTitle, articleDescription,
     `<title>${escapeHtml(metadata.title)}</title>`,
     `<meta name="description" content="${escapeHtml(metadata.description)}">`,
   ];
+  for (const [key, value] of Object.entries(metadata.social)) {
+    tags.push(`<meta ${socialAttribute(key)}="${key}" content="${escapeHtml(value)}">`);
+  }
   if (metadata.canonical) tags.push(`<link rel="canonical" href="${metadata.canonical}">`);
   if (metadata.structuredData) {
     const json = JSON.stringify(metadata.structuredData).replace(/</g, '\\u003c');
     tags.push(`<script id="page-structured-data" type="application/ld+json">${json}</script>`);
   }
   if (!shell.includes('</head>')) throw new Error('Built HTML head missing');
-  return shell.replace('</head>', `${tags.join('\n')}\n</head>`);
+  return shell.replace('</head>', () => `${tags.join('\n')}\n</head>`);
 }

@@ -39,7 +39,7 @@ const links = [
   ["cbc-guides-title", "Статьи и источники"],
 ];
 const linkStyle =
-  "text-cyan-800 underline underline-offset-4 hover:decoration-2 dark:text-cyan-200";
+  "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 
 function Directory({ points }: { points: ArticlePoint[] }) {
   const [query, setQuery] = useState("");
@@ -143,15 +143,15 @@ export function CbcArticle({
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-cyan-50">
             В общем анализе крови начните с трёх строк —{" "}
-            <Link className="underline" to={pointPath("hemoglobin")}>
+            <Link className="bg-underline-hover" to={pointPath("hemoglobin")}>
               HGB
             </Link>{" "}
             (концентрация гемоглобина),{" "}
-            <Link className="underline" to={pointPath("leukocytes")}>
+            <Link className="bg-underline-hover" to={pointPath("leukocytes")}>
               WBC
             </Link>{" "}
             (общее число лейкоцитов) и{" "}
-            <Link className="underline" to={pointPath("platelets")}>
+            <Link className="bg-underline-hover" to={pointPath("platelets")}>
               PLT
             </Link>{" "}
             (число тромбоцитов).
@@ -163,7 +163,7 @@ export function CbcArticle({
             >
               Расшифровать свой анализ
             </a>
-            <a href="#cbc-points" className="underline underline-offset-4">
+            <a href="#cbc-points" className="bg-underline-hover">
               Найти показатель
             </a>
           </div>
@@ -192,7 +192,7 @@ export function CbcArticle({
               <a
                 key={id}
                 href={`#${id}`}
-                className="text-cyan-800 hover:underline dark:text-cyan-200"
+                className="text-cyan-800 bg-underline-hover dark:text-cyan-200"
               >
                 {label}
               </a>

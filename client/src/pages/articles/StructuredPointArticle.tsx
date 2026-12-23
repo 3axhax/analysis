@@ -10,6 +10,10 @@ import { ArticleMedicalChanges, ArticleMedicalSources, ArticleCompanionTests } f
 
 const headingClass = "mb-4 text-2xl font-medium leading-tight";
 const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
+const sourceLabels: Record<string, string> = {
+  "https://www.ncbi.nlm.nih.gov/books/NBK305896/": "Endotext — обмен липидов и липопротеинов",
+  "https://www.ncbi.nlm.nih.gov/books/NBK355892/": "Endotext — методы измерения липидов и липопротеинов",
+};
 const guide = "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/";
 
 function Paragraphs({ paragraphs }: { paragraphs: string[] }) {
@@ -36,6 +40,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
 }) {
   const seo = (articleSeo as Record<string, { heading: string }>)[`/pokazateli/${point.alias}`];
   const medical = point.alias in articleMedical.points;
+  const compactCheck = point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
   const changeHeading = changesTitle ?? `Причины повышения и снижения: ${point.name}`;
   const sections = [
     ...(point.hasOptimum ? [["point-check", "Проверка своего значения"]] : []),
@@ -52,7 +57,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
   return <AltArticleLayout point={point} catalog={catalog} inlineCheck sidebar={contents} title={seo?.heading ?? point.name}>
     {point.hasOptimum && <section id="point-check" aria-labelledby="point-check-title-section" className="scroll-mt-28 space-y-3">
       <h2 id="point-check-title-section" className={headingClass}>Проверка своего значения</h2>
-      <ArticlePointCheck point={point} wide optimumNote={<p className="mt-3 text-sm text-gray-600 dark:text-gray-300">Сервис подбирает подходящий оптимум из справочника и показывает его отдельно от референсного интервала.</p>} />
+      <ArticlePointCheck point={point} wide labelledBy={compactCheck ? "point-check-title-section" : undefined} optimumNote={!compactCheck && <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">Сервис подбирает подходящий оптимум из справочника и показывает его отдельно от референсного интервала.</p>} />
     </section>}
     <section id="point-about" aria-labelledby="point-about-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-about-title" className={headingClass}>Что показывает анализ</h2>
@@ -71,7 +76,9 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
       </>)}
     </section>
     <section id="point-factors" aria-labelledby="point-factors-title" className="scroll-mt-28 space-y-3">
-      <h2 id="point-factors-title" className={headingClass}>Что учитывать при сравнении</h2>
+      <h2 id="point-factors-title" className={headingClass}>
+        Что учитывать при сравнении
+      </h2>
       {factorsContent ?? <ArticleCompanionTests point={point} catalog={catalog} />}
     </section>
     <section id="point-doctor" aria-labelledby="point-doctor-title" className="scroll-mt-28 space-y-3">
@@ -83,7 +90,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
       <p>{changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
       {sourceLines.length > 0 && <ul className="list-disc space-y-2 break-words pl-5">{sourceLines.map((source, i) => {
         const url = source.trim();
-        return <li key={i}>{URL.canParse(url) && new URL(url).protocol === "https:" ? <a href={url} className={linkClass} target="_blank" rel="noopener noreferrer">{url}</a> : source}</li>;
+        return <li key={i}>{URL.canParse(url) && new URL(url).protocol === "https:" ? <a href={url} className={linkClass} target="_blank" rel="noopener noreferrer">{sourceLabels[url] ?? url}</a> : source}</li>;
       })}</ul>}
       {additionalSources ?? <ArticleMedicalSources alias={point.alias} />}
       <p id="point-general-source"><a href={guide} className={linkClass} target="_blank" rel="noopener noreferrer">MedlinePlus: как понимать результаты лабораторных исследований</a> — общие рекомендации по сравнению и обсуждению результатов.</p>

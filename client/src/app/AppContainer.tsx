@@ -92,7 +92,7 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
   }, [dispatch]);
 
   return (
-    <div className="page min-h-screen flex flex-col">
+    <div className="page overflow-clip min-h-screen flex flex-col">
       <ClientOnly fallback={<PublicNavigation />}>
         <Navigation />
       </ClientOnly>

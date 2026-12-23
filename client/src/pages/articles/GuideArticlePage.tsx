@@ -42,7 +42,7 @@ const linkClass = "bg-underline-hover text-cyan-800 dark:text-cyan-200";
 function indicatorLink(section: GuideSection, label: string) {
   const path = section.links?.[label];
   return path ? (
-    <Link className="text-cyan-800 underline underline-offset-2 dark:text-cyan-200" to={path}>
+    <Link className="text-cyan-800 bg-underline-hover dark:text-cyan-200" to={path}>
       {label}
     </Link>
   ) : label;
@@ -91,7 +91,7 @@ export function GuideArticlePage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
-      <ArticleBreadcrumbs title={guide.title} />
+      <ArticleBreadcrumbs title={guide.title} group={guide.group} />
       <div className="grid min-w-0 grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10">
         <div className="min-w-0">
           <article className="min-w-0">
@@ -107,7 +107,7 @@ export function GuideArticlePage() {
               {body.analysisLink && (
                 <div className="space-y-2 rounded-xl bg-cyan-50 p-4 dark:bg-cyan-950">
                   <a
-                    className="inline-block font-semibold text-cyan-800 underline underline-offset-4 dark:text-cyan-200"
+                    className="inline-block font-semibold text-cyan-800 bg-underline-hover dark:text-cyan-200"
                     href="#guide-analysis"
                   >
                     {body.analysisLink.label}

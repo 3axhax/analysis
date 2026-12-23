@@ -19,7 +19,7 @@ import { DescriptionItems } from "@widgets/analysisDescriptionList/ui/Descriptio
 const inputClass =
   "mt-1 block h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus-visible:outline-2 focus-visible:outline-cyan-800 dark:border-gray-600 dark:bg-gray-900 dark:text-white";
 
-function PointCheckForm({ point, wide = false }: { point: ArticlePoint; wide?: boolean }) {
+function PointCheckForm({ point, labelledBy, wide = false }: { point: ArticlePoint; labelledBy?: string; wide?: boolean }) {
   useAnalysisPointsLoad();
   const data = useAppSelector((state) =>
     selectAnalysisPointById(state, point.id),
@@ -84,12 +84,12 @@ function PointCheckForm({ point, wide = false }: { point: ArticlePoint; wide?: b
     <form
       onSubmit={submit}
       className="@container [--field-legend-background:var(--color-cyan-50)] dark:[--field-legend-background:var(--color-gray-800)] space-y-4 rounded-2xl border border-cyan-800/20 bg-cyan-50 p-4 sm:p-5 dark:bg-gray-800 [&_.gender-switch]:!bg-cyan-50 [&_.age-field]:!bg-cyan-50 [&_.radio-label:not(:has(input:checked))]:!bg-cyan-50 dark:[&_.gender-switch]:!bg-gray-800 dark:[&_.age-field]:!bg-gray-800 dark:[&_.radio-label:not(:has(input:checked))]:!bg-gray-800"
-      aria-labelledby="point-check-title"
+      aria-labelledby={labelledBy ?? "point-check-title"}
     >
-      <h2 id="point-check-title" className="text-xl font-medium leading-snug">
+      {!labelledBy && <h2 id="point-check-title" className="text-xl font-medium leading-snug">
         Проверьте, соответствует ли результат оптимуму для показателя{" "}
         «{point.name}»
-      </h2>
+      </h2>}
       <div className="grid max-w-lg grid-cols-[minmax(0,1fr)_9rem] items-start gap-3 pt-2">
       <label className="relative block min-w-0 rounded-xl border border-gray-300 bg-cyan-50 px-2 pb-2 pt-4 dark:bg-gray-800">
         <span className="absolute left-3 top-0 -translate-y-1/2 bg-cyan-50 px-1.5 text-sm font-medium text-cyan-800 dark:bg-gray-800 dark:text-cyan-200">Значение</span>
@@ -156,7 +156,7 @@ function PointCheckForm({ point, wide = false }: { point: ArticlePoint; wide?: b
   );
 }
 
-export function ArticlePointCheck({ point, optimumNote, wide = false }: { point: ArticlePoint; optimumNote?: ReactNode; wide?: boolean }) {
+export function ArticlePointCheck({ point, optimumNote, labelledBy, wide = false }: { point: ArticlePoint; labelledBy?: string; optimumNote?: ReactNode; wide?: boolean }) {
   const [store] = useState(createAppStore);
   const [available, setAvailable] = useState(point.hasOptimum === true);
   useEffect(() => {
@@ -172,7 +172,7 @@ export function ArticlePointCheck({ point, optimumNote, wide = false }: { point:
   return (
     <Provider store={store}>
       <div>
-        <PointCheckForm point={point} wide={wide} />
+        <PointCheckForm point={point} wide={wide} labelledBy={labelledBy} />
         {optimumNote ?? <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
           *<strong>Оптимум</strong> — это диапазон значений, который считается
           идеальным{" "}

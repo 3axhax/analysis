@@ -1,6 +1,7 @@
 // Only use public editorial content. Never serialize forms, inputs or result data.
 const cbc = '/analizy/obshchiy-analiz-krovi';
 const bloodTests = {
+  '/analizy/lipidnyy-obmen': ['Липидограмма', 'Липидный профиль', 'Липидный спектр'],
   [cbc]: ['Общий анализ крови', 'ОАК', 'CBC'],
   '/pokazateli/cholesterol': ['Анализ крови на общий холестерин', 'Общий холестерин', 'CHOL', 'Total Cholesterol'],
   '/pokazateli/ldl-cholesterol': ['Холестерин ЛПНП', 'LDL'],
@@ -25,15 +26,21 @@ export function articleGraph({ page, path, title, entry, guide, publisher, root 
   const ref = id => ({ '@id': url + '#' + id });
   const point = path.startsWith('/pokazateli/');
   const group = path.startsWith('/analizy/');
+  const trail = [['Главная', origin + '/'], ['Статьи', origin + '/articles']];
+  const parent = root?.querySelector('nav a[data-breadcrumb-group]');
+  const parentPath = parent?.getAttribute('href');
+  if (parentPath && /^\/analizy\/[a-z0-9-]+\/$/.test(parentPath) && parentPath !== path + '/') {
+    trail.push([parent.textContent.trim(), origin + parentPath]);
+  }
+  trail.push([title, url]);
   const crumbs = {
     '@type': 'BreadcrumbList', ...ref('breadcrumbs'),
-    itemListElement: ['Главная', 'Статьи', title].map((name, i) => ({
-      '@type': 'ListItem', position: i + 1, name,
-      item: [origin + '/', origin + '/articles', url][i],
+    itemListElement: trail.map(([name, item], i) => ({
+      '@type': 'ListItem', position: i + 1, name, item,
     })),
   };
   page.breadcrumb = ref('breadcrumbs');
-  if (group && path !== cbc) return [page, crumbs]; // Catalog without an article.
+  if (group && !bloodTests[path]) return [page, crumbs]; // Catalog without an article.
   const body = root?.querySelector('main article');
   const headline = body?.querySelector('h1')?.textContent.trim() || entry?.heading || title;
   const article = {

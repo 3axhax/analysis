@@ -53,12 +53,14 @@ export function AltArticleLayout({
         className="w-full px-4 text-left sm:px-6"
         style={{ marginTop: "calc(24px - 2rem)" }}
       >
-        <ArticleBreadcrumbs title={point.name} />
+        <ArticleBreadcrumbs title={point.name} group={groups[0]} />
       </div>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
         <div className={`grid min-w-0 gap-8 ${inlineCheck && !sidebar ? "mx-auto max-w-4xl" : "xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1"}`}>
           <div className="min-w-0">
-            <article className="min-w-0">
+            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias)
+              ? "min-w-0 [&_:is(h1,h2,h3,h4)]:text-cyan-900 dark:[&_:is(h1,h2,h3,h4)]:text-cyan-200"
+              : "min-w-0"}>
               <header className="mb-8 border-b border-cyan-800/15 pb-6">
                 <h1
                   className="text-3xl font-medium leading-tight sm:text-4xl"

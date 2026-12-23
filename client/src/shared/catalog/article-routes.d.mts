@@ -1,6 +1,7 @@
-import type { ArticleCatalog } from "./article-catalog";
+import type { ArticleCatalog, ArticleGroup } from "./article-catalog";
 export interface GuideArticle {
   slug: string;
+  group?: Pick<ArticleGroup, "alias" | "title">;
   title: string;
   seoTitle: string;
   description: string;

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getPageMetadata } from "@shared/lib/seo/page-metadata.mjs";
+import { getPageMetadata, socialAttribute } from "@shared/lib/seo/page-metadata.mjs";
 
 export function usePageMetadata(pathname: string, articleTitle?: string, articleDescription?: string) {
   useEffect(() => {
@@ -13,6 +13,14 @@ export function usePageMetadata(pathname: string, articleTitle?: string, article
     description.name = "description";
     description.content = metadata.description;
     if (!description.isConnected) document.head.appendChild(description);
+
+    document.head.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]').forEach(tag => tag.remove());
+    for (const [key, value] of Object.entries(metadata.social)) {
+      const tag = document.createElement("meta");
+      tag.setAttribute(socialAttribute(key), key);
+      tag.content = value;
+      document.head.appendChild(tag);
+    }
 
     const icons = [...document.head.querySelectorAll<HTMLLinkElement>('link[rel="icon"]')];
     const icon = icons.shift() ?? document.createElement("link");

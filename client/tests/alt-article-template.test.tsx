@@ -357,3 +357,33 @@ it("separates adult cholesterol guidance from age-specific references", () => {
   expect(container.querySelector('#point-sources a[href*="hypolipidemia"]')).toBeTruthy();
   expect(container.querySelector('#article-analysis')).toBeTruthy();
 });
+
+it("uses the first matching catalog group in breadcrumbs and preserves the point URL", () => {
+  const marker = { ...point, alias: "triglycerides", name: "Триглицериды (TG)", hasOptimum: false, references: [] };
+  const path = "/pokazateli/triglycerides/";
+  const catalog = { points: [marker], groups: [
+    { alias: "other", title: "Другая группа", pointIds: [] },
+    { alias: "lipidnyy-obmen", title: "Липидный обмен", pointIds: [marker.id] },
+    { alias: "secondary", title: "Дополнительная группа", pointIds: [marker.id] },
+  ] };
+  const { container } = render(
+    <ArticleCatalogContext.Provider value={{ catalog, failed: false }}>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes><Route path="/pokazateli/:slug" element={<AnalysisPointArticlePage />} /></Routes>
+      </MemoryRouter>
+    </ArticleCatalogContext.Provider>,
+  );
+  const nav = screen.getByRole("navigation", { name: "Хлебные крошки" });
+  expect(Array.from(nav.querySelectorAll("a"), link => link.getAttribute("href"))).toEqual([
+    "/", "/articles", "/analizy/lipidnyy-obmen/",
+  ]);
+  expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe(marker.name);
+  const metadata = getPageMetadata(path, marker.name, undefined, container);
+  expect(metadata.canonical).toBe("https://proanalize.ru" + path);
+  const graph = metadata.structuredData!["@graph"] as Record<string, unknown>[];
+  expect(graph.find(node => node["@type"] === "BreadcrumbList")?.itemListElement).toMatchObject([
+    { position: 1, name: "Главная" }, { position: 2, name: "Статьи" },
+    { position: 3, name: "Липидный обмен", item: "https://proanalize.ru/analizy/lipidnyy-obmen/" },
+    { position: 4, name: marker.name, item: metadata.canonical },
+  ]);
+});

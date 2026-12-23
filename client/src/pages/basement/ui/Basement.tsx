@@ -37,7 +37,7 @@ const linkClass =
   "inline-flex min-h-11 items-center rounded-sm py-1 transition-colors hover:text-orange-200 hover:underline underline-offset-4 md:min-h-6 md:py-0";
 
 export const Basement = () => (
-  <footer className="mt-auto border-t border-cyan-800 bg-cyan-950 text-left text-sm leading-5 text-cyan-50 dark:bg-slate-950 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-orange-200">
+  <footer className="mt-auto border-t border-cyan-800 bg-cyan-950 relative after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-dvh after:bg-inherit text-left text-sm leading-5 text-cyan-50 dark:bg-slate-950 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-orange-200">
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 lg:px-8 lg:py-12">
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-sm">

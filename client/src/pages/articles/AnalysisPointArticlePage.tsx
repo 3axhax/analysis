@@ -1,3 +1,4 @@
+import { lipidPointContent } from "./LipidPointContent";
 import { useParams } from "react-router-dom";
 import { NotFoundPage } from "@pages/404";
 import { useArticleCatalog } from "@shared/catalog/article-catalog";
@@ -45,6 +46,9 @@ export function AnalysisPointArticlePage() {
       <ArticleMedicalSources alias={point.alias} />
       <ul className="list-disc space-y-2 pl-5">
         {[
+          ["Американская кардиологическая ассоциация — заблуждения о весе и холестерине", "https://www.heart.org/en/health-topics/cholesterol/about-cholesterol/common-misconceptions-about-cholesterol"],
+          ["Американская кардиологическая ассоциация — яйца и пищевой холестерин", "https://www.heart.org/en/news/2023/08/25/heres-the-latest-on-dietary-cholesterol-and-how-it-fits-in-with-a-healthy-diet/"],
+          ["MedlinePlus — питание и холестерин", "https://medlineplus.gov/howtolowercholesterolwithdiet.html"],
           ["Американская кардиологическая ассоциация — ЛПНП, ЛПВП и триглицериды", "https://www.heart.org/en/health-topics/cholesterol/hdl-good-ldl-bad-cholesterol-and-triglycerides"],
           ["NIDDK — нарушения обмена веществ при жировой болезни печени", "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/symptoms-causes"],
           ["NIDDK — диагностика жировой болезни печени", "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis"],
@@ -64,7 +68,7 @@ export function AnalysisPointArticlePage() {
     aboutContent: <HomaIntroduction />,
     changesTitle: "Как понять результат HOMA-IR",
     updatedDate: articleSeo["/pokazateli/homa-ir"].updated,
-  } : {};
+  } : lipidPointContent(point);
   return (
     <StructuredPointArticle
       key={point.id}
