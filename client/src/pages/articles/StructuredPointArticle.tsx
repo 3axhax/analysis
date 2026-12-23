@@ -87,7 +87,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
       })}</ul>}
       {additionalSources ?? <ArticleMedicalSources alias={point.alias} />}
       <p id="point-general-source"><a href={guide} className={linkClass} target="_blank" rel="noopener noreferrer">MedlinePlus: как понимать результаты лабораторных исследований</a> — общие рекомендации по сравнению и обсуждению результатов.</p>
-      <p className="text-sm text-gray-600 dark:text-gray-300">Страница обновлена: <time itemProp="dateModified" dateTime={updatedDate}>{updatedDate === "2026-12-09" ? "9 декабря 2026 года" : new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${updatedDate}T00:00:00Z`)).replace(/\.$/, "")}</time>.</p>
+      <p className="text-sm text-gray-600 dark:text-gray-300">Страница обновлена: <time dateTime={updatedDate}>{updatedDate === "2026-12-09" ? "9 декабря 2026 года" : new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${updatedDate}T00:00:00Z`)).replace(/\.$/, "")}</time>.</p>
     </section>
   </AltArticleLayout>;
 }

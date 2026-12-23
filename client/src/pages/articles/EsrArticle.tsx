@@ -96,7 +96,7 @@ export function EsrArticle({ point, catalog }: { point: ArticlePoint; catalog: A
           <li id="esr-source-mayo"><a href="https://www.mayoclinic.org/tests-procedures/sed-rate/about/pac-20384797" className={linkClass} target="_blank" rel="noopener noreferrer">Mayo Clinic: Sed rate (erythrocyte sedimentation rate)</a> — назначение и оценка результата.</li>
           <li id="esr-source-encyclopedia"><a href="https://medlineplus.gov/ency/article/003638.htm" className={linkClass} target="_blank" rel="noopener noreferrer">MedlinePlus Medical Encyclopedia: ESR</a> — возможные причины отклонений.</li>
         </ol>
-        <p className="text-sm text-gray-600 dark:text-gray-300">Сверено с перечисленными источниками: <time itemProp="dateModified" dateTime="2026-12-09">9 декабря 2026 года</time>. Материал носит справочный характер и не является диагнозом.</p>
+        <p className="text-sm text-gray-600 dark:text-gray-300">Сверено с перечисленными источниками: <time dateTime="2026-12-09">9 декабря 2026 года</time>. Материал носит справочный характер и не является диагнозом.</p>
       </section>
     </AltArticleLayout>
   );

@@ -58,40 +58,22 @@ export function AltArticleLayout({
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
         <div className={`grid min-w-0 gap-8 ${inlineCheck && !sidebar ? "mx-auto max-w-4xl" : "xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1"}`}>
           <div className="min-w-0">
-            <article
-              itemScope
-              itemType="https://schema.org/Article"
-              className="min-w-0"
-            >
-              <link
-                itemProp="mainEntityOfPage"
-                href={`https://proanalize.ru${pointPath(point.alias)}`}
-              />
-              <meta itemProp="inLanguage" content="ru" />
-              <span
-                itemProp="publisher"
-                itemScope
-                itemType="https://schema.org/Organization"
-              >
-                <meta itemProp="name" content="Проанализируй" />
-                <link itemProp="url" href="https://proanalize.ru/" />
-              </span>
+            <article className="min-w-0">
               <header className="mb-8 border-b border-cyan-800/15 pb-6">
                 <h1
-                  itemProp="headline"
                   className="text-3xl font-medium leading-tight sm:text-4xl"
                 >
                   {title ?? point.name}
                 </h1>
                 {point.alias === "alanine-aminotransferase" && <p className="mt-4 text-sm text-gray-600 dark:text-gray-300">
                   Опубликовано:{" "}
-                  <time itemProp="datePublished" dateTime="2026-11-23">
+                  <time data-published="" dateTime="2026-11-23">
                     23 ноября 2026 года
                   </time>
                 </p>}
               </header>
               <div
-                itemProp="articleBody"
+                data-article-body=""
                 className={inlineCheck
                   ? "space-y-8 text-base leading-relaxed [&_p]:indent-0 [&_ul]:space-y-2"
                   : "space-y-6 text-base leading-relaxed [&_p]:indent-0 [&_section]:mt-8 [&_section]:rounded-xl [&_section]:bg-cyan-50 [&_section]:p-5 dark:[&_section]:bg-gray-800 [&_ul]:space-y-2"}

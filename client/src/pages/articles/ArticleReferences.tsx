@@ -34,7 +34,7 @@ export function ArticleReferences({ point, sourcesBelow = false }: { point: Arti
   const numbered = sourcesBelow && displayedSources.length > 1;
   const headers = ["Возраст", "Пол", "Референс", "Единица"];
   if (!sourcesBelow) headers.push("Источник");
-  return <div className="space-y-4">
+  return <div data-reference-filter="" className="space-y-4">
     <p>{sources.length > 1 ? "Выберите источник и найдите" : "Найдите"} строку для своего возраста, пола и единицы измерения.</p>
     {sources.length > 1 && <label className="block text-sm font-medium">Источник референсов
       <select value={activeSource} onChange={(e) => setSelected(e.target.value)} className="mt-2 block w-full min-w-0 rounded-lg border border-gray-300 bg-white p-2 text-gray-900 dark:bg-gray-900 dark:text-white">

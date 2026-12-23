@@ -45,6 +45,9 @@ export function AnalysisPointArticlePage() {
       <ArticleMedicalSources alias={point.alias} />
       <ul className="list-disc space-y-2 pl-5">
         {[
+          ["Американская кардиологическая ассоциация — ЛПНП, ЛПВП и триглицериды", "https://www.heart.org/en/health-topics/cholesterol/hdl-good-ldl-bad-cholesterol-and-triglycerides"],
+          ["NIDDK — нарушения обмена веществ при жировой болезни печени", "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/symptoms-causes"],
+          ["NIDDK — диагностика жировой болезни печени", "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis"],
           ["MedlinePlus — подготовка к анализу на холестерин", "https://medlineplus.gov/lab-tests/cholesterol-levels/"],
           ["HEART UK — липиды при беременности", "https://www.heartuk.org.uk/cholesterol/pregnancy-and-blood-fats"],
           ["NHLBI — причины повышения холестерина", "https://www.nhlbi.nih.gov/health/blood-cholesterol/causes"],

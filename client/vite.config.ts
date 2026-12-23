@@ -1,3 +1,4 @@
+import { JSDOM } from "jsdom";
 import { defineConfig, loadEnv } from "vite";
 import {
   getArticleRoute,
@@ -52,19 +53,21 @@ export default defineConfig(({ mode }) => {
               catalog = (await response.json()) as ArticleCatalog;
             }
             const article = getArticleRoute(path, catalog);
-            let result = renderPageHead(
-              html,
-              pathname,
-              article?.title,
-              article?.description,
-            );
+            let body = "";
             if (publicPaths.includes(path) || article) {
               const { renderPublicPage } = await server.ssrLoadModule(
                 "/src/entry-server.tsx",
               );
+              body = renderPublicPage(path, catalog);
+            }
+            let result = renderPageHead(
+              html, pathname, article?.title, article?.description,
+              article ? JSDOM.fragment(body) : undefined,
+            );
+            if (body) {
               result = result.replace(
                 '<div id="root"></div>',
-                `<div id="root" data-prerendered="true">${renderPublicPage(path, catalog)}</div>`,
+                () => `<div id="root" data-prerendered="true">${body}</div>`,
               );
             }
             if (catalog) {

@@ -1,3 +1,4 @@
+import { articleGraph } from './article-schema.mjs';
 // Shared by the build generator and the browser: no request or medical data.
 import config from '../../config/page-metadata.json' with { type: 'json' };
 import canonical from '../../config/canonical-pages.json' with { type: 'json' };
@@ -7,7 +8,7 @@ import { getGuideArticle } from '../../catalog/article-routes.mjs';
 export const publicPaths = canonical.paths;
 export const servicePaths = Object.keys(config.servicePages);
 
-export function getPageMetadata(pathname, articleTitle, articleDescription) {
+export function getPageMetadata(pathname, articleTitle, articleDescription, root) {
   let path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/analysis') path = '/';
   const guide = getGuideArticle(path);
@@ -17,7 +18,7 @@ export function getPageMetadata(pathname, articleTitle, articleDescription) {
   const service = config.servicePages[path];
   const articleEntry = articleSeo[path];
   const entry = guide ? { title: guide.seoTitle, description: guide.description, schemaType: 'WebPage' } : isArticle ? {
-    title: articleEntry?.title ?? `${articleTitle} — Проанализируй`,
+    title: articleEntry?.title ?? `${articleTitle} — ${config.name}`,
     description: articleEntry?.description ?? articleDescription ?? articleTitle,
     schemaType: 'WebPage',
   } : isPublic ? config.pages[path] : service ?? (isResult ? config.result : config.notFound);
@@ -25,18 +26,17 @@ export function getPageMetadata(pathname, articleTitle, articleDescription) {
   const url = isPublic ? `${canonical.origin}${path}${isArticle ? '/' : ''}` : null;
   const organizationId = `${canonical.origin}/#organization`;
   const websiteId = `${canonical.origin}/#website`;
+  const page = { '@type': entry.schemaType, '@id': `${url}#webpage`, url, name: entry.title, description: entry.description, inLanguage: config.lang, isPartOf: { '@id': websiteId } };
+  const pages = isArticle ? articleGraph({
+    page, path, title: guide?.title ?? articleTitle, entry: articleEntry, guide,
+    publisher: { '@id': organizationId }, root,
+  }) : [page];
   const structuredData = isPublic ? {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': organizationId, name: config.name, alternateName: config.alternateName, url: `${canonical.origin}/`, logo: `${canonical.origin}${config.favicon}` },
       { '@type': 'WebSite', '@id': websiteId, name: config.name, url: `${canonical.origin}/`, inLanguage: config.lang, publisher: { '@id': organizationId } },
-      { '@type': entry.schemaType, '@id': `${url}#webpage`, url, name: entry.title, description: entry.description, inLanguage: config.lang, isPartOf: { '@id': websiteId } },
-      ...(guide ? [{
-        '@type': 'Article', '@id': `${url}#article`, headline: guide.title,
-        description: guide.description, mainEntityOfPage: { '@id': `${url}#webpage` },
-        inLanguage: config.lang, dateModified: guide.updated,
-        author: { '@id': organizationId }, publisher: { '@id': organizationId },
-      }] : []),
+      ...pages,
       ...(path === '/' ? [{
         '@type': 'WebApplication',
         name: config.name,
@@ -57,8 +57,8 @@ export function getPageMetadata(pathname, articleTitle, articleDescription) {
 
 const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export function renderPageHead(html, pathname, articleTitle, articleDescription) {
-  const metadata = getPageMetadata(pathname, articleTitle, articleDescription);
+export function renderPageHead(html, pathname, articleTitle, articleDescription, root) {
+  const metadata = getPageMetadata(pathname, articleTitle, articleDescription, root);
   const shell = html
     .replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, '')
     .replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>\s*/gi, '')

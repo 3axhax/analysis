@@ -45,7 +45,7 @@ describe("editorial CBC guides", () => {
       expect(
         screen
           .getByRole("navigation", { name: "Хлебные крошки" })
-          .querySelector('[itemtype="https://schema.org/BreadcrumbList"]'),
+          .querySelector('nav[aria-label="Хлебные крошки"] ol'),
       ).not.toBeNull();
       expect(screen.getByTestId("analysis-form")).toBeTruthy();
       const ids = [...container.querySelectorAll("[id]")].map(

@@ -1,4 +1,5 @@
 // Generate static public content and route-specific heads, never private data.
+import { JSDOM } from 'jsdom';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { getPageMetadata, renderPageHead, publicPaths, servicePaths } from '../src/shared/lib/seo/page-metadata.mjs';
 import { getArticleRoute, groupPath, pointPath, guidePath, guideArticles, isArticleCatalogPath } from '../src/shared/catalog/article-routes.mjs';
@@ -85,7 +86,8 @@ for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-
   const article = getArticleRoute(path, catalog);
   const destination = new URL(getPageMetadata(path, article?.title).htmlFile, dist);
   mkdirSync(new URL('./', destination), { recursive: true });
-  let html = renderPageHead(shell, path, article?.title, article?.description);
+  let html = shell;
+  let root;
   if (publicPages.has(path)) {
     html = inlinePublicStyles(html);
     let pageCatalog = path === '/' || isArticleCatalogPath(path) ? catalog : undefined;
@@ -95,10 +97,12 @@ for (const path of [...publicPages, ...servicePaths, '/result/synthetic', '/not-
         ? { ...point, references: articleReferences.get(point.id) } : point) };
     }
     const body = renderPublicPage(path, pageCatalog);
+    if (article) root = JSDOM.fragment(body);
     if (!body.includes('<h1')) throw new Error('Public prerender missing primary heading');
     const data = pageCatalog ? `<script id="article-catalog-data" type="application/json">${JSON.stringify(pageCatalog).replace(/</g, '\\u003c')}</script>` : '';
     html = html.replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${body}</div>${data}`);
   }
+  html = renderPageHead(html, path, article?.title, article?.description, root);
   writeFileSync(destination, html);
   if (publicPages.has(path)) {
     const markdownPath = path === '/' ? '_markdown/index.md' : `_markdown${path}.md`;

@@ -1,0 +1,87 @@
+// Only use public editorial content. Never serialize forms, inputs or result data.
+const cbc = '/analizy/obshchiy-analiz-krovi';
+const bloodTests = {
+  [cbc]: ['Общий анализ крови', 'ОАК', 'CBC'],
+  '/pokazateli/cholesterol': ['Анализ крови на общий холестерин', 'Общий холестерин', 'CHOL', 'Total Cholesterol'],
+  '/pokazateli/ldl-cholesterol': ['Холестерин ЛПНП', 'LDL'],
+  '/pokazateli/hdl-cholesterol': ['Холестерин ЛПВП', 'HDL'],
+  '/pokazateli/triglycerides': ['Триглицериды', 'TG'],
+  '/pokazateli/hemoglobin': ['Гемоглобин', 'HGB'],
+};
+
+function subject(path, origin, title) {
+  const test = bloodTests[path];
+  const url = origin + path + '/';
+  // A biomarker may be measured in different specimens or calculated.
+  return {
+    '@type': test ? 'BloodTest' : 'Thing', '@id': url + '#subject', url,
+    name: test?.[0] ?? title, alternateName: test?.slice(1),
+  };
+}
+
+export function articleGraph({ page, path, title, entry, guide, publisher, root }) {
+  const { url, inLanguage } = page;
+  const { origin } = new URL(url);
+  const ref = id => ({ '@id': url + '#' + id });
+  const point = path.startsWith('/pokazateli/');
+  const group = path.startsWith('/analizy/');
+  const crumbs = {
+    '@type': 'BreadcrumbList', ...ref('breadcrumbs'),
+    itemListElement: ['Главная', 'Статьи', title].map((name, i) => ({
+      '@type': 'ListItem', position: i + 1, name,
+      item: [origin + '/', origin + '/articles', url][i],
+    })),
+  };
+  page.breadcrumb = ref('breadcrumbs');
+  if (group && path !== cbc) return [page, crumbs]; // Catalog without an article.
+  const body = root?.querySelector('main article');
+  const headline = body?.querySelector('h1')?.textContent.trim() || entry?.heading || title;
+  const article = {
+    '@type': 'Article', ...ref('article'), headline, description: page.description,
+    mainEntityOfPage: { '@id': page['@id'] }, inLanguage, publisher, author: publisher,
+    datePublished: body?.querySelector('time[data-published]')?.getAttribute('datetime') || entry?.published || guide?.published,
+    dateModified: body?.querySelector('time[datetime]:not([data-published])')?.getAttribute('datetime') || guide?.updated || entry?.updated,
+  };
+  page['@type'] = 'MedicalWebPage';
+  page.mainEntity = ref('article');
+  const nodes = [page, crumbs, article];
+  if (point || group) {
+    nodes.push(subject(path, origin, title));
+    page.about = article.about = ref('subject');
+  }
+  const image = body?.querySelector('img[src^="/images/"][alt][width][height]');
+  if (image) {
+    const src = new URL(image.getAttribute('src'), url);
+    if (src.origin === origin) {
+      nodes.push({
+        '@type': 'ImageObject', ...ref('image'), url: src.href,
+        width: Number(image.getAttribute('width')), height: Number(image.getAttribute('height')),
+        description: image.getAttribute('alt'),
+      });
+      page.primaryImageOfPage = article.image = ref('image');
+    }
+  }
+  const citations = new Set();
+  const mentions = new Map();
+  for (const link of body?.querySelectorAll('a[href]') ?? []) {
+    if (link.closest('form, [data-reference-filter], #guide-analysis, #article-analysis')) continue;
+    const href = link.getAttribute('href');
+    let target;
+    try { target = new URL(href, url); } catch { continue; }
+    if (target.origin !== origin) {
+      if (target.protocol === 'https:' && !target.username && !target.password)
+        citations.add(target.href);
+      continue;
+    }
+    const key = target.pathname.replace(/\/+$/, '');
+    const name = link.textContent.trim();
+    if (key !== path && name && /^\/pokazateli\/[a-z0-9-]+$/.test(key))
+      mentions.set(key, subject(key, origin, name));
+  }
+  if (citations.size) article.citation = [...citations].map(url => ({ '@type': 'WebPage', url }));
+  if (mentions.size) {
+    article.mentions = [...mentions.values()].map(node => ({ '@id': node['@id'] }));
+    nodes.push(...mentions.values());
+  }
+  return nodes;
+}

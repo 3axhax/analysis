@@ -3,7 +3,7 @@ import { getPageMetadata } from "@shared/lib/seo/page-metadata.mjs";
 
 export function usePageMetadata(pathname: string, articleTitle?: string, articleDescription?: string) {
   useEffect(() => {
-    const metadata = getPageMetadata(pathname, articleTitle, articleDescription);
+    const metadata = getPageMetadata(pathname, articleTitle, articleDescription, document);
     document.documentElement.lang = metadata.lang;
     document.title = metadata.title;
 

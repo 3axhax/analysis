@@ -1,3 +1,4 @@
+import { getPageMetadata } from "../src/shared/lib/seo/page-metadata.mjs";
 import { useEffect } from "react";
 import {
   cleanup,
@@ -152,7 +153,7 @@ it.each(["alanine-aminotransferase", "other"])(
       </ArticleCatalogContext.Provider>,
     );
     expect(
-      !!container.querySelector('[itemtype="https://schema.org/Article"]'),
+      !!container.querySelector('article'),
     ).toBe(true);
     expect(
       screen.queryAllByRole("heading", { name: "Сопутствующие статьи" }),
@@ -171,7 +172,7 @@ it.each(["alanine-aminotransferase", "other"])(
       ).toBe("/pokazateli/other/");
       expect(
         container
-          .querySelector('time[itemprop="datePublished"]')
+          .querySelector('time[data-published]')
           ?.getAttribute("datetime"),
       ).toBe("2026-11-23");
     }
@@ -196,7 +197,7 @@ it("shows the ESR checker first and preserves its method-specific references", a
     </ArticleCatalogContext.Provider>,
   );
   await screen.findByRole("form", { name: /Проверьте, соответствует/ });
-  const article = container.querySelector('[itemprop="articleBody"]')!;
+  const article = container.querySelector('[data-article-body]')!;
   expect(Array.from(article.children).filter((node) => node.tagName === "SECTION").map((node) => node.id)).toEqual([
     "esr-check", "esr-about", "esr-references", "esr-changes", "esr-factors", "esr-doctor", "esr-sources",
   ]);
@@ -207,7 +208,7 @@ it("shows the ESR checker first and preserves its method-specific references", a
   expect(table.textContent).toContain("2–30 мм/ч");
   expect(screen.getByText(/Проверка использует заданный/).textContent).toContain("5–9 мм/ч");
   expect(screen.getByText(/В пособии Юлии Крушановой указан другой/).textContent).toContain("3–5 мм/ч");
-  expect(container.querySelector('time[itemprop="dateModified"]')?.getAttribute("datetime")).toBe("2026-12-09");
+  expect(container.querySelector('time[datetime]:not([data-published])')?.getAttribute("datetime")).toBe("2026-12-09");
 });
 
 it("uses published reference tables and plain-language causes only for hemoglobin", () => {
@@ -227,16 +228,16 @@ it("uses published reference tables and plain-language causes only for hemoglobi
   const referenceRows = Array.from(table.querySelectorAll("tbody tr"));
   expect(referenceRows.slice(0, 4).every((row) => row.textContent?.includes("Взрослые") || row.textContent?.includes("включая взрослых"))).toBe(true);
   expect(referenceRows[4].textContent).toContain("0–3 дня");
-  const breadcrumbs = container.querySelector('[itemtype="https://schema.org/BreadcrumbList"]');
-  expect(breadcrumbs?.querySelectorAll('[itemprop="itemListElement"]')).toHaveLength(3);
-  expect(Array.from(breadcrumbs!.querySelectorAll('[itemprop="position"]')).map((item) => item.getAttribute("content"))).toEqual(["1", "2", "3"]);
-  expect(breadcrumbs?.querySelector('[aria-current="page"] [itemprop="name"]')?.textContent).toBe("Гемоглобин (HGB)");
+  const breadcrumbs = container.querySelector('nav[aria-label="Хлебные крошки"] ol');
+  expect(breadcrumbs?.querySelectorAll('li:not([aria-hidden])')).toHaveLength(3);
+  expect(Array.from(breadcrumbs!.querySelectorAll('a')).map((item) => item.getAttribute("href"))).toEqual(["/", "/articles"]);
+  expect(breadcrumbs?.querySelector('[aria-current="page"] span')?.textContent).toBe("Гемоглобин (HGB)");
   expect(container.querySelector("#point-changes table")).toBeNull();
   expect(screen.queryByText("Возможные интерпретации")).toBeNull();
   expect(screen.queryByRole("heading", { name: "Что может означать повышение или снижение" })).toBeNull();
   expect(screen.getByRole("heading", { name: "Почему гемоглобин может быть низким" })).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Почему гемоглобин может быть высоким" })).toBeTruthy();
-  expect(container.querySelector('time[itemprop="dateModified"]')?.getAttribute("datetime")).toBe("2026-12-10");
+  expect(container.querySelector('time[datetime]:not([data-published])')?.getAttribute("datetime")).toBe("2026-12-10");
   expect(container.querySelector("#point-sources")?.textContent).not.toContain("г..");
   expect(vi.mocked(Request.get)).not.toHaveBeenCalled();
 });
@@ -280,7 +281,7 @@ it.each([true, false])('places the shared checker first only when optimum is ava
       </MemoryRouter>
     </ArticleCatalogContext.Provider>,
   );
-  const article = container.querySelector('[itemprop="articleBody"]')!;
+  const article = container.querySelector('[data-article-body]')!;
   expect(article.firstElementChild?.id).toBe(hasOptimum ? 'point-check' : 'point-about');
   expect(container.querySelectorAll('#point-check')).toHaveLength(hasOptimum ? 1 : 0);
   expect(container.querySelectorAll('a[href="#point-check"]')).toHaveLength(hasOptimum ? 1 : 0);
@@ -328,7 +329,28 @@ it("separates adult cholesterol guidance from age-specific references", () => {
     </ArticleCatalogContext.Provider>,
   );
   expect(screen.queryByText("Старый текст")).toBeNull();
-  expect(container.querySelector("#point-about")?.textContent).toContain("4,4 и 3,8 ммоль/л");
+  const cells = container.querySelectorAll("#point-about tbody tr:last-child td");
+  expect(Array.from(cells, cell => cell.textContent)).toEqual(["4,4", "3,8"]);
+  const schema = getPageMetadata("/pokazateli/cholesterol/", cholesterol.name, undefined, container).structuredData!;
+  const graph = schema["@graph"] as Record<string, unknown>[];
+  const byType = (type: string) => graph.filter(node => node["@type"] === type);
+  expect(byType("Article")).toHaveLength(1);
+  const article = byType("Article")[0];
+  expect(article.headline).toBe(container.querySelector("h1")!.textContent);
+  expect(article.mentions).toHaveLength(5);
+  for (const alias of ["alanine-aminotransferase", "aspartate-aminotransferase"]) {
+    expect(container.querySelector(`#point-factors a[href="/pokazateli/${alias}/"]`)).toBeTruthy();
+  }
+  expect(article.citation).toContainEqual({ "@type": "WebPage", url: "https://medlineplus.gov/cholesterol.html" });
+  expect(article.author).toEqual({ "@id": byType("Organization")[0]["@id"] });
+  expect(article.about).toEqual({ "@id": byType("BloodTest")[0]["@id"] });
+  expect(byType("MedicalWebPage")[0].mainEntity).toEqual({ "@id": article["@id"] });
+  expect(byType("BreadcrumbList")[0].itemListElement).toMatchObject([
+    { position: 1, name: "Главная" }, { position: 2, name: "Статьи" }, { position: 3, name: cholesterol.name },
+  ]);
+  expect(byType("ImageObject")[0].url).toBe("https://proanalize.ru/images/lipids/ldl-hdl-1200.webp");
+  expect(JSON.stringify(schema)).not.toMatch(/reviewedBy|lastReviewed|localhost|cholesterol-1200/);
+  expect(container.querySelector("[itemscope]")).toBeNull();
   expect(container.querySelector("#point-references")?.textContent).toContain("ниже 5 ммоль/л");
   expect(container.querySelector('#point-references a[href*="nhs.uk"]')).toBeTruthy();
   expect(container.querySelector('#point-changes')?.textContent).toContain("гипотиреозе");
