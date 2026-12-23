@@ -19,6 +19,9 @@ it("replaces the graph on navigation and removes it for private pages", () => {
     expect(scripts).toHaveLength(1);
     return scripts[0].textContent!;
   }
+  expect(JSON.parse(current())["@graph"]).toContainEqual(
+    expect.objectContaining({ "@type": "Organization", sameAs: ["https://vk.ru/club244479210"] }),
+  );
   expect(current()).toContain("BloodTest");
   expect(current()).toContain("example.org/study");
   expect(current()).not.toMatch(/private-example|example.org\/filter/);
