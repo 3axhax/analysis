@@ -1,3 +1,4 @@
+import { OPTIMUM_COVERAGE_SQL } from './optimum-coverage.sql';
 import { METHOD45_OPTIMUM_SQL } from './method45-optimum.sql';
 import { ESR_METHOD45_OPTIMUM_SQL } from './esr-method45-optimum.sql';
 import { POINT_TITLE_CAPITALIZATION_SQL } from './point-title-capitalization.sql';
@@ -635,5 +636,6 @@ export class MigrationsService implements OnModuleInit {
     );
     await runRecordedMigration(this.sequelize, '0104-esr-method45-optimum', 20104, ESR_METHOD45_OPTIMUM_SQL);
     await runRecordedMigration(this.sequelize, '0105-method45-optimum', 20105, METHOD45_OPTIMUM_SQL);
+    await runRecordedMigration(this.sequelize, '0106-optimum-coverage', 20106, OPTIMUM_COVERAGE_SQL);
   }
 }

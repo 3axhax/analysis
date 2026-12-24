@@ -10,7 +10,7 @@ export class ArticleOptimumService {
   constructor(private readonly db: Sequelize, private readonly reader: IntervalReaderService, private readonly conversions: UnitConversionService) {}
   async metadata(pointId: number) {
     const [row] = await this.db.query<{hasOptimum:boolean}>(
-      'SELECT EXISTS(SELECT 1 FROM "analysisPointIntervalValue" WHERE "pointId"=:pointId AND status=\'OPTIMUM\') AS "hasOptimum"',
+      'SELECT EXISTS(SELECT 1 FROM "analysisPointIntervalValue" oi WHERE "pointId"=:pointId AND optimum_covered(oi) AND status=\'OPTIMUM\') AS "hasOptimum"',
       {replacements:{pointId},type:QueryTypes.SELECT});
     return {hasOptimum:row?.hasOptimum ?? false};
   }

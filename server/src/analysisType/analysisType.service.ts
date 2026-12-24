@@ -73,7 +73,7 @@ export class AnalysisTypeService {
             'id', p.id, 'alias', p."urlAlias",
             'name', COALESCE(NULLIF(p."translationRu", ''), p.name),
             'hint', p."pointHintRu", 'description', p."pointDescriptionRu",
-            'hasOptimum', EXISTS (SELECT 1 FROM "analysisPointIntervalValue" oi WHERE oi."pointId"=p.id AND oi.status='OPTIMUM')
+            'hasOptimum', EXISTS (SELECT 1 FROM "analysisPointIntervalValue" oi WHERE oi."pointId"=p.id AND oi.status='OPTIMUM' AND optimum_covered(oi))
           ) ORDER BY p.id)
           FROM "analysisPoint" p WHERE p."urlAlias" IS NOT NULL
         ), '[]'::json) AS points`,

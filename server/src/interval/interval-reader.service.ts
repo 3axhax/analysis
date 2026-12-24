@@ -43,7 +43,7 @@ export class IntervalReaderService {
     const [intervals, units, rules, descriptions, conditions] =
       await Promise.all([
         this.db.query<SourcedInterval>(
-          'SELECT id,"sourceId","pointId","ageId","genderId","unitId","minValue"::text AS "minValue","maxValue"::text AS "maxValue","minValueEqual","maxValueEqual",status,"requiredNormalPointId" FROM "analysisPointIntervalValue" WHERE "pointId" IN (:pointIds) AND "ageId" IN (:ageIds)',
+          'SELECT id,"sourceId","pointId","ageId","genderId","unitId","minValue"::text AS "minValue","maxValue"::text AS "maxValue","minValueEqual","maxValueEqual",status,"requiredNormalPointId" FROM "analysisPointIntervalValue" i WHERE "pointId" IN (:pointIds) AND "ageId" IN (:ageIds) AND (status IS DISTINCT FROM \'OPTIMUM\' OR optimum_covered(i))',
           { ...options, replacements: { pointIds, ageIds } },
         ),
         this.db.query<{ pointId: number; unitId: number }>(

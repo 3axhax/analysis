@@ -50,6 +50,7 @@ export function evaluateIntervals(
   const matched = new Map<number, SourcedInterval>();
   const warnings: { pointId: number; intervalId: number; code: string }[] = [];
   for (const input of inputs) {
+    const local: SourcedInterval[] = [];
     for (const interval of intervals) {
       if (
         interval.pointId !== input.measurement.pointId ||
@@ -66,7 +67,7 @@ export function evaluateIntervals(
             input.rules,
           ).length
         )
-          matched.set(interval.id, interval);
+          local.push(interval);
       } catch (error) {
         if (!(error instanceof UnitNormalizationError)) throw error;
         warnings.push({
@@ -75,6 +76,15 @@ export function evaluateIntervals(
           code: error.code,
         });
       }
+    }
+    // A normal result from another measurement or document cannot qualify this optimum.
+    for (const interval of local) {
+      if (interval.status === 'OPTIMUM') {
+        const own = local.filter((row) => row.sourceId === interval.sourceId);
+        if (!own.some((row) => row.status === 'NORMAL') ||
+            own.some((row) => row.status === 'LOW' || row.status === 'HIGH')) continue;
+      }
+      matched.set(interval.id, interval);
     }
   }
   const allMatches = [...matched.values()];

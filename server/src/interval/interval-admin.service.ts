@@ -27,6 +27,14 @@ export interface IntervalDescriptionWrite {
 const id = (value: unknown): value is number =>
   Number.isSafeInteger(value) && (value as number) > 0;
 
+function translateCoverageError(error: unknown): never {
+  const constraint = (error as { parent?: { constraint?: string } })?.parent?.constraint;
+  if (constraint === 'optimum_inside_reference') {
+    throw new ConflictException('Оптимум должен полностью входить в референс для того же показателя, пола, возраста, единицы измерения и источника.');
+  }
+  throw error;
+}
+
 @Injectable()
 export class IntervalAdminService {
   constructor(private readonly db: Sequelize) {}
@@ -214,7 +222,7 @@ export class IntervalAdminService {
         : 'UPDATE "analysisPointIntervalValue" SET "sourceId"=:sourceId,"ageId"=:ageId,"genderId"=:genderId,"unitId"=:unitId,"minValue"=:minValue,"maxValue"=:maxValue,"minValueEqual"=:minValueEqual,"maxValueEqual"=:maxValueEqual,status=:status WHERE id=:id RETURNING id';
       const [rows] = await this.db.query(sql, { replacements, transaction });
       return rows[0];
-    });
+    }).catch(translateCoverageError);
   }
 
   async remove(intervalId: number) {
@@ -235,7 +243,7 @@ export class IntervalAdminService {
         { replacements: { intervalId }, transaction },
       );
       return { deleted: true };
-    });
+    }).catch(translateCoverageError);
   }
 
   async setConditionIntervals(conditionId: number, intervalIds: number[]) {
