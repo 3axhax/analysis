@@ -56,6 +56,7 @@ const guideImageAliases: Record<string, string> = {
   "oak-pri-virusnoy-i-bakterialnoy-infektsii": "guide-infection",
   "obshchiy-analiz-krovi-u-detey": "guide-children",
   "obshchiy-analiz-krovi-pri-beremennosti": "guide-pregnancy",
+  "sindrom-zhilbera": "guide-gilbert",
   "referensnye-znacheniya-i-optimumy": "guide-ranges",
 };
 

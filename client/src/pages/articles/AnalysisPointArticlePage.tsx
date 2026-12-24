@@ -1,3 +1,6 @@
+import medical from "@shared/config/article-medical-content.json";
+import { isLiverTest } from "./liver-data";
+import { liverPointContent } from "./liver-point-content";
 import { lipidPointContent } from "./LipidPointContent";
 import { useParams } from "react-router-dom";
 import { NotFoundPage } from "@pages/404";
@@ -29,7 +32,10 @@ export function AnalysisPointArticlePage() {
     .trim()
     .split(/\r?\n(?:[ \t]*\r?\n)+/)
     .filter(Boolean);
-  const sourceLines = sources?.trim().split(/\r?\n/).filter(Boolean) ?? [];
+  const inlineSource = isLiverTest(point.alias)
+    ? medical.sources[medical.points[point.alias].source as keyof typeof medical.sources]?.url
+    : undefined;
+  const sourceLines = sources?.trim().split(/\r?\n/).filter(line => line && line.trim() !== inlineSource) ?? [];
 
   if (point.alias === "hemoglobin") return <HemoglobinArticle key={point.id} point={point} catalog={catalog} paragraphs={paragraphs} sourceLines={sourceLines} />;
 
@@ -68,7 +74,7 @@ export function AnalysisPointArticlePage() {
     aboutContent: <HomaIntroduction />,
     changesTitle: "Как понять результат HOMA-IR",
     updatedDate: articleSeo["/pokazateli/homa-ir"].updated,
-  } : lipidPointContent(point);
+  } : liverPointContent(point) ?? lipidPointContent(point);
   return (
     <StructuredPointArticle
       key={point.id}

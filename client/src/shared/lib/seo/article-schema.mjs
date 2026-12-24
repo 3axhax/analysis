@@ -1,6 +1,15 @@
 // Only use public editorial content. Never serialize forms, inputs or result data.
 const cbc = '/analizy/obshchiy-analiz-krovi';
 const bloodTests = {
+  '/analizy/pechen': ['Печёночные пробы', 'Биохимические показатели печени'],
+  '/pokazateli/alanine-aminotransferase': ['Аланинаминотрансфераза', 'АЛТ', 'ALT'],
+  '/pokazateli/aspartate-aminotransferase': ['Аспартатаминотрансфераза', 'АСТ', 'AST'],
+  '/pokazateli/alkaline-phosphatase': ['Щелочная фосфатаза', 'ЩФ', 'ALP'],
+  '/pokazateli/ggtp': ['Гамма-глутамилтрансфераза', 'ГГТ', 'ГГТП', 'GGT'],
+  '/pokazateli/ldh': ['Лактатдегидрогеназа', 'ЛДГ', 'LDH'],
+  '/pokazateli/bilirubin': ['Общий билирубин', 'TBIL'],
+  '/pokazateli/direct-bilirubin': ['Прямой билирубин', 'DBIL'],
+  '/pokazateli/indirect-bilirubin': ['Непрямой билирубин', 'IBIL'],
   '/analizy/lipidnyy-obmen': ['Липидограмма', 'Липидный профиль', 'Липидный спектр'],
   [cbc]: ['Общий анализ крови', 'ОАК', 'CBC'],
   '/pokazateli/cholesterol': ['Анализ крови на общий холестерин', 'Общий холестерин', 'CHOL', 'Total Cholesterol'],

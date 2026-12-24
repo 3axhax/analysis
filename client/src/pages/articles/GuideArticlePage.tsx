@@ -94,7 +94,7 @@ export function GuideArticlePage() {
       <ArticleBreadcrumbs title={guide.title} group={guide.group} />
       <div className="grid min-w-0 grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10">
         <div className="min-w-0">
-          <article className="min-w-0">
+          <article className={guide.slug === "sindrom-zhilbera" ? "min-w-0 wrap-anywhere [&_:is(h1,h2,h3)]:text-cyan-900 dark:[&_:is(h1,h2,h3)]:text-cyan-200" : "min-w-0"}>
             <header className="mb-8 space-y-4 border-b border-cyan-800/15 pb-6">
               <h1 className="text-3xl font-medium leading-tight sm:text-4xl">
                 {guide.title}
@@ -356,8 +356,8 @@ export function GuideArticlePage() {
           ))}
         </ul>
       </nav>
-      <nav aria-label="Другие статьи об ОАК" className="mt-8">
-        <h2 className="mb-4 text-2xl">Другие статьи об ОАК</h2>
+      <nav aria-label="Другие статьи" className="mt-8">
+        <h2 className="mb-4 text-2xl">Другие статьи</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {guideArticles
             .filter((item) => item.slug !== guide.slug)

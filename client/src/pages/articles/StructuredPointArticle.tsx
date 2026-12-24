@@ -1,3 +1,4 @@
+import { isLiverTest } from "./liver-data";
 import type { ArticleCatalog, ArticlePoint } from "@shared/catalog/article-catalog";
 import articleMedical from "@shared/config/article-medical-content.json";
 import articleSeo from "@shared/config/article-seo.json" with { type: "json" };
@@ -11,6 +12,11 @@ import { ArticleMedicalChanges, ArticleMedicalSources, ArticleCompanionTests } f
 const headingClass = "mb-4 text-2xl font-medium leading-tight";
 const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 const sourceLabels: Record<string, string> = {
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3866949/": "Botros и Sikaris — диагностическое значение коэффициента де Ритиса",
+  "https://www.ncbi.nlm.nih.gov/books/NBK203/": "Clinical Methods — щелочная фосфатаза и гамма-глутамилтрансфераза",
+  "https://www.ncbi.nlm.nih.gov/books/NBK413/": "Clinical Methods — желтуха и обмен билирубина",
+  "https://www.ncbi.nlm.nih.gov/books/NBK591140/": "NCBI Bookshelf — лактатдегидрогеназа",
+  "https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/": "MedlinePlus — анализ крови на ЛДГ",
   "https://www.ncbi.nlm.nih.gov/books/NBK305896/": "Endotext — обмен липидов и липопротеинов",
   "https://www.ncbi.nlm.nih.gov/books/NBK355892/": "Endotext — методы измерения липидов и липопротеинов",
 };
@@ -40,7 +46,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
 }) {
   const seo = (articleSeo as Record<string, { heading: string }>)[`/pokazateli/${point.alias}`];
   const medical = point.alias in articleMedical.points;
-  const compactCheck = point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
+  const compactCheck = isLiverTest(point.alias) || point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
   const changeHeading = changesTitle ?? `Причины повышения и снижения: ${point.name}`;
   const sections = [
     ...(point.hasOptimum ? [["point-check", "Проверка своего значения"]] : []),

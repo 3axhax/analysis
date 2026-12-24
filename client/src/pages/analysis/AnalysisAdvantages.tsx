@@ -6,7 +6,7 @@ import advantagesIcon from "@shared/assets/optimized/icons/service-advantages.we
 
 export const AnalysisAdvantages = () => (
   <section
-    className="relative isolate mb-6 w-[calc(100%+3rem)] bg-linear-to-b from-[#f0dbc1] to-[#fff8ef] px-6 py-6 dark:from-[#302720] dark:to-[#45372b]"
+    className="relative isolate z-1 mb-6 w-[calc(100%+3rem)] bg-linear-to-b from-[#f0dbc1] to-[#fff8ef] px-6 py-6 dark:from-[#302720] dark:to-[#45372b]"
     aria-labelledby="advantages-title"
   >
     <span

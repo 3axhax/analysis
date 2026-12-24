@@ -1,3 +1,4 @@
+import { LiverArticle } from "./LiverArticle";
 import { LipidProfileArticle } from "./LipidProfileArticle";
 import { Link, useParams } from "react-router-dom";
 import { NotFoundPage } from "@pages/404";
@@ -27,7 +28,12 @@ export function AnalysisGroupPage() {
   if (!catalog) return <ArticleCatalogState failed={failed} />;
   const group = catalog.groups.find(({ alias }) => alias === slug);
   if (!group) return <NotFoundPage />;
-  const isLipidProfile = group.alias === "lipidnyy-obmen";
+  const GroupArticle =
+    group.alias === "pechen"
+      ? LiverArticle
+      : group.alias === "lipidnyy-obmen"
+        ? LipidProfileArticle
+        : null;
   const points = new Map(catalog.points.map((point) => [point.id, point]));
   const seo = (articleSeo as Record<string, { heading: string }>)[
     `/analizy/${group.alias}`
@@ -36,7 +42,7 @@ export function AnalysisGroupPage() {
   return (
     <main
       className={
-        isLipidProfile
+        GroupArticle
           ? "mt-[calc(20px-2rem)] w-full flex-1 px-4 pb-8 sm:px-6"
           : "mx-auto w-full max-w-5xl flex-1 px-6 pb-8 -mt-3"
       }
@@ -47,8 +53,8 @@ export function AnalysisGroupPage() {
           heading={seo?.heading ?? group.title}
           points={group.pointIds.flatMap((id) => points.get(id) ?? [])}
         />
-      ) : isLipidProfile ? (
-        <LipidProfileArticle
+      ) : GroupArticle ? (
+        <GroupArticle
           heading={seo?.heading ?? group.title}
           points={group.pointIds.flatMap((id) => points.get(id) ?? [])}
         />
@@ -80,7 +86,7 @@ export function AnalysisGroupPage() {
       <section
         id="group-analysis"
         aria-labelledby="group-analysis-title"
-        className={`mt-10 scroll-mt-28 text-left ${isLipidProfile ? "mx-auto max-w-5xl" : ""}`}
+        className={`mt-10 scroll-mt-28 text-left ${GroupArticle ? "mx-auto max-w-5xl" : ""}`}
       >
         <h2 id="group-analysis-title" className="mb-3 text-2xl font-medium">
           Расшифруйте свои анализы

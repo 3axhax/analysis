@@ -45,3 +45,43 @@
     margin-right: 0.75rem;
   }
 }
+
+#genetics table {
+  table-layout: fixed;
+}
+
+#genetics thead {
+  background: var(--color-cyan-900);
+  color: white;
+}
+
+#genetics th:first-child {
+  width: 100px;
+  padding-inline: 4px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+#genetics tbody th {
+  color: var(--color-cyan-800);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#genetics tbody tr:nth-child(even) {
+  background-color: var(--color-cyan-50);
+}
+
+#genetics tbody tr {
+  border-color: color-mix(in srgb, var(--color-cyan-800) 20%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  #genetics tbody th {
+    color: var(--color-cyan-200);
+  }
+
+  #genetics tbody tr:nth-child(even) {
+    background-color: var(--color-cyan-950);
+  }
+}
