@@ -6,6 +6,7 @@
     "/contacts",
     "/articles",
     "/privacy-policy",
-    "/consent-personal-data"
+    "/consent-personal-data",
+    "/consent-statistics"
   ]
 }

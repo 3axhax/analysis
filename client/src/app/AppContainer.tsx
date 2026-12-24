@@ -1,3 +1,4 @@
+import { StatisticsConsent } from "@pages/consentPersonalData/ui/StatisticsConsent";
 import { BackToTop } from "@pages/articles/BackToTop";
 import { CatalogAgentTools } from "@shared/lib/agents/CatalogAgentTools";
 import { lazy, startTransition, Suspense, useEffect, useState } from "react";
@@ -118,6 +119,7 @@ function AppContainer({ initialCatalog }: { initialCatalog?: ArticleCatalog }) {
             path="/consent-personal-data"
             element={<ConsentPersonalData />}
           />
+          <Route path="/consent-statistics" element={<StatisticsConsent />} />
           <Route path="/privacy-policy" element={<PolicyPersonalData />} />
           {isUserAdmin && (
             <>

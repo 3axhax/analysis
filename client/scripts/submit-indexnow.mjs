@@ -13,7 +13,7 @@ if (!urlList.length || urlList.length > 10000) throw new Error('Invalid sitemap 
 for (const value of urlList) {
   const url = new URL(value);
   if (url.origin !== origin || url.username || url.password || url.search || url.hash ||
-      !/^(?:\/|\/(?:articles|about|contacts|privacy-policy|consent-personal-data)|\/(?:analizy|pokazateli)\/[a-z0-9-]+\/)$/.test(url.pathname)) {
+      !/^(?:\/|\/(?:articles|about|contacts|privacy-policy|consent-personal-data|consent-statistics)|\/(?:analizy|pokazateli)\/[a-z0-9-]+\/)$/.test(url.pathname)) {
     throw new Error('Sitemap contains a non-public or non-canonical URL');
   }
 }

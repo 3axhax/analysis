@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
+import { setStatisticsConsent } from '../src/shared/config/statistics-consent';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createMetricaTracker, METRICA_ID, trackFormStage } from '../src/shared/config/metrica';
 
 afterEach(() => { document.head.innerHTML = ''; localStorage.clear(); });
 function setup(path = '/', consent: string | null = '1', origin = 'https://proanalize.ru') {
-  if (consent !== null) localStorage.setItem('accept_ym', consent);
+  if (consent === '1') setStatisticsConsent(true);
+  else if (consent !== null) localStorage.setItem('accept_ym', consent);
   const ym = vi.fn();
   const browser = { location: new URL(path, origin), localStorage, ym };
   const tracker = createMetricaTracker(browser as unknown as Window, document);
@@ -36,7 +38,7 @@ it('does not load in local development', () => {
 it('loads once after consent and sends only canonical public addresses', () => {
   const { tracker, ym, load, browser } = setup('/', null);
   tracker.update();
-  localStorage.setItem('accept_ym', '1');
+  setStatisticsConsent(true);
   tracker.update(); tracker.update();
   expect(document.querySelectorAll('script')).toHaveLength(1);
   expect(document.querySelector('script')?.referrerPolicy).toBe('no-referrer');
@@ -65,7 +67,7 @@ it('rechecks consent on load and destroys active counter on revocation', () => {
   const { tracker, ym, load } = setup();
   tracker.update(); localStorage.setItem('accept_ym', '0'); load();
   expect(ym).not.toHaveBeenCalled();
-  localStorage.setItem('accept_ym', '1'); tracker.update();
+  setStatisticsConsent(true); tracker.update();
   expect(ym).toHaveBeenCalledWith(METRICA_ID, 'init', expect.anything());
   localStorage.setItem('accept_ym', '0'); tracker.update();
   expect(ym).toHaveBeenLastCalledWith(METRICA_ID, 'destruct');

@@ -22,7 +22,7 @@ assert.ok(home.bytes < 100_000, 'Compressed public HTML exceeds 100 KB');
 const html = home.body.toString();
 assert.match(html, /data-public-styles/);
 assert.doesNotMatch(html, /<link[^>]+rel="stylesheet"/);
-assert.match(html, /Мы используем файлы cookie/);
+assert.match(html, /Мы используем cookie и Яндекс Метрику/);
 assert.match(home.headers.link, /rel="api-catalog"/);
 const images = [...new Set([...html.matchAll(/src="([^"\s]+\.webp)"/g)].map(match => match[1]))];
 assert.ok(images.length > 0);

@@ -89,6 +89,7 @@ class RoutingChecks(unittest.TestCase):
             "/about": "О проекте",
             "/contacts": "Контакты",
             "/privacy-policy": "Политика обработки персональных данных",
+            "/consent-statistics": "Согласие на сбор статистики",
             "/consent-personal-data": "Согласие на обработку персональных данных",
         }
         for path, heading in headings.items():
@@ -134,6 +135,7 @@ class RoutingChecks(unittest.TestCase):
             "/about": "О проекте — Проанализируй",
             "/contacts": "Контакты — Проанализируй",
             "/privacy-policy": "Политика обработки персональных данных — Проанализируй",
+            "/consent-statistics": "Согласие на сбор статистики — Расшифровка анализов",
             "/consent-personal-data": "Согласие на обработку персональных данных — Проанализируй",
         }
         for path, title in titles.items():
@@ -194,7 +196,7 @@ class RoutingChecks(unittest.TestCase):
         return parser.urls
 
     def test_public_canonical_in_source(self):
-        for path in ["/", "/about", "/contacts", "/privacy-policy", "/consent-personal-data"]:
+        for path in ["/", "/about", "/contacts", "/privacy-policy", "/consent-personal-data", "/consent-statistics"]:
             for suffix in (["", "/"] if path != "/" else [""]):
                 for query in ["", "?utm_source=seo&probe=1"]:
                     with self.subTest(path=path + suffix + query):
@@ -229,7 +231,7 @@ class RoutingChecks(unittest.TestCase):
             return response.code, response.headers, response.read()
 
     def test_public_routes(self):
-        for path in ["/", "/about", "/contacts", "/privacy-policy", "/consent-personal-data"]:
+        for path in ["/", "/about", "/contacts", "/privacy-policy", "/consent-personal-data", "/consent-statistics"]:
             for suffix in ["", "/"] if path != "/" else [""]:
                 with self.subTest(path=path + suffix):
                     status, headers, body = self.get(path + suffix)

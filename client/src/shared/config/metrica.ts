@@ -1,3 +1,4 @@
+import { consentEvent, readStatisticsConsent } from './statistics-consent';
 import publicPages from './canonical-pages.json' with { type: 'json' };
 
 import seo from './article-seo.json' with { type: 'json' };
@@ -21,7 +22,7 @@ export function trackFormStage(stage: Stage) {
 }
 
 export const METRICA_ID = 109419092;
-export const METRICA_CONSENT_EVENT = 'metrica-consent-change';
+export const METRICA_CONSENT_EVENT = consentEvent;
 
 type MetricaCall = (id: number, method: string, ...args: unknown[]) => void;
 type MetricaWindow = Window & { ym?: MetricaCall };
@@ -37,7 +38,7 @@ export function createMetricaTracker(browser: Window, document: Document) {
   const permittedUrl = () => {
     try {
       const { origin, pathname, search, hash } = browser.location;
-      return browser.localStorage.getItem('accept_ym') === '1' &&
+      return readStatisticsConsent(browser) === '1' &&
         origin === publicPages.origin && !search && !hash &&
         allowed.has(pathname)
         ? `${publicPages.origin}${pathname}` : undefined;

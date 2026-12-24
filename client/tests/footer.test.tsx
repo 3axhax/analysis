@@ -36,7 +36,7 @@ it.each(["/", "/articles", "/pokazateli/cholesterol/?from=test#section", "/anali
       "/articles", "/articles/podgotovka-k-obshchemu-analizu-krovi/",
       "/pokazateli/cholesterol/", "/articles/obshchiy-analiz-krovi-pri-beremennosti/",
       "/articles/referensnye-znacheniya-i-optimumy/", "/about", "/contacts",
-      "/privacy-policy", "/consent-personal-data",
+      "/privacy-policy", "/consent-personal-data", "/consent-statistics",
     ]);
   },
 );
