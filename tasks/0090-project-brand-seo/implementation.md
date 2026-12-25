@@ -1,0 +1,1 @@
+Название в page-metadata.json используется логотипом, FAQ, футером, подписью отчёта, Organization, WebSite, WebApplication и Open Graph. В WebSite добавлен alternateName proanalize.ru. Восстановлены автор и суффиксы title. Заголовок главной и описание ориентированы на расшифровку анализов крови онлайн. Полный бренд виден без наведения.

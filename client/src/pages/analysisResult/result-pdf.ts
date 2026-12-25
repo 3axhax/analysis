@@ -1,3 +1,4 @@
+import metadata from "@shared/config/page-metadata.json";
 import { jsPDF } from "jspdf";
 import fontUrl from "@shared/fonts/DejaVuSans.ttf?url";
 
@@ -80,7 +81,7 @@ export async function createResultPdf(report: HTMLElement) {
     y += 2;
   }
   doc.setFontSize(11).setTextColor(teal);
-  doc.textWithLink("Расшифровка анализов", margin, y, { url: "https://proanalize.ru/" });
+  doc.textWithLink(metadata.name, margin, y, { url: "https://proanalize.ru/" });
   y += 8;
   paragraph("Результат расшифровки", 20);
   const demographics = report.querySelector("[data-pdf-demographics]");

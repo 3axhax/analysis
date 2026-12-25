@@ -1,12 +1,13 @@
+import metadata from "@shared/config/page-metadata.json";
 import { Accordion } from "@shared/ui/Accordion";
 import { QuestionsIcon } from "@shared/ui/Icons/QuestionsIcon";
 
 const questions = [
   {
     id: "how-it-works",
-    title: "Что такое Расшифровка анализов",
+    title: `Как работает сервис «${metadata.name}»?`,
     content:
-      "Proanalyze — онлайн-сервис, который сканирует PDF-документ или использует данные, введённые вручную, сопоставляет их с референсными диапазонами и оптимальными значениями. Затем сервис комплексно сравнивает показатели и формирует описание.",
+      "Загрузите PDF с результатами анализов или введите показатели вручную. Сервис сравнит их с референсными значениями с учётом возраста и пола и покажет возможные причины отклонений.",
   },
   {
     id: "privacy",

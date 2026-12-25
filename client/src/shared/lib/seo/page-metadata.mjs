@@ -62,7 +62,7 @@ export function getPageMetadata(pathname, articleTitle, articleDescription, root
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': organizationId, name: config.name, alternateName: config.alternateName, url: `${canonical.origin}/`, logo: `${canonical.origin}${config.favicon}`, sameAs: [config.vkGroupUrl] },
-      { '@type': 'WebSite', '@id': websiteId, name: config.name, url: `${canonical.origin}/`, inLanguage: config.lang, publisher: { '@id': organizationId } },
+      { '@type': 'WebSite', '@id': websiteId, name: config.name, alternateName: config.alternateName, url: `${canonical.origin}/`, inLanguage: config.lang, publisher: { '@id': organizationId } },
       ...pages,
       ...(path === '/' ? [{
         '@type': 'WebApplication',

@@ -82,7 +82,7 @@ class PageHead(HTMLParser):
 class RoutingChecks(unittest.TestCase):
     def test_public_body_without_javascript(self):
         headings = {
-            "/": "Мгновенная расшифровка анализа крови онлайн",
+            "/": "Расшифровка анализов крови онлайн",
             "/articles": "Статьи",
             "/analizy/obshchiy-analiz-krovi/": "Общий анализ крови",
             "/pokazateli/reticulocytes/": "Ретикулоциты (RET)",
@@ -135,7 +135,7 @@ class RoutingChecks(unittest.TestCase):
             "/about": "О проекте — Проанализируй",
             "/contacts": "Контакты — Проанализируй",
             "/privacy-policy": "Политика обработки персональных данных — Проанализируй",
-            "/consent-statistics": "Согласие на сбор статистики — Расшифровка анализов",
+            "/consent-statistics": "Согласие на сбор статистики — Проанализируй",
             "/consent-personal-data": "Согласие на обработку персональных данных — Проанализируй",
         }
         for path, title in titles.items():
