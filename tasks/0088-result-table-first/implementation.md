@@ -1,0 +1,1 @@
+Экспорт в client/src/pages/analysisResult/result-pdf.ts обходит заголовки, предупреждение и таблицы одним запросом в порядке страницы. Примечания остаются в конце. Добавлен тест порядка на странице в result-independent-source-filters.test.tsx. API и данные не изменены.

@@ -152,3 +152,10 @@ it("defaults to all available sources when common references are absent", () => 
   expect(screen.getByText(/2 - 9/)).toBeTruthy();
   expect(screen.queryByText(/1 - 10/)).toBeNull();
 });
+
+it("shows the measurements before the interpretation in the report", () => {
+  renderResult("synthetic");
+  const table = screen.getByText(/1 - 10/).closest("table");
+  const heading = screen.getByRole("heading", { name: "Интерпретация" });
+  expect(table?.compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});

@@ -85,8 +85,7 @@ export async function createResultPdf(report: HTMLElement) {
   paragraph("Результат расшифровки", 20);
   const demographics = report.querySelector("[data-pdf-demographics]");
   paragraph(Array.from(demographics?.childNodes ?? [], n => n.textContent?.trim()).filter(Boolean).join(" "), 11);
-  const sections = report.querySelectorAll("h2,[data-pdf-warning],table:not(.result-table)");
-  for (const el of [...sections, ...report.querySelectorAll("table.result-table")]) {
+  for (const el of report.querySelectorAll("h2,[data-pdf-warning],table")) {
     if (!(el instanceof HTMLTableElement)) {
       const isHeading = el.matches("h2");
       const text = isHeading ? el.textContent : Array.from(el.querySelectorAll("span"), span => span.textContent?.trim()).join(" ");
