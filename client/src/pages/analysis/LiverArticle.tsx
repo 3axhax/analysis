@@ -1,3 +1,4 @@
+import { AnalysisIntro } from "../articles/AnalysisIntro";
 import { Link } from "react-router-dom";
 import type { ArticlePoint } from "@shared/catalog/article-catalog";
 import { guidePath, pointPath } from "@shared/catalog/article-routes.mjs";
@@ -27,16 +28,20 @@ export function LiverArticle({
     <article className="mx-auto grid max-w-7xl grid-cols-1 gap-y-5 text-left leading-7 wrap-anywhere lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-x-10 [&_h2]:scroll-mt-28 [&_h2]:text-2xl [&_h2]:font-medium [&_h3]:text-xl [&_h3]:font-medium [&_:is(h1,h2,h3)]:text-cyan-900 dark:[&_:is(h1,h2,h3)]:text-cyan-200">
       <div className="min-w-0 space-y-5">
         <h1 className="text-3xl lg:text-4xl">{heading}</h1>
-        <p>
-          Печёночные пробы — несколько биохимических анализов крови. Одни
-          помогают заметить повреждение клеток печени, другие показывают, как
-          печень обрабатывает билирубин и выводит его с желчью. Состав набора
-          зависит от лаборатории и задачи обследования.
-        </p>
-        <a href="#group-analysis" className={liverLink}>
-          Перейти к расшифровке своих анализов
-        </a>
-        <LiverImage />
+        <AnalysisIntro image={<LiverImage />}>
+          <p>
+            Печёночные пробы — несколько биохимических анализов крови. Одни
+            помогают заметить повреждение клеток печени, другие показывают, как
+            печень обрабатывает билирубин и выводит его с желчью. Состав набора
+            зависит от лаборатории и задачи обследования.
+          </p>
+          <a
+            href="#group-analysis"
+            className={liverLink + " inline-block lg:mt-4"}
+          >
+            Перейти к расшифровке своих анализов
+          </a>
+        </AnalysisIntro>
       </div>
       <nav
         aria-label="Содержание статьи"

@@ -35,7 +35,7 @@ export function LiverImage({ test }: { test?: LiverTest }) {
         path +
         "-1200.webp 1200w"
       }
-      sizes="(max-width: 816px) calc(100vw - 32px), 768px"
+      sizes="(min-width: 1024px) 280px, (max-width: 816px) calc(100vw - 32px), 768px"
       width={1200}
       height={675}
       alt={alt}

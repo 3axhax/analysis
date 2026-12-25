@@ -20,7 +20,11 @@ export function LipidIllustration({
       className="mx-auto block h-auto w-full max-w-3xl rounded-xl"
       src={`${path}-1200.webp`}
       srcSet={`${path}-480.webp 480w, ${path}-800.webp 800w, ${path}-1200.webp 1200w`}
-      sizes="(max-width: 816px) calc(100vw - 48px), 768px"
+      sizes={
+        kind === "swaps" || kind === "food"
+          ? "(max-width: 816px) calc(100vw - 48px), 768px"
+          : "(min-width: 1024px) 280px, (max-width: 816px) calc(100vw - 48px), 768px"
+      }
       width={1200}
       height={675}
       alt={descriptions[kind]}

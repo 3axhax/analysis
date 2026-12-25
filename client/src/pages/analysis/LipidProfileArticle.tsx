@@ -1,3 +1,4 @@
+import { AnalysisIntro } from "../articles/AnalysisIntro";
 import { LipoproteinFlow } from "./LipoproteinFlow";
 import { LipidIllustration } from "@pages/articles/LipidIllustration";
 import { Link } from "react-router-dom";
@@ -49,16 +50,20 @@ export function LipidProfileArticle({
     <article className="mx-auto grid max-w-7xl grid-cols-1 gap-y-5 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-x-10 text-left leading-7 wrap-break-word [&_:is(h1,h2,h3,h4)]:text-cyan-900 dark:[&_:is(h1,h2,h3,h4)]:text-cyan-200 [&_h3_a]:text-inherit [&_h2]:text-2xl [&_h2]:font-medium [&_a]:text-cyan-800 dark:[&_a]:text-cyan-200">
       <div className="min-w-0 space-y-5">
         <h1 className="text-3xl lg:text-4xl">{heading}</h1>
-        <p>
-          Липидограмма, или липидный профиль, показывает, сколько в крови
-          холестерина и триглицеридов и как холестерин распределён между разными
-          частицами. Если в бланке есть только общий холестерин, по нему одному
-          нельзя оценить риск атеросклероза.
-        </p>
-        <a className="inline-block bg-underline-hover" href="#group-analysis">
-          Перейти к расшифровке своих анализов
-        </a>
-        <LipidIllustration kind="profile" />
+        <AnalysisIntro image={<LipidIllustration kind="profile" />}>
+          <p>
+            Липидограмма, или липидный профиль, показывает, сколько в крови
+            холестерина и триглицеридов и как холестерин распределён между
+            разными частицами. Если в бланке есть только общий холестерин, по
+            нему одному нельзя оценить риск атеросклероза.
+          </p>
+          <a
+            className="inline-block lg:mt-4 bg-underline-hover"
+            href="#group-analysis"
+          >
+            Перейти к расшифровке своих анализов
+          </a>
+        </AnalysisIntro>
       </div>
       <nav
         aria-label="Содержание статьи"

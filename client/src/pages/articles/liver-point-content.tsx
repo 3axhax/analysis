@@ -1,3 +1,4 @@
+import { AnalysisIntro } from "./AnalysisIntro";
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import type { ArticlePoint } from "@shared/catalog/article-catalog";
@@ -439,8 +440,9 @@ export function liverPointContent(point: ArticlePoint) {
     updatedDate: meta.updated,
     aboutContent: (
       <>
-        <p>{data.intro}</p>
-        <LiverImage test={point.alias} />
+        <AnalysisIntro image={<LiverImage test={point.alias} />}>
+          <p>{data.intro}</p>
+        </AnalysisIntro>
         <p>
           <Link className={liverLink} to={groupPath("pechen")}>
             Как читать печёночные пробы вместе
