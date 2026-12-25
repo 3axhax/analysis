@@ -5,10 +5,10 @@ import Request from "@shared/transport/RestAPI";
 import { referenceAge, referenceBounds } from "./article-reference-format";
 
 function ReferenceSource({ source }: { source: ArticleReference["source"] }) {
-  return <>{source?.url?.startsWith("https://") ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 bg-underline-hover dark:text-cyan-200">{source.name}</a> : source?.name ?? "Без указанного источника"}{source?.year ? ` (${source.year})` : ""}</>;
+  return <>{source?.url?.startsWith("https://") ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 bg-underline-hover dark:text-cyan-200">{source.name}</a> : source?.name ?? "Без указанного источника"}{source?.year && !source.name.includes(`(${source.year})`) ? ` (${source.year})` : ""}</>;
 }
 
-export function ArticleReferences({ point, sourcesBelow = false }: { point: ArticlePoint; sourcesBelow?: boolean }) {
+export function ArticleReferences({ point, sourcesBelow = false, emptyMessage }: { point: ArticlePoint; sourcesBelow?: boolean; emptyMessage?: string }) {
   const [rows, setRows] = useState(point.references);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -23,7 +23,7 @@ export function ArticleReferences({ point, sourcesBelow = false }: { point: Arti
   if (failed && !rows) return <p role="status">Не удалось загрузить референсы. Сверьте диапазон с бланком лаборатории.</p>;
   if (!rows) return <p role="status">Загружаем референсы из справочника…</p>;
   const sourcedRows = rows.filter((row) => row.sourceId !== null && row.source?.name.trim());
-  if (!sourcedRows.length) return <p>Для этого показателя пока нет референсов с указанным источником. Используйте диапазон и метод, указанные на бланке лаборатории.</p>;
+  if (!sourcedRows.length) return <p>{emptyMessage ?? "Для этого показателя пока нет референсов с указанным источником. Используйте диапазон и метод, указанные на бланке лаборатории."}</p>;
   const sources = [...new Map(sourcedRows.map((r) => [String(r.sourceId), r.source])).entries()];
   const activeSource = selected === "all" || sources.some(([key]) => key === selected) ? selected! : sources[0][0];
   // The catalog uses 360 days per year. Show intervals applicable to adults

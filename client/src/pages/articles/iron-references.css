@@ -1,0 +1,30 @@
+.iron-references thead {
+  background-color: var(--color-cyan-900);
+}
+@media (max-width: 639px) {
+  .iron-references thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .iron-references tbody { display: block; }
+  .iron-references tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem;
+  }
+  .iron-references td {
+    min-width: 0;
+    padding: 0.5rem;
+  }
+  .iron-references td span { white-space: normal; }
+  .iron-references td::before {
+    display: block;
+    font-weight: 500;
+  }
+  .iron-references td:first-child::before { content: "Возраст"; }
+  .iron-references td:nth-child(2)::before { content: "Пол"; }
+  .iron-references td:nth-child(3)::before { content: "Референс"; }
+  .iron-references td:nth-child(4)::before { content: "Единица"; }
+}

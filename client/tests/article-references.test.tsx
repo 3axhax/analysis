@@ -49,3 +49,12 @@ it('shows an explicit empty state when only unsourced references exist', () => {
   expect(screen.queryByLabelText('Источник референсов')).toBeNull();
   expect(screen.getByText(/пока нет референсов с указанным источником/)).toBeTruthy();
 });
+
+it('labels the open SENIORLAB age band and prints the year only once', () => {
+  const name = 'SENIORLAB, 60 лет и старше (2026)';
+  const example = { ...row, ageStartDays: 21600, ageEndDays: 72000, sourceId: 1, source: { id: 1, name, year: 2026, url: null, rootName: name } };
+  expect(referenceAge(example)).toBe('60 лет и старше');
+  const {container} = render(<ArticleReferences point={{ id: 1, alias: 'ferritin', name: 'Ферритин', description: null, hint: null, references: [example] }} sourcesBelow />);
+  expect(container.textContent).not.toContain('(2026) (2026)');
+  expect(container.textContent).not.toContain('200 лет');
+});

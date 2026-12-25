@@ -1,3 +1,4 @@
+import { ironPointContent } from "./iron-point-content";
 import medical from "@shared/config/article-medical-content.json";
 import { isLiverTest } from "./liver-data";
 import { liverPointContent } from "./liver-point-content";
@@ -74,7 +75,7 @@ export function AnalysisPointArticlePage() {
     aboutContent: <HomaIntroduction />,
     changesTitle: "Как понять результат HOMA-IR",
     updatedDate: articleSeo["/pokazateli/homa-ir"].updated,
-  } : liverPointContent(point) ?? lipidPointContent(point);
+  } : ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
   return (
     <StructuredPointArticle
       key={point.id}

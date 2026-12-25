@@ -1,6 +1,13 @@
 // Only use public editorial content. Never serialize forms, inputs or result data.
 const cbc = '/analizy/obshchiy-analiz-krovi';
 const bloodTests = {
+  '/analizy/anemiya-i-zhelezo': ['Анализы на анемию и избыток железа', 'Показатели обмена железа'],
+  '/pokazateli/ferrum': ['Сывороточное железо в крови', 'Fe'],
+  '/pokazateli/ferritin': ['Ферритин в крови у взрослых и детей', 'Ферритин'],
+  '/pokazateli/transferrin': ['Трансферрин в крови и его роль в переносе железа', 'Трансферрин'],
+  '/pokazateli/tibc': ['ОЖСС (общая железосвязывающая способность сыворотки)', 'TIBC'],
+  '/pokazateli/transferrin-saturation': ['TSAT (насыщение трансферрина железом)', 'TSAT'],
+  '/pokazateli/ceruloplasmin': ['Церулоплазмин в крови и обмен меди', 'Церулоплазмин'],
   '/analizy/pechen': ['Печёночные пробы', 'Биохимические показатели печени'],
   '/pokazateli/alanine-aminotransferase': ['Аланинаминотрансфераза', 'АЛТ', 'ALT'],
   '/pokazateli/aspartate-aminotransferase': ['Аспартатаминотрансфераза', 'АСТ', 'AST'],

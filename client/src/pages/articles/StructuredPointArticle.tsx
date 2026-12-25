@@ -1,3 +1,4 @@
+import { isIronTest } from "./iron-data";
 import { isLiverTest } from "./liver-data";
 import type { ArticleCatalog, ArticlePoint } from "@shared/catalog/article-catalog";
 import articleMedical from "@shared/config/article-medical-content.json";
@@ -12,6 +13,8 @@ import { ArticleMedicalChanges, ArticleMedicalSources, ArticleCompanionTests } f
 const headingClass = "mb-4 text-2xl font-medium leading-tight";
 const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 const sourceLabels: Record<string, string> = {
+  "https://nutritionalassessment.org/iron/": "Principles of Nutritional Assessment — оценка обмена железа",
+  "https://nutritionalassessment.org/copper/": "Principles of Nutritional Assessment — оценка обмена меди",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3866949/": "Botros и Sikaris — диагностическое значение коэффициента де Ритиса",
   "https://www.ncbi.nlm.nih.gov/books/NBK203/": "Clinical Methods — щелочная фосфатаза и гамма-глутамилтрансфераза",
   "https://www.ncbi.nlm.nih.gov/books/NBK413/": "Clinical Methods — желтуха и обмен билирубина",
@@ -34,10 +37,14 @@ function Paragraphs({ paragraphs }: { paragraphs: string[] }) {
   })}</div>;
 }
 
-export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines, aboutContent, referenceContent, changesContent, changesTitle, additionalSources, factorsContent, updatedDate = "2026-12-14" }: {
+export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines, aboutContent, referenceContent, changesContent, changesTitle, additionalSources, factorsContent, lead, factorsTitle = "Что учитывать при сравнении", extraSections = [], doctorContent, updatedDate = "2026-12-14" }: {
   point: ArticlePoint; catalog: ArticleCatalog; paragraphs: string[]; sourceLines: string[];
   aboutContent?: ReactNode;
   factorsContent?: ReactNode;
+  lead?: ReactNode;
+  factorsTitle?: string;
+  extraSections?: { id: string; title: string; content: ReactNode }[];
+  doctorContent?: ReactNode;
   referenceContent?: ReactNode;
   changesContent?: ReactNode;
   changesTitle?: string;
@@ -46,14 +53,15 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
 }) {
   const seo = (articleSeo as Record<string, { heading: string }>)[`/pokazateli/${point.alias}`];
   const medical = point.alias in articleMedical.points;
-  const compactCheck = isLiverTest(point.alias) || point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
+  const compactCheck = isIronTest(point.alias) || isLiverTest(point.alias) || point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
   const changeHeading = changesTitle ?? `Причины повышения и снижения: ${point.name}`;
   const sections = [
     ...(point.hasOptimum ? [["point-check", "Проверка своего значения"]] : []),
     ["point-about", "Что показывает анализ"],
     ["point-references", "Нормы и референсы"],
     ["point-changes", changeHeading],
-    ["point-factors", "Что учитывать при сравнении"],
+    ["point-factors", factorsTitle],
+    ...extraSections.map(({ id, title }) => [id, title]),
     ["point-doctor", "Когда обсудить результат с врачом"],
     ["point-sources", "Источники и дата обновления"],
   ];
@@ -61,6 +69,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     <ol className="list-decimal space-y-2 pl-5">{sections.map(([id, title]) => <li key={id}><a href={`#${id}`} className="bg-underline-hover text-cyan-800 no-underline dark:text-cyan-200">{title}</a></li>)}</ol>
   </nav>;
   return <AltArticleLayout point={point} catalog={catalog} inlineCheck sidebar={contents} title={seo?.heading ?? point.name}>
+    {lead}
     {point.hasOptimum && <section id="point-check" aria-labelledby="point-check-title-section" className="scroll-mt-28 space-y-3">
       <h2 id="point-check-title-section" className={headingClass}>Проверка своего значения</h2>
       <ArticlePointCheck point={point} wide labelledBy={compactCheck ? "point-check-title-section" : undefined} optimumNote={!compactCheck && <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">Сервис подбирает подходящий оптимум из справочника и показывает его отдельно от референсного интервала.</p>} />
@@ -83,17 +92,23 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>
     <section id="point-factors" aria-labelledby="point-factors-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-factors-title" className={headingClass}>
-        Что учитывать при сравнении
+        {factorsTitle}
       </h2>
       {factorsContent ?? <ArticleCompanionTests point={point} catalog={catalog} />}
     </section>
+    {extraSections.map(({ id, title, content }) => (
+      <section key={id} id={id} aria-labelledby={id + "-title"} className="scroll-mt-28 space-y-3">
+        <h2 id={id + "-title"} className={headingClass}>{title}</h2>
+        {content}
+      </section>
+    ))}
     <section id="point-doctor" aria-labelledby="point-doctor-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-doctor-title" className={headingClass}>Когда обсудить результат с врачом</h2>
-      <p>Если результат выходит за применимый референс или у вас есть жалобы, обсудите его с врачом, который назначил анализ. При оценке врач учитывает симптомы, историю болезни и результаты других исследований. <a href="#point-general-source" className={linkClass}>Подробнее об оценке анализов</a>.</p>
+      {doctorContent ?? <p>Если результат выходит за применимый референс или у вас есть жалобы, обсудите его с врачом, который назначил анализ. При оценке врач учитывает симптомы, историю болезни и результаты других исследований. <a href="#point-general-source" className={linkClass}>Подробнее об оценке анализов</a>.</p>}
     </section>
     <section id="point-sources" aria-labelledby="point-sources-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-sources-title" className={headingClass}>Источники и дата обновления</h2>
-      <p>{changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
+      <p>{isIronTest(point.alias) ? "Материалы для проверки и пояснения результатов" : changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
       {sourceLines.length > 0 && <ul className="list-disc space-y-2 break-words pl-5">{sourceLines.map((source, i) => {
         const url = source.trim();
         return <li key={i}>{URL.canParse(url) && new URL(url).protocol === "https:" ? <a href={url} className={linkClass} target="_blank" rel="noopener noreferrer">{sourceLabels[url] ?? url}</a> : source}</li>;

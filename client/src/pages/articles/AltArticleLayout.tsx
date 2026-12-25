@@ -1,3 +1,4 @@
+import { isIronTest } from "./iron-data";
 import { isLiverTest } from "./liver-data";
 import { useState, type ReactNode } from "react";
 import { Provider } from "react-redux";
@@ -51,14 +52,14 @@ export function AltArticleLayout({
     <>
       <div
         className="w-full px-4 text-left sm:px-6"
-        style={{ marginTop: isLiverTest(point.alias) ? "calc(20px - 2rem)" : "calc(24px - 2rem)" }}
+        style={{ marginTop: isIronTest(point.alias) || isLiverTest(point.alias) ? "calc(20px - 2rem)" : "calc(24px - 2rem)" }}
       >
         <ArticleBreadcrumbs title={point.name} group={groups[0]} />
       </div>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
         <div className={`grid min-w-0 gap-8 ${inlineCheck && !sidebar ? "mx-auto max-w-4xl" : "xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1"}`}>
           <div className="min-w-0">
-            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isLiverTest(point.alias)
+            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias)
               ? "min-w-0 [&_:is(h1,h2,h3,h4)]:text-cyan-900 dark:[&_:is(h1,h2,h3,h4)]:text-cyan-200"
               : "min-w-0"}>
               <header className="mb-8 border-b border-cyan-800/15 pb-6">
