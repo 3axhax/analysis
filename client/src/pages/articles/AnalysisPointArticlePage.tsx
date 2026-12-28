@@ -11,7 +11,7 @@ import { StructuredPointArticle } from "./StructuredPointArticle";
 import { CholesterolAdultGuide, CholesterolComparison, CholesterolIntroduction } from "./CholesterolIntroduction";
 import { ArticleReferences } from "./ArticleReferences";
 import { ArticleMedicalSources } from "./ArticleMedicalContent";
-import { HomaIntroduction } from "./HomaIntroduction";
+import { carbohydratePointContent } from "./carbohydrate-point-content";
 import articleSeo from "@shared/config/article-seo.json" with { type: "json" };
 import { EsrArticle } from "./EsrArticle";
 import { HemoglobinArticle } from "./HemoglobinArticle";
@@ -71,11 +71,7 @@ export function AnalysisPointArticlePage() {
       </ul>
     </>,
     updatedDate: articleSeo["/pokazateli/cholesterol"].updated,
-  } : point.alias === "homa-ir" ? {
-    aboutContent: <HomaIntroduction />,
-    changesTitle: "Как понять результат HOMA-IR",
-    updatedDate: articleSeo["/pokazateli/homa-ir"].updated,
-  } : ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
+  } : carbohydratePointContent(point, sourceLines) ?? ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
   return (
     <StructuredPointArticle
       key={point.id}

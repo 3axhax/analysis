@@ -1,3 +1,4 @@
+import { CarbohydrateArticle } from "./CarbohydrateArticle";
 import { IronArticle } from "./IronArticle";
 import { LiverArticle } from "./LiverArticle";
 import { LipidProfileArticle } from "./LipidProfileArticle";
@@ -30,6 +31,7 @@ export function AnalysisGroupPage() {
   const group = catalog.groups.find(({ alias }) => alias === slug);
   if (!group) return <NotFoundPage />;
   const GroupArticle =
+    group.alias === "uglevodnyy-obmen" ? CarbohydrateArticle :
     group.alias === "anemiya-i-zhelezo" ? IronArticle : group.alias === "pechen"
       ? LiverArticle
       : group.alias === "lipidnyy-obmen"

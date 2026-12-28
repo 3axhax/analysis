@@ -1,3 +1,5 @@
+import { newTab } from "./article-link-target";
+import { isCarbohydrateTest } from "./carbohydrate-data";
 import { isIronTest } from "./iron-data";
 import { isLiverTest } from "./liver-data";
 import { useState, type ReactNode } from "react";
@@ -52,14 +54,14 @@ export function AltArticleLayout({
     <>
       <div
         className="w-full px-4 text-left sm:px-6"
-        style={{ marginTop: isIronTest(point.alias) || isLiverTest(point.alias) ? "calc(20px - 2rem)" : "calc(24px - 2rem)" }}
+        style={{ marginTop: isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias) ? "calc(20px - 2rem)" : "calc(24px - 2rem)" }}
       >
-        <ArticleBreadcrumbs title={point.name} group={groups[0]} />
+        <ArticleBreadcrumbs openInNewTab={point.alias === "homa-ir"} title={point.name} group={groups[0]} />
       </div>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
         <div className={`grid min-w-0 gap-8 ${inlineCheck && !sidebar ? "mx-auto max-w-4xl" : "xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1"}`}>
           <div className="min-w-0">
-            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias)
+            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias)
               ? "min-w-0 [&_:is(h1,h2,h3,h4)]:text-cyan-900 dark:[&_:is(h1,h2,h3,h4)]:text-cyan-200"
               : "min-w-0"}>
               <header className="mb-8 border-b border-cyan-800/15 pb-6">
@@ -110,7 +112,7 @@ export function AltArticleLayout({
                 className="mt-8 flex flex-wrap gap-3"
               >
                 {groups.map((group) => (
-                  <Link
+                  <Link {...(point.alias === "homa-ir" ? newTab : {})}
                     key={group.alias}
                     className="rounded-full bg-gradient-to-br from-cyan-900 via-cyan-600 to-cyan-900 px-4 py-2 text-white hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-800"
                     to={groupPath(group.alias)}
@@ -143,7 +145,7 @@ export function AltArticleLayout({
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((candidate) => (
-                <Link
+                <Link {...(point.alias === "homa-ir" ? newTab : {})}
                   key={candidate.id}
                   to={pointPath(candidate.alias)}
                   className="group rounded-xl border border-cyan-800/20 bg-cyan-50 shadow-md shadow-black/10 transition-shadow duration-200 hover:shadow-black/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-800"

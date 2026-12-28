@@ -115,3 +115,10 @@ describe("editorial CBC guides", () => {
     }
   });
 });
+
+it("keeps the table caption and omits repeated mobile column labels in Markdown", () => {
+  const markdown = publicMarkdown('<main><table><caption>Расчёт</caption><tr><th>Глюкоза</th></tr><tr><td><span class="md:hidden" aria-hidden="true">Глюкоза</span>5 ммоль/л</td></tr></table></main>', 'https://proanalize.ru/');
+  expect(markdown).toContain('Расчёт');
+  expect(markdown).toContain('| 5 ммоль/л |');
+  expect(markdown.match(/Глюкоза/g)).toHaveLength(1);
+});

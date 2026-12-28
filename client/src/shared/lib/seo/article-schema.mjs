@@ -1,6 +1,12 @@
 // Only use public editorial content. Never serialize forms, inputs or result data.
 const cbc = '/analizy/obshchiy-analiz-krovi';
 const bloodTests = {
+  '/analizy/uglevodnyy-obmen': ['Анализы на углеводный обмен', 'Показатели углеводного обмена'],
+  '/pokazateli/glucose': ['Глюкоза в крови', 'GLUC'],
+  '/pokazateli/insulin': ['Инсулин', 'INS'],
+  '/pokazateli/glycated-hemoglobin': ['Гликированный гемоглобин', 'HbA1c'],
+  '/pokazateli/fructosamine': ['Фруктозамин', 'FRU'],
+  '/pokazateli/c-peptide': ['С-пептид', 'C-peptide'],
   '/analizy/anemiya-i-zhelezo': ['Анализы на анемию и избыток железа', 'Показатели обмена железа'],
   '/pokazateli/ferrum': ['Сывороточное железо в крови', 'Fe'],
   '/pokazateli/ferritin': ['Ферритин в крови у взрослых и детей', 'Ферритин'],
