@@ -1,7 +1,16 @@
 // Only use public editorial content. Never serialize forms, inputs or result data.
 const cbc = '/analizy/obshchiy-analiz-krovi';
-const bloodTests = {
+const medicalTests = {
   '/analizy/pochki': ['Анализы для проверки почек', 'Оценка функции почек'],
+  '/analizy/gormony': ['Исследования щитовидной железы', 'Тиреоидный профиль'],
+  '/pokazateli/urine-iodine-concentration': ['Концентрация йода в моче', 'UIC'],
+};
+const bloodTests = {
+  '/pokazateli/tsh': ['Тиреотропный гормон', 'ТТГ', 'TSH'],
+  '/pokazateli/ft4': ['Свободный тироксин', 'Т4 свободный', 'FT4'],
+  '/pokazateli/ft3': ['Свободный трийодтиронин', 'Т3 свободный', 'FT3'],
+  '/pokazateli/antibodies-to-thyroglobulin': ['Антитела к тиреоглобулину', 'АТ-ТГ', 'TgAb'],
+  '/pokazateli/antibody-to-thyroid-peroxidase': ['Антитела к тиреопероксидазе', 'АТ-ТПО', 'TPOAb'],
   '/pokazateli/creatinine': ['Креатинин в крови', 'Cr'],
   '/pokazateli/urea': ['Мочевина в крови', 'Ur'],
   '/pokazateli/ammonia': ['Аммиак в крови', 'AMON'],
@@ -38,11 +47,11 @@ const bloodTests = {
 };
 
 function subject(path, origin, title) {
-  const test = bloodTests[path];
+  const test = medicalTests[path] ?? bloodTests[path];
   const url = origin + path + '/';
   // A biomarker may be measured in different specimens or calculated.
   return {
-    '@type': path === '/analizy/pochki' ? 'MedicalTest' : test ? 'BloodTest' : 'Thing', '@id': url + '#subject', url,
+    '@type': medicalTests[path] ? 'MedicalTest' : test ? 'BloodTest' : 'Thing', '@id': url + '#subject', url,
     name: test?.[0] ?? title, alternateName: test?.slice(1),
   };
 }
@@ -67,7 +76,7 @@ export function articleGraph({ page, path, title, entry, guide, publisher, root 
     })),
   };
   page.breadcrumb = ref('breadcrumbs');
-  if (group && !bloodTests[path]) return [page, crumbs]; // Catalog without an article.
+  if (group && !bloodTests[path] && !medicalTests[path]) return [page, crumbs]; // Catalog without an article.
   const body = root?.querySelector('main article');
   const headline = body?.querySelector('h1')?.textContent.trim() || entry?.heading || title;
   const article = {

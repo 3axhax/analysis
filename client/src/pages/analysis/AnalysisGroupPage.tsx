@@ -1,3 +1,4 @@
+import { ThyroidArticle } from "./ThyroidArticle";
 import { KidneyArticle } from "./KidneyArticle";
 import { CarbohydrateArticle } from "./CarbohydrateArticle";
 import { IronArticle } from "./IronArticle";
@@ -32,6 +33,7 @@ export function AnalysisGroupPage() {
   const group = catalog.groups.find(({ alias }) => alias === slug);
   if (!group) return <NotFoundPage />;
   const GroupArticle =
+    group.alias === "gormony" ? ThyroidArticle :
     group.alias === "pochki" ? KidneyArticle :
     group.alias === "uglevodnyy-obmen" ? CarbohydrateArticle :
     group.alias === "anemiya-i-zhelezo" ? IronArticle : group.alias === "pechen"
