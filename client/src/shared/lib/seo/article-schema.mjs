@@ -6,6 +6,14 @@ const medicalTests = {
   '/pokazateli/urine-iodine-concentration': ['Концентрация йода в моче', 'UIC'],
 };
 const bloodTests = {
+  '/analizy/elektrolity': ['Электролиты в крови', 'Электролиты'],
+  '/pokazateli/na': ['Натрий в крови', 'Na'],
+  '/pokazateli/k': ['Калий в крови', 'K'],
+  '/pokazateli/cl': ['Хлориды в крови', 'Cl'],
+  '/pokazateli/ca': ['Общий кальций в крови', 'Ca'],
+  '/pokazateli/ionized-calcium': ['Ионизированный кальций в крови', 'Ca²⁺'],
+  '/pokazateli/mg': ['Магний в крови', 'Mg'],
+  '/pokazateli/p': ['Фосфор в крови', 'P'],
   '/analizy/belkovyy-obmen': ['Белковый обмен — общий белок и белковые фракции крови', 'Протеинограмма'],
   '/pokazateli/total-protein': ['Общий белок в крови', 'TP'],
   '/pokazateli/albumin-fraction': ['Альбуминовая фракция в анализе крови', 'AF'],

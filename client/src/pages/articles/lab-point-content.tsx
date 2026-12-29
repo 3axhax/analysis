@@ -8,6 +8,9 @@ import { newTab } from "./article-link-target";
 
 const link = "bg-underline-hover text-cyan-800 dark:text-cyan-200";
 type Entry = {
+  comparison?: ReactNode;
+  inline?: (text: string) => ReactNode;
+  Table?: typeof CarbTable;
   ref: string;
   heading: string;
   prep: string;
@@ -29,12 +32,14 @@ export function labPointContent(
   related: [string, string][],
   referenceExample?: ReactNode,
 ) {
+  const inline = entry.inline ?? ((text: string) => text);
+  const Table = entry.Table ?? CarbTable;
   return {
     updatedDate,
     aboutContent,
     referenceContent: (
       <>
-        <p>{entry.ref}</p>
+        <p>{inline(entry.ref)}</p>
         {referenceExample}
         <div className="iron-references">
           <ArticleReferences
@@ -56,27 +61,28 @@ export function labPointContent(
         {entry.questions.map(([q, a]) => (
           <div key={q} className="space-y-2">
             <h3 className="text-xl font-medium">{q}</h3>
-            <p>{a}</p>
+            <p>{inline(a)}</p>
           </div>
         ))}
       </>
     ),
     factorsTitle: "Как подготовиться к анализу",
-    factorsContent: <p>{entry.prep}</p>,
+    factorsContent: <p>{inline(entry.prep)}</p>,
     extraSections: [
       {
         id: "comparison",
         title: "Как прочитать результат",
         content: (
           <>
-            <CarbTable
+            {entry.comparison}
+            <Table
               caption={entry.caption}
               headers={entry.headers}
               rows={entry.rows}
             />
             <h3 className="text-xl font-medium">Пример расшифровки</h3>
             <p className="rounded-xl bg-cyan-50 p-4 dark:bg-cyan-950">
-              {entry.example}
+              {inline(entry.example)}
             </p>
             <h3 className="text-xl font-medium">Связанные исследования</h3>
             <ul className="list-disc pl-5">
@@ -99,7 +105,7 @@ export function labPointContent(
             {entry.faq.map(([q, a]) => (
               <div key={q}>
                 <h3 className="text-xl font-medium">{q}</h3>
-                <p>{a}</p>
+                <p>{inline(a)}</p>
               </div>
             ))}
           </>
@@ -108,7 +114,7 @@ export function labPointContent(
     ],
     doctorContent: (
       <>
-        <p>{entry.doctor}</p>
+        <p>{inline(entry.doctor)}</p>
         <a className={link} href="#article-analysis">
           Перейти к расшифровке анализов
         </a>

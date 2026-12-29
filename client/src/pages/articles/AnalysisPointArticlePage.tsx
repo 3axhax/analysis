@@ -1,3 +1,4 @@
+import { electrolytePointContent } from "./electrolyte-point-content";
 import { proteinPointContent } from "./protein-point-content";
 import { thyroidPointContent } from "./thyroid-point-content";
 import { articlePointName } from "@shared/catalog/article-routes.mjs";
@@ -77,7 +78,7 @@ export function AnalysisPointArticlePage() {
       </ul>
     </>,
     updatedDate: articleSeo["/pokazateli/cholesterol"].updated,
-  } : proteinPointContent(point, sourceLines) ?? thyroidPointContent(point, sourceLines) ?? kidneyPointContent(point, sourceLines) ?? carbohydratePointContent(point, sourceLines) ?? ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
+  } : electrolytePointContent(point, sourceLines) ?? proteinPointContent(point, sourceLines) ?? thyroidPointContent(point, sourceLines) ?? kidneyPointContent(point, sourceLines) ?? carbohydratePointContent(point, sourceLines) ?? ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
   return (
     <StructuredPointArticle
       key={point.id}
