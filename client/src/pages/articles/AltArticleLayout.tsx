@@ -1,3 +1,4 @@
+import { isKidneyTest } from "./kidney-data";
 import { newTab } from "./article-link-target";
 import { isCarbohydrateTest } from "./carbohydrate-data";
 import { isIronTest } from "./iron-data";
@@ -9,7 +10,7 @@ import type {
   ArticleCatalog,
   ArticlePoint,
 } from "@shared/catalog/article-catalog";
-import { groupPath, pointPath } from "@shared/catalog/article-routes.mjs";
+import { articlePointName, groupPath, pointPath } from "@shared/catalog/article-routes.mjs";
 import { createAppStore } from "@shared/store";
 import { AnalysisForm } from "@pages/analysis/AnalysisForm";
 import { ArticleBreadcrumbs } from "./ArticleBreadcrumbs";
@@ -54,14 +55,14 @@ export function AltArticleLayout({
     <>
       <div
         className="w-full px-4 text-left sm:px-6"
-        style={{ marginTop: isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias) ? "calc(20px - 2rem)" : "calc(24px - 2rem)" }}
+        style={{ marginTop: isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias) ? "calc(20px - 2rem)" : "calc(24px - 2rem)" }}
       >
         <ArticleBreadcrumbs openInNewTab={point.alias === "homa-ir"} title={point.name} group={groups[0]} />
       </div>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
         <div className={`grid min-w-0 gap-8 ${inlineCheck && !sidebar ? "mx-auto max-w-4xl" : "xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1"}`}>
           <div className="min-w-0">
-            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias)
+            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias)
               ? "min-w-0 [&_:is(h1,h2,h3,h4)]:text-cyan-900 dark:[&_:is(h1,h2,h3,h4)]:text-cyan-200"
               : "min-w-0"}>
               <header className="mb-8 border-b border-cyan-800/15 pb-6">
@@ -151,7 +152,7 @@ export function AltArticleLayout({
                   className="group rounded-xl border border-cyan-800/20 bg-cyan-50 shadow-md shadow-black/10 transition-shadow duration-200 hover:shadow-black/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-800"
                 >
                   <h3 className="flex items-center px-3 py-2 text-base font-medium text-black">
-                    {candidate.name}
+                    {articlePointName(candidate)}
                   </h3>
                 </Link>
               ))}

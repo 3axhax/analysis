@@ -8,7 +8,7 @@ function ReferenceSource({ source }: { source: ArticleReference["source"] }) {
   return <>{source?.url?.startsWith("https://") ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 bg-underline-hover dark:text-cyan-200">{source.name}</a> : source?.name ?? "Без указанного источника"}{source?.year && !source.name.includes(`(${source.year})`) ? ` (${source.year})` : ""}</>;
 }
 
-export function ArticleReferences({ point, sourcesBelow = false, emptyMessage }: { point: ArticlePoint; sourcesBelow?: boolean; emptyMessage?: string | null }) {
+export function ArticleReferences({ point, sourcesBelow = false, emptyMessage, explainSource = false }: { explainSource?: boolean; point: ArticlePoint; sourcesBelow?: boolean; emptyMessage?: string | null }) {
   const [rows, setRows] = useState(point.references);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -42,6 +42,13 @@ export function ArticleReferences({ point, sourcesBelow = false, emptyMessage }:
         <option value="all">Все источники</option>
       </select>
     </label>}
+    {explainSource && <div aria-live="polite" className="space-y-1 rounded-xl bg-cyan-50 p-4 text-sm text-cyan-950 dark:bg-cyan-950 dark:text-cyan-50">
+      <p className="font-medium">{numbered ? "Показаны все источники" : displayedSources[0][1]?.name}</p>
+      <p>{numbered
+        ? "Номер рядом с интервалом соответствует номеру источника в списке под таблицей. Сравнивайте строки только для своего возраста, пола и метода исследования."
+        : "Границы относятся к указанной группе людей. Если вашего возраста нет в таблице, используйте интервал на бланке лаборатории."}</p>
+      {sources.length > 1 && !numbered && <button type="button" className="bg-underline-hover cursor-pointer font-medium text-cyan-800 dark:text-cyan-200" onClick={() => setSelected("all")}>Показать все источники</button>}
+    </div>}
     <div role="region" aria-label="Таблица референсов" tabIndex={0} className="max-h-96 overflow-auto rounded-xl border border-gray-300 focus-visible:outline-2 focus-visible:outline-cyan-800 dark:border-gray-600">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">Референсы: {point.name}</caption>

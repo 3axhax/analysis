@@ -1,6 +1,11 @@
 // Only use public editorial content. Never serialize forms, inputs or result data.
 const cbc = '/analizy/obshchiy-analiz-krovi';
 const bloodTests = {
+  '/analizy/pochki': ['Анализы для проверки почек', 'Оценка функции почек'],
+  '/pokazateli/creatinine': ['Креатинин в крови', 'Cr'],
+  '/pokazateli/urea': ['Мочевина в крови', 'Ur'],
+  '/pokazateli/ammonia': ['Аммиак в крови', 'AMON'],
+  '/pokazateli/uric-acid': ['Мочевая кислота в крови', 'UA'],
   '/analizy/uglevodnyy-obmen': ['Анализы на углеводный обмен', 'Показатели углеводного обмена'],
   '/pokazateli/glucose': ['Глюкоза в крови', 'GLUC'],
   '/pokazateli/insulin': ['Инсулин', 'INS'],
@@ -37,7 +42,7 @@ function subject(path, origin, title) {
   const url = origin + path + '/';
   // A biomarker may be measured in different specimens or calculated.
   return {
-    '@type': test ? 'BloodTest' : 'Thing', '@id': url + '#subject', url,
+    '@type': path === '/analizy/pochki' ? 'MedicalTest' : test ? 'BloodTest' : 'Thing', '@id': url + '#subject', url,
     name: test?.[0] ?? title, alternateName: test?.slice(1),
   };
 }

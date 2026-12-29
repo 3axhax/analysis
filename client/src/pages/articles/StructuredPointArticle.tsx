@@ -1,3 +1,4 @@
+import { isKidneyTest } from "./kidney-data";
 import { isCarbohydrateTest } from "./carbohydrate-data";
 import { isIronTest } from "./iron-data";
 import { isLiverTest } from "./liver-data";
@@ -14,6 +15,9 @@ import { ArticleMedicalChanges, ArticleMedicalSources, ArticleCompanionTests } f
 const headingClass = "mb-4 text-2xl font-medium leading-tight";
 const linkClass = "text-cyan-800 bg-underline-hover dark:text-cyan-200";
 const sourceLabels: Record<string, string> = {
+  "https://www.ncbi.nlm.nih.gov/books/NBK305/": "Clinical Methods — азот мочевины и креатинин",
+  "https://medlineplus.gov/lab-tests/ammonia-levels/": "MedlinePlus — анализ крови на аммиак",
+  "https://medlineplus.gov/lab-tests/uric-acid-test/": "MedlinePlus — исследование мочевой кислоты",
   "https://pubmed.ncbi.nlm.nih.gov/3899825/": "Мэттьюс и соавторы — исходная модель HOMA, 1985",
   "https://nutritionalassessment.org/iron/": "Principles of Nutritional Assessment — оценка обмена железа",
   "https://nutritionalassessment.org/copper/": "Principles of Nutritional Assessment — оценка обмена меди",
@@ -55,7 +59,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
 }) {
   const seo = (articleSeo as Record<string, { heading: string }>)[`/pokazateli/${point.alias}`];
   const medical = point.alias in articleMedical.points;
-  const compactCheck = isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias) || point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
+  const compactCheck = isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias) || point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
   const changeHeading = changesTitle ?? `Причины повышения и снижения: ${point.name}`;
   const sections = [
     ...(point.hasOptimum ? [["point-check", "Проверка своего значения"]] : []),
@@ -83,7 +87,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     <section id="point-references" aria-labelledby="point-references-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-references-title" className={headingClass}>Нормы и референсы: {point.name}</h2>
       {referenceContent ?? <ArticleReferences point={point} />}
-      {point.alias !== "homa-ir" && <p>При сравнении используйте референс на своём бланке: метод и единицы измерения должны совпадать. <a href="#point-general-source" className={linkClass}>Как читать результат</a>.</p>}
+      {point.alias !== "homa-ir" && !isKidneyTest(point.alias) && <p>При сравнении используйте референс на своём бланке: метод и единицы измерения должны совпадать. <a href="#point-general-source" className={linkClass}>Как читать результат</a>.</p>}
     </section>
     <section id="point-changes" aria-labelledby="point-changes-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-changes-title" className={headingClass}>{changeHeading}</h2>
@@ -110,7 +114,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>
     <section id="point-sources" aria-labelledby="point-sources-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-sources-title" className={headingClass}>Источники и дата обновления</h2>
-      <p>{isCarbohydrateTest(point.alias) || isIronTest(point.alias) ? "Материалы для проверки и пояснения результатов" : changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
+      <p>{isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) ? "Материалы для проверки и пояснения результатов" : changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
       {sourceLines.length > 0 && <ul className="list-disc space-y-2 break-words pl-5">{sourceLines.map((source, i) => {
         const url = source.trim();
         return <li key={i}>{URL.canParse(url) && new URL(url).protocol === "https:" ? <a href={url} className={linkClass} target="_blank" rel="noopener noreferrer">{sourceLabels[url] ?? url}</a> : source}</li>;

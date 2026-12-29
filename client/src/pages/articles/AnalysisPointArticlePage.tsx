@@ -1,3 +1,5 @@
+import { articlePointName } from "@shared/catalog/article-routes.mjs";
+import { kidneyPointContent } from "./kidney-point-content";
 import { ironPointContent } from "./iron-point-content";
 import medical from "@shared/config/article-medical-content.json";
 import { isLiverTest } from "./liver-data";
@@ -20,8 +22,9 @@ export function AnalysisPointArticlePage() {
   const { slug } = useParams();
   const { catalog, failed } = useArticleCatalog();
   if (!catalog) return <ArticleCatalogState failed={failed} />;
-  const point = catalog.points.find(({ alias }) => alias === slug);
-  if (!point) return <NotFoundPage />;
+  const found = catalog.points.find(({ alias }) => alias === slug);
+  if (!found) return <NotFoundPage />;
+  const point = found.alias === "ammonia" ? { ...found, name: articlePointName(found) } : found;
   if (point.alias === "esr") return <EsrArticle point={point} catalog={catalog} />;
 
 
@@ -71,7 +74,7 @@ export function AnalysisPointArticlePage() {
       </ul>
     </>,
     updatedDate: articleSeo["/pokazateli/cholesterol"].updated,
-  } : carbohydratePointContent(point, sourceLines) ?? ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
+  } : kidneyPointContent(point, sourceLines) ?? carbohydratePointContent(point, sourceLines) ?? ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
   return (
     <StructuredPointArticle
       key={point.id}

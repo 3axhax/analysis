@@ -8,6 +8,10 @@ export const pointPath = (alias) => `/pokazateli/${alias}/`;
 export const isArticleCatalogPath = (path) =>
   /^\/articles\/?$|^\/(analizy|pokazateli)\/[^/]+\/?$/.test(path);
 
+export function articlePointName({ alias, name }) {
+  return alias === 'ammonia' ? name.replace('Амиак', 'Аммиак') : name;
+}
+
 export function getArticleRoute(path, catalog) {
   const guide = getGuideArticle(path);
   if (guide) return { title: guide.title, description: guide.description };
@@ -15,5 +19,8 @@ export function getArticleRoute(path, catalog) {
   const group = catalog?.groups.find(({ alias }) => groupPath(alias) === `${normalized}/`);
   if (group) return { title: group.title, description: `Показатели раздела «${group.title}».` };
   const point = catalog?.points.find(({ alias }) => pointPath(alias) === `${normalized}/`);
-  if (point) return { title: point.name, description: `Справочная информация о показателе «${point.name}».` };
+  if (point) {
+    const title = articlePointName(point);
+    return { title, description: `Справочная информация о показателе «${title}».` };
+  }
 }
