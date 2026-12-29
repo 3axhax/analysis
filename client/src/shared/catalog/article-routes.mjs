@@ -9,6 +9,7 @@ export const isArticleCatalogPath = (path) =>
   /^\/articles\/?$|^\/(analizy|pokazateli)\/[^/]+\/?$/.test(path);
 
 export function articlePointName({ alias, name }) {
+  if (/^((alpha|beta)(-[12])?|gamma)-globulin(s|-fraction)$/.test(alias)) return name.replace(/^(Альфа|Бета|Гамма)(-[12])?-? +глобулины/, '$1$2-глобулины');
   return alias === 'ammonia' ? name.replace('Амиак', 'Аммиак') : name;
 }
 

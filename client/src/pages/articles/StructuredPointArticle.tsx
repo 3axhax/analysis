@@ -1,3 +1,4 @@
+import { isProteinTest } from "./protein-data";
 import { isThyroidTest } from "./thyroid-data";
 import { isKidneyTest } from "./kidney-data";
 import { isCarbohydrateTest } from "./carbohydrate-data";
@@ -60,7 +61,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
 }) {
   const seo = (articleSeo as Record<string, { heading: string }>)[`/pokazateli/${point.alias}`];
   const medical = point.alias in articleMedical.points;
-  const compactCheck = isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias) || point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
+  const compactCheck = isProteinTest(point.alias) || isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias) || point.alias === "triglycerides" || point.alias === "ldl-cholesterol";
   const changeHeading = changesTitle ?? `Причины повышения и снижения: ${point.name}`;
   const sections = [
     ...(point.hasOptimum ? [["point-check", "Проверка своего значения"]] : []),
@@ -88,7 +89,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     <section id="point-references" aria-labelledby="point-references-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-references-title" className={headingClass}>Нормы и референсы: {point.name}</h2>
       {referenceContent ?? <ArticleReferences point={point} />}
-      {point.alias !== "homa-ir" && !isThyroidTest(point.alias) && !isKidneyTest(point.alias) && <p>При сравнении используйте референс на своём бланке: метод и единицы измерения должны совпадать. <a href="#point-general-source" className={linkClass}>Как читать результат</a>.</p>}
+      {point.alias !== "homa-ir" && !isProteinTest(point.alias) && !isThyroidTest(point.alias) && !isKidneyTest(point.alias) && <p>При сравнении используйте референс на своём бланке: метод и единицы измерения должны совпадать. <a href="#point-general-source" className={linkClass}>Как читать результат</a>.</p>}
     </section>
     <section id="point-changes" aria-labelledby="point-changes-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-changes-title" className={headingClass}>{changeHeading}</h2>
@@ -115,7 +116,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>
     <section id="point-sources" aria-labelledby="point-sources-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-sources-title" className={headingClass}>Источники и дата обновления</h2>
-      <p>{isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) ? "Материалы для проверки и пояснения результатов" : changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
+      <p>{isProteinTest(point.alias) || isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) ? "Материалы для проверки и пояснения результатов" : changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
       {sourceLines.length > 0 && <ul className="list-disc space-y-2 break-words pl-5">{sourceLines.map((source, i) => {
         const url = source.trim();
         return <li key={i}>{URL.canParse(url) && new URL(url).protocol === "https:" ? <a href={url} className={linkClass} target="_blank" rel="noopener noreferrer">{sourceLabels[url] ?? url}</a> : source}</li>;

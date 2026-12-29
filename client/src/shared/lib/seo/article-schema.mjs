@@ -6,6 +6,15 @@ const medicalTests = {
   '/pokazateli/urine-iodine-concentration': ['Концентрация йода в моче', 'UIC'],
 };
 const bloodTests = {
+  '/analizy/belkovyy-obmen': ['Белковый обмен — общий белок и белковые фракции крови', 'Протеинограмма'],
+  '/pokazateli/total-protein': ['Общий белок в крови', 'TP'],
+  '/pokazateli/albumin-fraction': ['Альбуминовая фракция в анализе крови', 'AF'],
+  '/pokazateli/alpha-1-globulin-fraction': ['Альфа-1-глобулины в крови', 'α1-глобулины'],
+  '/pokazateli/alpha-2-globulins': ['Альфа-2-глобулины в крови', 'α2-глобулины'],
+  '/pokazateli/beta-globulins': ['Бета-глобулины в протеинограмме', 'β-глобулины'],
+  '/pokazateli/beta-1-globulins': ['Бета-1-глобулины в крови', 'β1-глобулины'],
+  '/pokazateli/beta-2-globulins': ['Бета-2-глобулины в крови', 'β2-глобулины'],
+  '/pokazateli/gamma-globulins': ['Гамма-глобулины в крови', 'γ-глобулины'],
   '/pokazateli/tsh': ['Тиреотропный гормон', 'ТТГ', 'TSH'],
   '/pokazateli/ft4': ['Свободный тироксин', 'Т4 свободный', 'FT4'],
   '/pokazateli/ft3': ['Свободный трийодтиронин', 'Т3 свободный', 'FT3'],
