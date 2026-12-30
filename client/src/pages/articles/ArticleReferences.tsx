@@ -9,7 +9,7 @@ function ReferenceSource({ source }: { source: ArticleReference["source"] }) {
   return <>{source?.url?.startsWith("https://") ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-800 bg-underline-hover dark:text-cyan-200">{source.name}</a> : source?.name ?? "Без указанного источника"}{source?.year && !source.name.includes(`(${source.year})`) ? ` (${source.year})` : ""}</>;
 }
 
-export function ArticleReferences({ point, sourcesBelow = false, emptyMessage, explainSource = false }: { explainSource?: boolean; point: ArticlePoint; sourcesBelow?: boolean; emptyMessage?: string | null }) {
+export function ArticleReferences({ point, readable = false, sourcesBelow = false, emptyMessage, explainSource = false }: { readable?: boolean; explainSource?: boolean; point: ArticlePoint; sourcesBelow?: boolean; emptyMessage?: string | null }) {
   const [rows, setRows] = useState(point.references);
   const [failed, setFailed] = useState(false);
   const [age, setAge] = useState<"all" | "adult" | "child">("all");
@@ -72,11 +72,11 @@ export function ArticleReferences({ point, sourcesBelow = false, emptyMessage, e
         <caption className="sr-only">Референсы: {point.name}</caption>
         <thead className="sticky top-0 bg-cyan-800 text-white"><tr>{headers.map((h) => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
         <tbody>{visible.map((row, i) => <tr key={i} className="border-t border-gray-300 odd:bg-gray-50 even:bg-white dark:border-gray-600 dark:odd:bg-gray-800 dark:even:bg-gray-900">
-          <td className="p-3">{referenceAge(row, electrolyte)}</td><td className="p-3">{row.gender === "m" ? "Мужской" : row.gender === "f" ? "Женский" : row.gender}</td>
-          <td className="p-3"><span className="whitespace-nowrap">{referenceBounds(row, electrolyte)}</span>
+          <td className="p-3">{referenceAge(row, electrolyte, readable)}</td><td className="p-3">{row.gender === "m" ? "Мужской" : row.gender === "f" ? "Женский" : row.gender}</td>
+          <td className="p-3"><span className={readable ? "whitespace-normal" : "whitespace-nowrap"}>{referenceBounds(row, electrolyte || readable, readable)}</span>
             {numbered && <sup className="ml-1">[{displayedSources.findIndex(([id]) => id === String(row.sourceId)) + 1}]</sup>}
             {row.requiredNormalPoint && <p className="mt-1">При нормальном значении: {row.requiredNormalPoint}</p>}</td>
-          <td className="p-3">{unitLabel(row.unit)}</td>
+          <td className="p-3">{readable ? unitLabel(row.unit).replace(/^pmol\/l$/i, "пмоль/л") : unitLabel(row.unit)}</td>
           {!sourcesBelow && <td className="p-3"><ReferenceSource source={row.source} /></td>}
         </tr>)}</tbody>
       </table>

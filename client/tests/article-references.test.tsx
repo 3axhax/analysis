@@ -87,3 +87,10 @@ it('displays electrolyte age bounds using catalog years and months', () => {
   expect(referenceAge({ ...row, ageStartDays: 180, ageEndDays: 6479 }, true)).toBe('6 мес. – <18 лет');
   expect(referenceAge({ ...row, ageStartDays: 28, ageEndDays: 719 }, true)).toBe('28 дней – <2 лет');
 });
+
+it('formats vitamin reference bounds without changing inclusivity', () => {
+  expect(referenceBounds({ ...row, minValue: '2.2', maxValue: null }, true, true)).toBe('Более 2,2');
+  expect(referenceBounds({ ...row, minValue: '200', maxValue: '600', minValueEqual: true }, true, true)).toBe('200–600 (включительно)');
+  expect(referenceAge({ ...row, ageStartDays: 6480, ageEndDays: 72000 }, false, true)).toBe('18 лет и старше');
+  expect(referenceAge({ ...row, ageStartDays: 6480, ageEndDays: 23399 }, false, true)).toBe('От 18 до 65 лет (верхняя граница не включена)');
+});

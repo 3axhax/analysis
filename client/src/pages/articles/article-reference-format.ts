@@ -1,19 +1,22 @@
 import type { ArticleReference } from "@shared/catalog/article-catalog";
 
-export function referenceBounds(row: ArticleReference, compactInclusive = false) {
+export function referenceBounds(row: ArticleReference, compactInclusive = false, readable = false) {
   const min = row.minValue?.replace(".", ",");
   const max = row.maxValue?.replace(".", ",");
   if (min === undefined && max === undefined) return "Границы не заданы";
   if (min === max && row.minValueEqual && row.maxValueEqual) return min;
+  if (readable && min !== undefined && max === undefined) return row.minValueEqual ? "Не менее " + min : "Более " + min;
+  if (readable && max !== undefined && min === undefined) return row.maxValueEqual ? "Не более " + max : "Менее " + max;
   if (compactInclusive && min !== undefined && max !== undefined && row.minValueEqual && row.maxValueEqual) {
     return `${min}–${max} (включительно)`;
   }
   return [min !== undefined ? `${min} ${row.minValueEqual ? "≤" : "<"}` : "", "значение", max !== undefined ? `${row.maxValueEqual ? "≤" : "<"} ${max}` : ""].filter(Boolean).join(" ");
 }
 
-export function referenceAge(row: ArticleReference, electrolyte = false) {
+export function referenceAge(row: ArticleReference, electrolyte = false, readable = false) {
   const { ageStartDays: start, ageEndDays: end } = row;
-  if (electrolyte) {
+  if (readable && start % 360 === 0 && (end + 1) % 360 === 0) return `От ${start / 360} до ${(end + 1) / 360} лет (верхняя граница не включена)`;
+  if (electrolyte || readable) {
     // The catalog uses 360-day years and 72000 as the open upper bound.
     if (end === 72000 && start > 0) {
       if (start % 360 === 0) return `${start / 360} лет и старше`;

@@ -1,3 +1,4 @@
+import { VitaminArticle } from "./VitaminArticle";
 import { ElectrolyteArticle } from "./ElectrolyteArticle";
 import { ProteinArticle } from "./ProteinArticle";
 import { ThyroidArticle } from "./ThyroidArticle";
@@ -35,6 +36,7 @@ export function AnalysisGroupPage() {
   const group = catalog.groups.find(({ alias }) => alias === slug);
   if (!group) return <NotFoundPage />;
   const GroupArticle =
+    group.alias === "vitaminy-i-mikroelementy" ? VitaminArticle :
     group.alias === "elektrolity" ? ElectrolyteArticle :
     group.alias === "belkovyy-obmen" ? ProteinArticle :
     group.alias === "gormony" ? ThyroidArticle :

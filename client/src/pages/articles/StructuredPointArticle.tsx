@@ -1,3 +1,5 @@
+import { ArticleContents } from "./ArticleContents";
+import { vitaminEntries } from "./vitamin-content";
 import { isElectrolyte } from "./electrolyte-data";
 import { isProteinTest } from "./protein-data";
 import { isThyroidTest } from "./thyroid-data";
@@ -74,10 +76,10 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     ["point-doctor", "Когда обсудить результат с врачом"],
     ["point-sources", "Источники и дата обновления"],
   ];
-  const contents = <nav aria-label="Содержание статьи" className="rounded-xl border border-gray-200 p-5 dark:border-gray-700">
+  const contents = point.alias in vitaminEntries ? <ArticleContents sections={sections} /> : <nav aria-label="Содержание статьи" className="rounded-xl border border-gray-200 p-5 dark:border-gray-700">
     <ol className="list-decimal space-y-2 pl-5">{sections.map(([id, title]) => <li key={id}><a href={`#${id}`} className="bg-underline-hover text-cyan-800 no-underline dark:text-cyan-200">{title}</a></li>)}</ol>
   </nav>;
-  return <AltArticleLayout point={point} catalog={catalog} inlineCheck sidebar={contents} title={seo?.heading ?? point.name}>
+  return <AltArticleLayout point={point} catalog={catalog} inlineCheck groupContents={point.alias in vitaminEntries} sidebar={contents} title={seo?.heading ?? point.name}>
     {lead}
     {point.hasOptimum && <section id="point-check" aria-labelledby="point-check-title-section" className="scroll-mt-28 space-y-3">
       <h2 id="point-check-title-section" className={headingClass}>Проверка своего значения</h2>
@@ -85,12 +87,13 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>}
     <section id="point-about" aria-labelledby="point-about-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-about-title" className={headingClass}>Что показывает анализ</h2>
+      {aboutContent && point.alias in vitaminEntries && paragraphs.length > 0 && <details><summary className="cursor-pointer text-cyan-800 dark:text-cyan-200">Подробнее о методе и показателе</summary><Paragraphs paragraphs={paragraphs} /></details>}
       {aboutContent ?? <Paragraphs paragraphs={paragraphs.length ? paragraphs : point.hint ? [point.hint] : []} />}
     </section>
     <section id="point-references" aria-labelledby="point-references-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-references-title" className={headingClass}>Нормы и референсы: {point.name}</h2>
       {referenceContent ?? <ArticleReferences point={point} />}
-      {point.alias !== "homa-ir" && !isElectrolyte(point.alias) && !isProteinTest(point.alias) && !isThyroidTest(point.alias) && !isKidneyTest(point.alias) && <p>При сравнении используйте референс на своём бланке: метод и единицы измерения должны совпадать. <a href="#point-general-source" className={linkClass}>Как читать результат</a>.</p>}
+      {!(point.alias in vitaminEntries) && point.alias !== "homa-ir" && !isElectrolyte(point.alias) && !isProteinTest(point.alias) && !isThyroidTest(point.alias) && !isKidneyTest(point.alias) && <p>При сравнении используйте референс на своём бланке: метод и единицы измерения должны совпадать. <a href="#point-general-source" className={linkClass}>Как читать результат</a>.</p>}
     </section>
     <section id="point-changes" aria-labelledby="point-changes-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-changes-title" className={headingClass}>{changeHeading}</h2>
@@ -117,7 +120,7 @@ export function StructuredPointArticle({ point, catalog, paragraphs, sourceLines
     </section>
     <section id="point-sources" aria-labelledby="point-sources-title" className="scroll-mt-28 space-y-3">
       <h2 id="point-sources-title" className={headingClass}>Источники и дата обновления</h2>
-      <p>{isElectrolyte(point.alias) || isProteinTest(point.alias) || isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) ? "Материалы для проверки и пояснения результатов" : changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
+      <p>{point.alias in vitaminEntries || isElectrolyte(point.alias) || isProteinTest(point.alias) || isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) ? "Материалы для проверки и пояснения результатов" : changesContent || medical ? "Источники пояснений указаны рядом с ними." : "Источники интерпретаций указаны рядом с описаниями."}</p>
       {sourceLines.length > 0 && <ul className="list-disc space-y-2 break-words pl-5">{sourceLines.map((source, i) => {
         const url = source.trim();
         return <li key={i}>{URL.canParse(url) && new URL(url).protocol === "https:" ? <a href={url} className={linkClass} target="_blank" rel="noopener noreferrer">{sourceLabels[url] ?? url}</a> : source}</li>;

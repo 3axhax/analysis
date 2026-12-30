@@ -1,3 +1,4 @@
+import { ArticleContents } from "../articles/ArticleContents";
 import { KidneyRisk } from "./KidneyRisk";
 import { NephronDiagram } from "./NephronDiagram";
 import { AnalysisIntro } from "../articles/AnalysisIntro";
@@ -483,21 +484,7 @@ export function KidneyArticle({
         </p>
       </div>
       <aside className="row-start-1 lg:col-start-2 lg:row-start-1">
-        <nav
-          aria-label="Содержание статьи"
-          className="rounded-xl border border-cyan-800/20 p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto"
-        >
-          <p className="mb-3 text-lg font-medium">Содержание</p>
-          <ol className="space-y-2">
-            {sections.map(([id, label]) => (
-              <li key={id}>
-                <a href={"#" + id} className={link}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <ArticleContents sections={sections} />
       </aside>
     </article>
   );
