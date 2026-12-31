@@ -67,7 +67,7 @@ export function AltArticleLayout({
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-8 text-left sm:px-6 lg:pb-12">
         <div className={`grid min-w-0 ${groupContents ? "grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-8" : inlineCheck && !sidebar ? "mx-auto max-w-4xl gap-8" : "gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10 xl:has-[aside:empty]:grid-cols-1"}`}>
           <div className="min-w-0">
-            <article className={["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isElectrolyte(point.alias) || isProteinTest(point.alias) || isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias)
+            <article className={groupContents || ["cholesterol", "hdl-cholesterol", "ldl-cholesterol", "triglycerides"].includes(point.alias) || isElectrolyte(point.alias) || isProteinTest(point.alias) || isThyroidTest(point.alias) || isKidneyTest(point.alias) || isCarbohydrateTest(point.alias) || isIronTest(point.alias) || isLiverTest(point.alias)
               ? "min-w-0 [&_:is(h1,h2,h3,h4)]:text-cyan-900 dark:[&_:is(h1,h2,h3,h4)]:text-cyan-200"
               : "min-w-0"}>
               <header className="mb-8 border-b border-cyan-800/15 pb-6">

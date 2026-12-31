@@ -1,6 +1,9 @@
 // Only use public editorial content. Never serialize forms, inputs or result data.
 const cbc = '/analizy/obshchiy-analiz-krovi';
 const medicalTests = {
+  '/analizy/drugie-gormony': ['Исследования гормонов', 'Пролактин и ТТГ'],
+  '/analizy/mineralnyy-obmen': ['Исследования минерального обмена'],
+  '/pokazateli/urine-calcium-24h': ['Кальций в суточной моче', 'Суточная кальциурия'],
   '/pokazateli/urine-2-pyridone-n1-mna-ratio': ['Отношение 2-пиридона к N¹-метилникотинамиду в моче'],
   '/pokazateli/urine-2-pyridone-creatinine': ['2-пиридон в моче на грамм креатинина'],
   '/pokazateli/urine-n1-methylnicotinamide-creatinine': ['N¹-метилникотинамид в моче на грамм креатинина'],
@@ -10,6 +13,10 @@ const medicalTests = {
   '/pokazateli/urine-iodine-concentration': ['Концентрация йода в моче', 'UIC'],
 };
 const bloodTests = {
+  '/pokazateli/prolactin': ['Пролактин', 'PRL'],
+  '/analizy/vospalenie': ['Маркеры воспаления в крови', 'Анализы на воспаление'],
+  '/pokazateli/c-reactive-protein': ['С-реактивный белок', 'СРБ', 'CRP'],
+  '/pokazateli/procalcitonin': ['Прокальцитонин', 'PCT'],
   '/pokazateli/erythrocyte-glutathione-peroxidase-activity': ['Активность глутатионпероксидазы в эритроцитах'],
   '/pokazateli/selenoprotein-p': ['Селенопротеин P — белок, который переносит селен'],
   '/pokazateli/serum-selenium': ['Селен в сыворотке крови — как оценить уровень'],

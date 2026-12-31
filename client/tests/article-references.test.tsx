@@ -94,3 +94,8 @@ it('formats vitamin reference bounds without changing inclusivity', () => {
   expect(referenceAge({ ...row, ageStartDays: 6480, ageEndDays: 72000 }, false, true)).toBe('18 лет и старше');
   expect(referenceAge({ ...row, ageStartDays: 6480, ageEndDays: 23399 }, false, true)).toBe('От 18 до 65 лет (верхняя граница не включена)');
 });
+
+it('shows completed ages for prolactin without rounding partial years', () => {
+  expect(referenceAge({ ...row, ageStartDays: 6480, ageEndDays: 18359 }, false, true, true)).toBe('18–50 лет (включительно)');
+  expect(referenceAge({ ...row, ageStartDays: 6480, ageEndDays: 18358 }, false, true, true)).toBe('6480–18358 дней');
+});

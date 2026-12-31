@@ -1,3 +1,6 @@
+import { OtherHormonesArticle } from "./OtherHormonesArticle";
+import { MineralArticle } from "./MineralArticle";
+import { InflammationArticle } from "./InflammationArticle";
 import { VitaminArticle } from "./VitaminArticle";
 import { ElectrolyteArticle } from "./ElectrolyteArticle";
 import { ProteinArticle } from "./ProteinArticle";
@@ -36,6 +39,9 @@ export function AnalysisGroupPage() {
   const group = catalog.groups.find(({ alias }) => alias === slug);
   if (!group) return <NotFoundPage />;
   const GroupArticle =
+    group.alias === "drugie-gormony" ? OtherHormonesArticle :
+    group.alias === "mineralnyy-obmen" ? MineralArticle :
+    group.alias === "vospalenie" ? InflammationArticle :
     group.alias === "vitaminy-i-mikroelementy" ? VitaminArticle :
     group.alias === "elektrolity" ? ElectrolyteArticle :
     group.alias === "belkovyy-obmen" ? ProteinArticle :

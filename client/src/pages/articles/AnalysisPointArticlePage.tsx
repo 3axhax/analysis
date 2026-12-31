@@ -1,3 +1,7 @@
+import { prolactinContent } from "./prolactin-content";
+import { urineCalciumContent } from "./urine-calcium-content";
+import { withLabSections } from "./lab-sections";
+import { inflammationContent } from "./inflammation-content";
 import { vitaminContent } from "./vitamin-content";
 import { electrolytePointContent } from "./electrolyte-point-content";
 import { proteinPointContent } from "./protein-point-content";
@@ -48,7 +52,8 @@ export function AnalysisPointArticlePage() {
 
   if (point.alias === "hemoglobin") return <HemoglobinArticle key={point.id} point={point} catalog={catalog} paragraphs={paragraphs} sourceLines={sourceLines} />;
 
-  const customContent = point.alias === "cholesterol" ? {
+  const labArticle = point.alias === "prolactin" ? prolactinContent() : point.alias === "urine-calcium-24h" ? urineCalciumContent() : null;
+  const customContent = labArticle ? withLabSections(point, labArticle, labArticle.aboutContent, point.alias === "prolactin" ? "drugie-gormony" : "mineralnyy-obmen", point.alias === "prolactin" ? "Другие гормоны" : "Минеральный обмен") : point.alias === "cholesterol" ? {
     aboutContent: <CholesterolIntroduction />,
     factorsContent: <CholesterolComparison />,
     referenceContent: <>
@@ -79,7 +84,7 @@ export function AnalysisPointArticlePage() {
       </ul>
     </>,
     updatedDate: articleSeo["/pokazateli/cholesterol"].updated,
-  } : vitaminContent(point, catalog.points, sourceLines) ?? electrolytePointContent(point, sourceLines) ?? proteinPointContent(point, sourceLines) ?? thyroidPointContent(point, sourceLines) ?? kidneyPointContent(point, sourceLines) ?? carbohydratePointContent(point, sourceLines) ?? ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
+  } : inflammationContent(point) ?? vitaminContent(point, catalog.points, sourceLines) ?? electrolytePointContent(point, sourceLines) ?? proteinPointContent(point, sourceLines) ?? thyroidPointContent(point, sourceLines) ?? kidneyPointContent(point, sourceLines) ?? carbohydratePointContent(point, sourceLines) ?? ironPointContent(point) ?? liverPointContent(point) ?? lipidPointContent(point);
   return (
     <StructuredPointArticle
       key={point.id}

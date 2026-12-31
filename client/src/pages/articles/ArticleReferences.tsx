@@ -72,7 +72,7 @@ export function ArticleReferences({ point, readable = false, sourcesBelow = fals
         <caption className="sr-only">Референсы: {point.name}</caption>
         <thead className="sticky top-0 bg-cyan-800 text-white"><tr>{headers.map((h) => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
         <tbody>{visible.map((row, i) => <tr key={i} className="border-t border-gray-300 odd:bg-gray-50 even:bg-white dark:border-gray-600 dark:odd:bg-gray-800 dark:even:bg-gray-900">
-          <td className="p-3">{referenceAge(row, electrolyte, readable)}</td><td className="p-3">{row.gender === "m" ? "Мужской" : row.gender === "f" ? "Женский" : row.gender}</td>
+          <td className="p-3">{referenceAge(row, electrolyte, readable, point.alias === "prolactin")}</td><td className="p-3">{row.gender === "m" ? "Мужской" : row.gender === "f" ? "Женский" : row.gender}</td>
           <td className="p-3"><span className={readable ? "whitespace-normal" : "whitespace-nowrap"}>{referenceBounds(row, electrolyte || readable, readable)}</span>
             {numbered && <sup className="ml-1">[{displayedSources.findIndex(([id]) => id === String(row.sourceId)) + 1}]</sup>}
             {row.requiredNormalPoint && <p className="mt-1">При нормальном значении: {row.requiredNormalPoint}</p>}</td>
