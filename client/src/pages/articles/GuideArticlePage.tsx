@@ -11,6 +11,8 @@ import { ArticleBreadcrumbs } from "./ArticleBreadcrumbs";
 import "./GuideArticlePage.css";
 
 interface GuideSection {
+  timeline?: string[][];
+  checklist?: string[];
   image?: { base: string; alt: string; caption: string };
   closing?: string;
   afterTable?: string;
@@ -94,7 +96,7 @@ export function GuideArticlePage() {
       <ArticleBreadcrumbs title={guide.title} group={guide.group} />
       <div className="grid min-w-0 grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-10">
         <div className="min-w-0">
-          <article className={(guide.slug === "sindrom-zhilbera" || guide.slug === "biohimicheskiy-analiz-krovi") ? "min-w-0 wrap-anywhere [&_:is(h1,h2,h3)]:text-cyan-900 dark:[&_:is(h1,h2,h3)]:text-cyan-200" : "min-w-0"}>
+          <article className={(guide.slug === "sindrom-zhilbera" || guide.slug === "biohimicheskiy-analiz-krovi" || guide.slug === "podgotovka-k-biohimicheskomu-analizu-krovi") ? "min-w-0 wrap-anywhere [&_:is(h1,h2,h3)]:text-cyan-900 dark:[&_:is(h1,h2,h3)]:text-cyan-200" : "min-w-0"}>
             <header className="mb-8 space-y-4 border-b border-cyan-800/15 pb-6">
               <h1 className="text-3xl font-medium leading-tight sm:text-4xl">
                 {guide.title}
@@ -235,6 +237,29 @@ export function GuideArticlePage() {
                     </div>
                   )}
                   {section.afterTable && <p>{section.afterTable}</p>}
+                  {section.timeline && (
+                    <figure className="rounded-xl bg-cyan-50 p-4 text-cyan-950">
+                      <figcaption className="mb-4 font-semibold">Пример для перерыва в 12 часов</figcaption>
+                      <ol className="grid gap-3 md:grid-cols-5">
+                        {section.timeline.map(([time, note]) => (
+                          <li key={time} className="border-l-4 border-cyan-600 pl-3 md:border-t-4 md:border-l-0 md:pt-2 md:pl-0">
+                            <strong className="block text-cyan-900">{time}</strong>{note}
+                          </li>
+                        ))}
+                      </ol>
+                    </figure>
+                  )}
+                  {section.checklist && (
+                    <fieldset className="space-y-2 rounded-xl border border-cyan-600 p-4">
+                      <legend className="px-2 font-semibold">Что уже готово</legend>
+                      {section.checklist.map((item) => (
+                        <label key={item} className="flex cursor-pointer items-start gap-3 py-1">
+                          <input type="checkbox" className="mt-1 size-5 shrink-0 accent-cyan-800" />
+                          {item}
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
                   {section.sourceIds && (
                     <p className="text-sm text-gray-600 dark:text-gray-300">
                       Источники:{" "}

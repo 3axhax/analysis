@@ -1,3 +1,4 @@
+import { BiochemistryPreparationLink } from "./BiochemistryPreparationLink";
 import { NitrogenPath } from "./NitrogenPath";
 import { renalPairDetails } from "./RenalPairDetails";
 import { renalOtherDetails } from "./RenalOtherDetails";
@@ -143,7 +144,18 @@ export function kidneyPointContent(
       </>
     ),
     factorsTitle: "Как подготовиться к анализу",
-    factorsContent: <p>{entry.prep}</p>,
+    factorsContent: (
+      <>
+        <p>{entry.prep}</p>
+        {alias === "creatinine" && (
+          <p>
+            <BiochemistryPreparationLink>
+              Что учесть при выборе ужина перед анализом на креатинин
+            </BiochemistryPreparationLink>
+          </p>
+        )}
+      </>
+    ),
     extraSections: [
       ...(alias === "ammonia" || alias === "urea"
         ? [

@@ -1,3 +1,4 @@
+import { BiochemistryPreparationLink } from "../articles/BiochemistryPreparationLink";
 import { AnalysisIntro } from "../articles/AnalysisIntro";
 import { LipoproteinFlow } from "./LipoproteinFlow";
 import { LipidIllustration } from "@pages/articles/LipidIllustration";
@@ -250,7 +251,10 @@ export function LipidProfileArticle({
           Для первичной оценки часто можно сдать кровь после обычной еды. Если
           раньше триглицериды были высокими, врач может попросить повторить
           анализ натощак. Заранее уточните в лаборатории продолжительность
-          перерыва в еде. Сообщите врачу, когда вы ели и принимали лекарства.
+          перерыва в еде. Сообщите врачу, когда вы ели и принимали лекарства.{" "}
+          <BiochemistryPreparationLink>
+            Как подготовиться, если вместе с липидограммой назначили другие анализы
+          </BiochemistryPreparationLink>
         </p>
         <h2 className="scroll-mt-28" id="sources">
           {sections["sources"]}

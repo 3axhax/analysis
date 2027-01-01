@@ -1,3 +1,4 @@
+import { BiochemistryPreparationLink } from "./BiochemistryPreparationLink";
 import { AnalysisIntro } from "./AnalysisIntro";
 import { LipidFoodTable } from "./LipidFoodTable";
 import { LipidIllustration } from "./LipidIllustration";
@@ -436,6 +437,13 @@ function content(alias: string) {
         ),
         factorsContent: (
           <>
+            <p>
+              Если врач назначил повторный анализ натощак, посмотрите,{" "}
+              <BiochemistryPreparationLink>
+                как рассчитать время ужина перед сдачей крови
+              </BiochemistryPreparationLink>
+              .
+            </p>
             <p>
               Если триглицериды повторно повышены натощак, особенно при низком
               уровне холестерина {hdl}, врач может предложить проверить обмен

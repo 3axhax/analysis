@@ -122,3 +122,20 @@ it("keeps the table caption and omits repeated mobile column labels in Markdown"
   expect(markdown).toContain('| 5 ммоль/л |');
   expect(markdown.match(/Глюкоза/g)).toHaveLength(1);
 });
+
+it("keeps biochemistry preparation separate from the overview", () => {
+  const path = "/articles/podgotovka-k-biohimicheskomu-analizu-krovi/";
+  const { container, unmount } = open(path);
+  expect(container.querySelectorAll("#tests tbody th a")).toHaveLength(15);
+  expect(container.querySelectorAll("#dinner figure li")).toHaveLength(5);
+  const items = screen.getAllByRole("checkbox") as HTMLInputElement[];
+  expect(items).toHaveLength(5);
+  items[0].click();
+  expect(items[0].checked).toBe(true);
+  expect(items[1].checked).toBe(false);
+  expect(container.querySelectorAll("#guide-faq details")).toHaveLength(8);
+  unmount();
+  const overview = open("/articles/biohimicheskiy-analiz-krovi/");
+  expect(overview.container.querySelector(`#preparation a[href="${path}"]`)).not.toBeNull();
+  expect(overview.container.querySelector("#dinner")).toBeNull();
+});

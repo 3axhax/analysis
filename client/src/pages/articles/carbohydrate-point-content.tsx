@@ -1,3 +1,4 @@
+import { BiochemistryPreparationLink } from "./BiochemistryPreparationLink";
 import { newTab } from "./article-link-target";
 import { homaGuide } from "./HomaGuide";
 import { HomaFaq } from "./HomaFaq";
@@ -78,7 +79,18 @@ export function carbohydratePointContent(
       </>
     ),
     factorsTitle: "Как подготовиться к исследованию",
-    factorsContent: <p>{entry.prep}</p>,
+    factorsContent: (
+      <>
+        <p>{entry.prep}</p>
+        {(alias === "glucose" || alias === "insulin") && (
+          <p>
+            <BiochemistryPreparationLink>
+              Что можно пить перед сдачей крови натощак
+            </BiochemistryPreparationLink>
+          </p>
+        )}
+      </>
+    ),
     extraSections: [
       ...(alias === "homa-ir" ? homaGuide() : []),
       ...sugarDetails(alias),
